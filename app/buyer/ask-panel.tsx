@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { sendRequest } from "./actions";
 import styles from "./ask.module.css";
 
@@ -29,7 +30,7 @@ export function AskPanel() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [card, setCard] = useState<Card | null>(null);
-  const [sentId, setSentId] = useState<string | null>(null);
+  const router = useRouter();
 
   const ready =
     (mode === "text" && text.trim().length > 0) ||
@@ -77,33 +78,21 @@ export function AskPanel() {
       area: card.area,
       searchText: card.search_text,
     });
-    setBusy(false);
-    if (result.ok) setSentId(result.requestId);
-    else setError(result.error);
+    if (result.ok) {
+      router.push(`/buyer/requests/${result.requestId}`);
+    } else {
+      setBusy(false);
+      setError(result.error);
+    }
   }
 
   function startOver() {
     setCard(null);
-    setSentId(null);
     setError(null);
     setText("");
     setCaption("");
     setAudio(null);
     setPhoto(null);
-  }
-
-  if (sentId && card) {
-    return (
-      <div className={styles.panel}>
-        <p className={styles.sent}>
-          Sent. Nearby shops can now see your request for <strong>{card.item}</strong>.
-        </p>
-        <p className={styles.muted}>Their agents&apos; offers will show here (coming in the next batch).</p>
-        <button className={styles.secondary} onClick={startOver}>
-          Ask for something else
-        </button>
-      </div>
-    );
   }
 
   if (card) {
@@ -153,7 +142,7 @@ export function AskPanel() {
         {error && <p className={styles.error}>{error}</p>}
         <div className={styles.actions}>
           <button className={styles.primary} onClick={send} disabled={busy || !card.item.trim()}>
-            {busy ? "Sending…" : "Send to shops"}
+            {busy ? "Asking nearby shops…" : "Send to shops"}
           </button>
           <button className={styles.secondary} onClick={startOver} disabled={busy}>
             Start over

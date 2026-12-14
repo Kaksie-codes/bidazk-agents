@@ -1,16 +1,11 @@
 import "server-only";
-import { GoogleGenAI, ThinkingLevel } from "@google/genai";
+import { ThinkingLevel } from "@google/genai";
 import { z } from "zod";
+import { CALL_TIMEOUT_MS, gemini, withFallback } from "./gemini";
 
 // Turns whatever a buyer sends (a voice note, a photo, or typed text, in
 // English or Pidgin) into a structured request card. Gemini fills a fixed
 // JSON schema; we validate it again here before trusting it.
-
-// Fast "lite" models with minimal thinking: extraction doesn't need deep
-// reasoning, and the buyer is waiting. Measured ~1-2 s per card. If the first
-// model is overloaded (Gemini returns 503/429), the next one is tried.
-export const CARD_MODELS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"] as const;
-const TIMEOUT_MS = 20_000;
 
 /** The card the buyer sees and can edit before sending. Budget is in naira. */
 export const RequestCardSchema = z.object({
@@ -54,14 +49,6 @@ export type CardInput =
   | { kind: "voice"; mimeType: string; base64: string }
   | { kind: "photo"; mimeType: string; base64: string; caption?: string };
 
-let client: GoogleGenAI | null = null;
-function gemini(): GoogleGenAI {
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) throw new Error("GEMINI_API_KEY is not set");
-  client ??= new GoogleGenAI({ apiKey });
-  return client;
-}
-
 const responseJsonSchema = z.toJSONSchema(RequestCardSchema);
 
 export async function buildRequestCard(input: CardInput): Promise<RequestCard> {
@@ -89,7 +76,7 @@ export async function buildRequestCard(input: CardInput): Promise<RequestCard> {
         responseJsonSchema,
         temperature: 0.2,
         thinkingConfig: { thinkingLevel: ThinkingLevel.MINIMAL },
-        abortSignal: AbortSignal.timeout(TIMEOUT_MS),
+        abortSignal: AbortSignal.timeout(CALL_TIMEOUT_MS),
       },
     }),
   );
@@ -98,23 +85,4 @@ export async function buildRequestCard(input: CardInput): Promise<RequestCard> {
   if (!text) throw new Error("Gemini returned no card");
   // Validate: the schema is a request to the model, not a guarantee.
   return RequestCardSchema.parse(JSON.parse(text));
-}
-
-/** Errors worth trying the next model for: overload, rate limit, timeout. */
-function isRetryable(err: unknown): boolean {
-  const msg = err instanceof Error ? `${err.name} ${err.message}` : String(err);
-  return /\b(429|500|503|504)\b|UNAVAILABLE|RESOURCE_EXHAUSTED|Abort|Timeout/i.test(msg);
-}
-
-async function withFallback<T>(call: (model: string) => Promise<T>): Promise<T> {
-  let lastError: unknown;
-  for (const model of CARD_MODELS) {
-    try {
-      return await call(model);
-    } catch (err) {
-      lastError = err;
-      if (!isRetryable(err)) throw err;
-    }
-  }
-  throw lastError;
 }

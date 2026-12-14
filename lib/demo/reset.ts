@@ -38,7 +38,7 @@ export async function resetDemo(db: SupabaseClient) {
           market: s.market,
           area: s.area,
           description: s.description,
-          target_margin_pct: s.targetMarginPct,
+          max_discount_pct: s.maxDiscountPct,
           agent_enabled: s.agentEnabled,
         })),
       )

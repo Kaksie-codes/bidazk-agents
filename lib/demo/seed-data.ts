@@ -22,7 +22,7 @@ export type SeedShop = {
   market: string;
   area: string;
   description: string;
-  targetMarginPct: number;
+  maxDiscountPct: number;
   agentEnabled: boolean;
   products: SeedProduct[];
 };
@@ -46,7 +46,7 @@ export const SEED_SHOPS: SeedShop[] = [
     market: "Watt Market",
     area: "Calabar Municipal",
     description: "UK-used and new iPhones and Samsung phones, with 3-month warranty.",
-    targetMarginPct: 12,
+    maxDiscountPct: 12,
     agentEnabled: true,
     products: [
       { name: "iPhone 12, 128GB, UK used", description: "Blue, battery health 86%, Face ID works, no scratches on screen.", category: "Phones", condition: "fairly_used", price: 420_000, floor: 385_000, stock: 3 },
@@ -63,7 +63,7 @@ export const SEED_SHOPS: SeedShop[] = [
     market: "Marian Market",
     area: "Marian Road",
     description: "Phones, tablets and accessories. Fairly used phones tested before sale.",
-    targetMarginPct: 10,
+    maxDiscountPct: 10,
     agentEnabled: true,
     products: [
       { name: "iPhone 12, 64GB, UK used", description: "Black, battery health 84%, everything works, slight wear on edges.", category: "Phones", condition: "fairly_used", price: 390_000, floor: 360_000, stock: 2 },
@@ -80,7 +80,7 @@ export const SEED_SHOPS: SeedShop[] = [
     market: "Watt Market",
     area: "Calabar Municipal",
     description: "Affordable phones, chargers, power banks and earpieces.",
-    targetMarginPct: 15,
+    maxDiscountPct: 15,
     agentEnabled: true,
     products: [
       { name: "iPhone XR, 64GB, UK used", description: "Red, battery health 80%, good starter iPhone.", category: "Phones", condition: "fairly_used", price: 210_000, floor: 190_000, stock: 3 },
@@ -97,7 +97,7 @@ export const SEED_SHOPS: SeedShop[] = [
     market: "Watt Market",
     area: "Calabar Municipal",
     description: "UK-used and new laptops for students, offices and designers.",
-    targetMarginPct: 10,
+    maxDiscountPct: 10,
     agentEnabled: true,
     products: [
       { name: "HP EliteBook 840 G5, Core i5, 8GB RAM, 256GB SSD, UK used", description: "14-inch, fast SSD, battery lasts about 3 hours, good for school and office work.", category: "Laptops", condition: "fairly_used", price: 320_000, floor: 290_000, stock: 4 },
@@ -114,7 +114,7 @@ export const SEED_SHOPS: SeedShop[] = [
     market: "Marian Market",
     area: "Marian Road",
     description: "TVs, sound systems and laptops. New and tokunbo.",
-    targetMarginPct: 12,
+    maxDiscountPct: 12,
     agentEnabled: true,
     products: [
       { name: "Hisense 43-inch smart TV, new", description: "Full HD, Netflix and YouTube built in, with wall bracket.", category: "Home appliances", condition: "new", price: 390_000, floor: 360_000, stock: 3 },
@@ -131,7 +131,7 @@ export const SEED_SHOPS: SeedShop[] = [
     market: "Watt Market",
     area: "Calabar Municipal",
     description: "New and fairly used fridges, freezers, blenders and cookers.",
-    targetMarginPct: 10,
+    maxDiscountPct: 10,
     agentEnabled: true,
     products: [
       { name: "Hisense chest freezer, 200 litres, new", description: "Fast freezing, low power use, good for home or small business.", category: "Home appliances", condition: "new", price: 410_000, floor: 380_000, stock: 3 },
@@ -148,7 +148,7 @@ export const SEED_SHOPS: SeedShop[] = [
     market: "Marian Market",
     area: "Ekpo Abasi",
     description: "Tokunbo fridges, freezers and air conditioners, tested before delivery.",
-    targetMarginPct: 14,
+    maxDiscountPct: 14,
     agentEnabled: true,
     products: [
       { name: "Samsung double-door fridge, 300 litres, UK used", description: "Frost-free, inverter compressor, saves light.", category: "Home appliances", condition: "fairly_used", price: 360_000, floor: 325_000, stock: 2 },
@@ -165,7 +165,7 @@ export const SEED_SHOPS: SeedShop[] = [
     market: "Watt Market",
     area: "Calabar South",
     description: "Everything fairly used from the UK: fridges, TVs, laptops and phones.",
-    targetMarginPct: 15,
+    maxDiscountPct: 15,
     agentEnabled: true,
     products: [
       { name: "Fridge, 180 litres, UK used", description: "Single door with freezer compartment, cools well.", category: "Home appliances", condition: "fairly_used", price: 190_000, floor: 168_000, stock: 3 },
@@ -182,7 +182,7 @@ export const SEED_SHOPS: SeedShop[] = [
     market: "Watt Market",
     area: "Calabar Municipal",
     description: "Generators, inverters, batteries and solar panels. Installation available.",
-    targetMarginPct: 12,
+    maxDiscountPct: 12,
     agentEnabled: true,
     products: [
       { name: "Sumec Firman 'I better pass my neighbour' generator, 1.2 kVA, new", description: "Small petrol generator, carries bulbs, fan, TV and phone charging.", category: "Power", condition: "new", price: 230_000, floor: 210_000, stock: 5 },
@@ -199,7 +199,7 @@ export const SEED_SHOPS: SeedShop[] = [
     market: "Marian Market",
     area: "Marian Road",
     description: "New and tokunbo generators, servicing and spare parts.",
-    targetMarginPct: 10,
+    maxDiscountPct: 10,
     // Switched off on purpose: shows a merchant can pause their agent.
     agentEnabled: false,
     products: [
