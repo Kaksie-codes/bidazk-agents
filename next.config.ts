@@ -1,9 +1,7 @@
 import type { NextConfig } from "next";
 
-const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
-};
+// cacheComponents is left off: every page here depends on who is logged in,
+// so a prerendered static shell would buy nothing and add rules to every page.
+const nextConfig: NextConfig = {};
 
 export default nextConfig;

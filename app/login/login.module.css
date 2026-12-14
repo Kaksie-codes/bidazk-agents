@@ -1,0 +1,116 @@
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 48px 20px 64px;
+}
+
+.header h1 {
+  font-size: 2rem;
+  letter-spacing: -0.02em;
+}
+
+.header p {
+  margin-top: 6px;
+  color: var(--text-secondary);
+}
+
+.password code,
+.cardUser code {
+  font-family: var(--font-geist-mono), monospace;
+  color: var(--text-primary);
+}
+
+.panel {
+  display: grid;
+  gap: 32px;
+  margin-top: 32px;
+}
+
+.panel h2 {
+  font-size: 1rem;
+  margin-bottom: 12px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.card {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  gap: 4px;
+  text-align: left;
+  padding: 16px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-default);
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s;
+}
+
+.card:hover:not(:disabled) {
+  border-color: var(--action-primary);
+}
+
+.card:disabled,
+.primary:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.cardTitle {
+  font-weight: 600;
+}
+
+.cardSub,
+.cardUser {
+  font-size: 0.875rem;
+  color: var(--text-tertiary);
+}
+
+.manual {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px;
+}
+
+.manual label {
+  display: grid;
+  gap: 4px;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.manual input {
+  font: inherit;
+  padding: 10px 12px;
+  border: 1px solid var(--border-default);
+  border-radius: 8px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+.primary {
+  padding: 10px 20px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--action-primary);
+  color: var(--action-primary-text);
+  font-weight: 600;
+}
+
+.primary:hover:not(:disabled) {
+  background: var(--action-primary-hover);
+}
+
+.error {
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: var(--danger-fill);
+  color: var(--danger-text);
+}
