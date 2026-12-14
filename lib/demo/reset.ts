@@ -1,0 +1,94 @@
+import type { SupabaseClient } from "@supabase/supabase-js";
+import { embedTexts, toPgVector } from "@/lib/ai/embed";
+import { hashPassword } from "@/lib/auth/password";
+import { DEMO_BUYERS, DEMO_PASSWORD, SEED_SHOPS, type SeedProduct } from "./seed-data";
+
+const toKobo = (naira: number) => naira * 100;
+
+/** The text a product is embedded from: what a buyer might say about it. */
+export function productEmbeddingText(p: Pick<SeedProduct, "name" | "description" | "category" | "condition">): string {
+  const condition = p.condition === "fairly_used" ? "fairly used (tokunbo)" : "brand new";
+  return `${p.name}. ${condition}. ${p.category}. ${p.description}`;
+}
+
+/**
+ * Wipes all demo data and restores the 10 seed shops, their products and the
+ * demo accounts. Used by `pnpm seed` and, later, the "Reset demo" button.
+ *
+ * Embeddings are computed BEFORE anything is deleted, so if Gemini fails the
+ * existing data is left untouched.
+ */
+export async function resetDemo(db: SupabaseClient) {
+  const allProducts = SEED_SHOPS.flatMap((s) => s.products);
+  const vectors = await embedTexts(allProducts.map(productEmbeddingText), "document");
+
+  // Deleting shops cascades to their products, seller accounts and bids.
+  // Deleting accounts cascades to buyers' requests.
+  await check(db.from("accounts").delete().not("id", "is", null), "clear accounts");
+  await check(db.from("shops").delete().not("id", "is", null), "clear shops");
+
+  const shops = await check(
+    db
+      .from("shops")
+      .insert(
+        SEED_SHOPS.map((s) => ({
+          slug: s.slug,
+          name: s.name,
+          owner_name: s.ownerName,
+          market: s.market,
+          area: s.area,
+          description: s.description,
+          target_margin_pct: s.targetMarginPct,
+          agent_enabled: s.agentEnabled,
+        })),
+      )
+      .select("id, slug"),
+    "insert shops",
+  );
+  const shopId = new Map(shops.map((s: { id: string; slug: string }) => [s.slug, s.id]));
+
+  let i = 0;
+  const productRows = SEED_SHOPS.flatMap((s) =>
+    s.products.map((p) => ({
+      shop_id: shopId.get(s.slug),
+      name: p.name,
+      description: p.description,
+      category: p.category,
+      condition: p.condition,
+      price_kobo: toKobo(p.price),
+      floor_price_kobo: toKobo(p.floor),
+      stock_qty: p.stock,
+      embedding: toPgVector(vectors[i++]),
+    })),
+  );
+  await check(db.from("products").insert(productRows), "insert products");
+
+  const accountRows = [
+    ...DEMO_BUYERS.map((b) => ({
+      username: b.username,
+      password_hash: hashPassword(DEMO_PASSWORD),
+      role: "buyer",
+      display_name: b.displayName,
+      shop_id: null,
+    })),
+    ...SEED_SHOPS.map((s) => ({
+      username: s.slug,
+      password_hash: hashPassword(DEMO_PASSWORD),
+      role: "seller",
+      display_name: s.ownerName,
+      shop_id: shopId.get(s.slug),
+    })),
+  ];
+  await check(db.from("accounts").insert(accountRows), "insert accounts");
+
+  return { shops: shops.length, products: productRows.length, accounts: accountRows.length };
+}
+
+async function check<T>(
+  query: PromiseLike<{ data: T; error: { message: string } | null }>,
+  step: string,
+): Promise<NonNullable<T>> {
+  const { data, error } = await query;
+  if (error) throw new Error(`${step} failed: ${error.message}`);
+  return data as NonNullable<T>;
+}
