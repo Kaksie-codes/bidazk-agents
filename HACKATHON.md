@@ -12,7 +12,7 @@ The requirements this repo is built to meet, copied from the organisers' announc
   - A **public** demo video, 3–5 minutes. Unlisted videos don't count.
   - All team members and every AI tool used listed in the README.
   - At least one team member at the awards ceremony.
-- **Existing projects:** allowed, but **only work done during the sprint is judged.** See "Built during the sprint" and "Earlier work" in the README.
+- **Existing projects:** allowed, but **only work done during the sprint is judged.** All code in this repo is written during the sprint; see "Built during the sprint" in the README.
 - **Prizes:** ₦1,000,000 pool: 1st ₦500,000, 2nd ₦300,000, 3rd ₦200,000.
 - **Full rules:** calabartechconf.ng/hackathon
 

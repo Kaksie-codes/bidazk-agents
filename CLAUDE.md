@@ -23,7 +23,7 @@ Design principle, from Bidazk's own docs: **the AI proposes, rules approve.** Pr
 - **Cut:** storefront and POS builds (mention as "coming" in the pitch only). A read-only shop page only if ahead on Thursday.
 
 ## Stack (decided)
-Next.js (App Router, server routes so keys stay server-side) · Supabase Postgres + pgvector (RLS on for every table; the app uses the service-role key only on the server; the browser never touches the DB) · Gemini API free tier (speech, image, text, embeddings) · Stellar SDK, reusing the escrow contract from `../bidazk-stellar-escrow` (testnet `CCTJT2ETAK42HFZDCGJTSMEGX3D2OOX2XAAHLWUQAOPHHMCP5ANAGY2X`, its `web/lib/escrow/*` and `demo-wallets.ts`) · deploy on Vercel.
+Next.js (App Router, server routes so keys stay server-side) · Supabase Postgres + pgvector (RLS on for every table; the app uses the service-role key only on the server; the browser never touches the DB) · Gemini API free tier (speech, image, text, embeddings) · Stellar SDK + a Soroban escrow contract **written fresh in this repo during the sprint** and deployed as a new testnet contract (don't copy files from `../bidazk-stellar-escrow`; the README claims no earlier work) · deploy on Vercel.
 
 Secrets go in `.env.local` (gitignored). Nsikak pastes them himself; never ask for them in chat. Keep `.env.example` with names only.
 
@@ -40,7 +40,7 @@ Stretch: merchant insight ("12 buyers near you asked for this and nobody had it"
 Stellar extension after Friday: the merchant's agent gets a smart-account key with delegated auth, limited to bidding within set limits; x402 fee per bid.
 
 ## README rules
-Keep "Built during the sprint (14–18 Dec)" and "Earlier work" sections separate and honest. Label anything mocked. Commit often: the history is proof of timing.
+Everything in this repo is sprint work (no "Earlier work" section), so nothing may be copied in from older repos. Keep "Built during the sprint (14–18 Dec)" honest. Label anything mocked. Commit often: the history is proof of timing.
 
 ## Watch the budget
 Claude Pro weekly limit resets Mon 21 Dec, 9 AM. If it passes ~60% by Wednesday, drop counter-offers and the shop page first.

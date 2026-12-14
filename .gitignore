@@ -15,3 +15,8 @@ target/
 .DS_Store
 Thumbs.db
 *.log
+
+# Next.js / TypeScript generated
+next-env.d.ts
+*.tsbuildinfo
+*.pem
