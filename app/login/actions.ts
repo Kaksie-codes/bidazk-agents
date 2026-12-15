@@ -17,7 +17,7 @@ export async function login(_prev: LoginState, formData: FormData): Promise<Logi
     .from("accounts")
     .select("username, role, password_hash")
     .eq("username", username)
-    .maybeSingle<{ username: string; role: "buyer" | "seller"; password_hash: string }>();
+    .maybeSingle<{ username: string; role: "buyer" | "seller" | "referee"; password_hash: string }>();
   if (error) return { error: "Could not reach the database. Try again." };
 
   // Same message for unknown user and wrong password, so the form doesn't

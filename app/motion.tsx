@@ -155,3 +155,39 @@ export function StaggerCard({
     </motion.article>
   );
 }
+
+/* Animated list that keeps <ol>/<li> semantics (offers, ranked results).
+   Each item animates itself rather than following the list, so an item
+   added later (a live offer arriving) still fades in; `layout` slides the
+   others when a better one takes the top. */
+export function StaggerList({
+  children,
+  className,
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
+  return <ol className={className}>{children}</ol>;
+}
+
+export function StaggerListItem({
+  children,
+  className,
+  index = 0,
+}: {
+  children: ReactNode;
+  className?: string;
+  index?: number;
+}) {
+  return (
+    <motion.li
+      layout="position"
+      className={className}
+      initial={{ opacity: 0, y: 18 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5, ease: EASE, delay: Math.min(index, 4) * 0.07, layout: { duration: 0.4, ease: EASE } }}
+    >
+      {children}
+    </motion.li>
+  );
+}

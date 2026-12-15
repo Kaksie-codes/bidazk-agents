@@ -15,12 +15,13 @@ export type Account =
       username: string;
       displayName: string;
       shop: { id: string; name: string; market: string };
-    };
+    }
+  | { role: "referee"; id: string; username: string; displayName: string };
 
 type AccountRow = {
   id: string;
   username: string;
-  role: "buyer" | "seller";
+  role: "buyer" | "seller" | "referee";
   display_name: string;
   shops: { id: string; name: string; market: string } | null;
 };
@@ -41,12 +42,13 @@ export const getCurrentAccount = cache(async (): Promise<Account | null> => {
   // Return only the fields pages need, never the password hash.
   const base = { id: data.id, username: data.username, displayName: data.display_name };
   if (data.role === "seller" && data.shops) return { ...base, role: "seller", shop: data.shops };
+  if (data.role === "referee") return { ...base, role: "referee" };
   return { ...base, role: "buyer" };
 });
 
 /** Where each role lands after logging in. */
 export function homeFor(role: Account["role"]): string {
-  return role === "buyer" ? "/buyer" : "/seller";
+  return role === "buyer" ? "/buyer" : role === "seller" ? "/seller" : "/referee";
 }
 
 export async function requireBuyer() {
@@ -54,6 +56,13 @@ export async function requireBuyer() {
   // Buyers don't need a login page: /buyer creates a guest when they ask.
   if (!account) redirect("/buyer");
   if (account.role !== "buyer") redirect(homeFor(account.role));
+  return account;
+}
+
+export async function requireReferee() {
+  const account = await getCurrentAccount();
+  if (!account) redirect("/login");
+  if (account.role !== "referee") redirect(homeFor(account.role));
   return account;
 }
 

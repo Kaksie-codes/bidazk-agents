@@ -1,19 +1,210 @@
-/* Offers for one request. Shared look lives in app-ui.module.css. */
+/* Offers for one request. Shared look lives in app-ui.module.css.
+   Same language as the ask page: a raised ticket on a soft wash, amber as
+   the one brand colour, violet only for the AI agent. */
+
+/* ---------------------------------------------------------------- layout */
+
+/* Desktop: the request on the left, held in view; the offers on the right.
+   Phones and tablets: one column, request first. */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(300px, 380px) minmax(0, 1fr);
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: start;
+  padding-block: clamp(1.75rem, 4vw, 3rem) clamp(2.5rem, 5vw, 4rem);
+}
+
+.side {
+  position: sticky;
+  top: 96px; /* below the site header */
+}
+
+.sideInner {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.title {
+  font-size: clamp(2.2rem, 3.6vw, 3rem);
+  line-height: 1.02;
+  overflow-wrap: anywhere;
+}
+
+.main {
+  min-width: 0;
+}
+
+.mainHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+  min-height: 34px;
+  margin-bottom: 1.1rem;
+}
+
+@media (max-width: 960px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 760px;
+  }
+  .side {
+    position: static;
+  }
+}
 
 .back {
-  display: inline-block;
-  margin-bottom: 1.5rem;
-  font-size: 0.92rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  justify-self: start;
+  padding: 0.4rem 0.85rem 0.4rem 0.7rem;
+  margin-bottom: 0.6rem;
+  border: 1px solid var(--border-default);
+  border-radius: 999px;
+  background: var(--bg-surface);
+  font-size: 0.88rem;
   font-weight: 600;
   color: var(--text-secondary);
+  transition: color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.back span {
+  transition: transform 0.2s ease;
 }
 
 .back:hover {
   color: var(--text-primary);
+  border-color: var(--border-heavy);
 }
 
-.headLabel {
-  display: block;
+.back:hover span {
+  transform: translateX(-3px);
+}
+
+.titleRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+/* Where the request stands. Live requests pulse in amber. */
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.32rem 0.75rem;
+  border-radius: 999px;
+  background: var(--bg-raised);
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 650;
+}
+
+.statusLive {
+  background: var(--signature-tint);
+  color: var(--signature-text);
+  box-shadow: inset 0 0 0 1px var(--signature-line);
+}
+
+.statusDot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--signature);
+}
+
+.statusDot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--signature);
+  animation: ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes ping {
+  75%,
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+/* The request as a ticket: what you said, then what we understood. */
+.ticketWrap {
+  position: relative;
+  isolation: isolate;
+  margin-top: 0.4rem;
+}
+
+.glow {
+  position: absolute;
+  inset: -36px -12% -48px;
+  z-index: -1;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(closest-side, #000 40%, transparent);
+  mask-image: radial-gradient(closest-side, #000 40%, transparent);
+  background:
+    radial-gradient(ellipse 50% 60% at 12% 40%, var(--wash-lead), transparent 70%),
+    radial-gradient(ellipse 40% 55% at 90% 30%, var(--tint-sky), transparent 70%);
+  opacity: 0.85;
+}
+
+.glow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(20, 23, 20, 0.08) 1.2px, transparent 1.4px);
+  background-size: 18px 18px;
+}
+
+.ticket {
+  display: grid;
+  gap: 1rem;
+  padding: clamp(1.1rem, 2.6vw, 1.4rem) clamp(1.1rem, 2.8vw, 1.6rem);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: 22px;
+  box-shadow:
+    0 1px 2px rgba(32, 32, 33, 0.06),
+    0 32px 70px -42px rgba(32, 32, 33, 0.45);
+}
+
+.said {
+  position: relative;
+  padding-left: 1.1rem;
+  border-left: 3px solid var(--signature);
+}
+
+.saidLabel {
+  margin-bottom: 0.3rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+.quote {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(1.08rem, 2.2vw, 1.25rem);
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+.quote::before {
+  content: "“";
+}
+
+.quote::after {
+  content: "”";
 }
 
 .facts {
@@ -21,77 +212,314 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.45rem;
-  margin-top: 1.1rem;
 }
 
-.heard {
-  margin-top: 1rem;
-  font-size: 1.02rem;
-  line-height: 1.55;
+.fact {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.32rem 0.75rem;
+  border: 1px solid var(--border-default);
+  border-radius: 999px;
+  background: var(--bg-canvas);
+  font-size: 0.82rem;
+  font-weight: 600;
   color: var(--text-secondary);
 }
 
-.empty {
+/* Facts on the left, Edit on the right. */
+.ticketFoot {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.ticketFoot .facts {
+  flex: 1;
+  min-width: 0;
+}
+
+.ticketFoot .editBtn {
+  flex: none;
+}
+
+.factAdd {
+  border-style: dashed;
+  border-color: var(--signature);
+  background: var(--signature-tint);
+  color: var(--signature-text);
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.factAdd:hover {
+  background: color-mix(in srgb, var(--signature) 22%, var(--bg-surface));
+  transform: translateY(-1px);
+}
+
+.editBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 34px;
+  padding: 0 0.85rem 0 0.7rem;
+  border: 1px solid var(--border-default);
+  border-radius: 10px;
+  background: var(--bg-surface);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.editBtn:hover {
+  border-color: var(--border-heavy);
+  color: var(--text-primary);
+}
+
+.editBtn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.editForm {
   display: grid;
-  justify-items: start;
   gap: 1rem;
-  padding: 1.5rem;
+}
+
+.editFields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.editWide {
+  grid-column: 1 / -1;
+}
+
+/* Said before saving, not after: an edit can replace offers. */
+.reaskNote {
+  overflow: hidden;
+  padding: 0.7rem 0.9rem;
+  border-radius: 12px;
+  background: var(--signature-tint);
+  color: var(--signature-text);
+  font-size: 0.88rem;
+  font-weight: 550;
+  line-height: 1.45;
+}
+
+.editActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+@media (max-width: 520px) {
+  .editFields {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------------------------------------------------------------- offers */
+
+.summary {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+  color: var(--text-tertiary);
+}
+
+.summary strong {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* Nothing fits the budget: says so plainly, with the one-tap fix. */
+.overBudget {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  margin: 0.4rem 0 0.9rem;
+  padding: 1rem 1.15rem 1rem 1.25rem;
+  border: 1px solid var(--signature-line);
+  border-left: 4px solid var(--signature);
+  border-radius: 16px;
+  background: var(--signature-tint);
+}
+
+.overBudgetText {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.overBudgetTitle {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.overBudgetText p {
+  margin: 0;
+  line-height: 1.5;
+  font-size: 0.9rem;
   color: var(--text-secondary);
+}
+
+.overBudgetText strong {
+  color: var(--text-primary);
+}
+
+@media (max-width: 600px) {
+  .overBudget {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .overBudget .action > button {
+    width: 100%;
+  }
+}
+
+/* Live bidding: shown in the section head while shops are still answering. */
+.asking {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: var(--signature-tint);
+  box-shadow: inset 0 0 0 1px var(--signature-line);
+  color: var(--signature-text);
+  font-size: 0.8rem;
+  font-weight: 650;
+}
+
+.headLeft {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 0.75rem;
+}
+
+.answered {
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
 }
 
 .offers {
   list-style: none;
   display: grid;
-  gap: 1rem;
+  /* One column that may shrink: without it a wide card (the pay step) widens the list past a phone screen. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  padding-top: 0.6rem;
 }
 
 .offer {
+  position: relative;
   display: grid;
-  gap: 0.9rem;
-  padding: clamp(1.1rem, 2.6vw, 1.5rem);
-  transition: border-color 0.15s ease;
+  gap: 1rem;
+  padding: clamp(1.15rem, 2.8vw, 1.6rem);
+  border-radius: 22px;
+  box-shadow:
+    0 1px 2px rgba(32, 32, 33, 0.05),
+    0 24px 60px -38px rgba(32, 32, 33, 0.4);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.offered:has(.hit:hover) {
+  border-color: var(--border-heavy);
+  box-shadow:
+    0 1px 2px rgba(32, 32, 33, 0.06),
+    0 32px 70px -36px rgba(32, 32, 33, 0.5);
+}
+
+/* The top-ranked offer: amber edge and halo, plus a ribbon. */
+.best,
+.best:hover {
+  border-color: var(--signature);
+  box-shadow:
+    0 0 0 4px var(--signature-tint),
+    0 32px 70px -36px color-mix(in srgb, var(--signature) 55%, transparent);
+}
+
+.ribbon {
+  position: absolute;
+  top: -13px;
+  left: clamp(1.15rem, 2.8vw, 1.6rem);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.75rem 0.28rem 0.6rem;
+  border-radius: 999px;
+  background: var(--signature);
+  color: var(--signature-ink);
+  font-size: 0.76rem;
+  font-weight: 750;
+  letter-spacing: 0.01em;
+  box-shadow: 0 6px 16px -8px color-mix(in srgb, var(--signature) 80%, transparent);
+}
+
+.ribbon svg {
+  width: 12px;
+  height: 12px;
 }
 
 .accepted {
-  border-color: var(--action-primary);
-  box-shadow: 0 0 0 3px var(--action-subtle), 0 24px 60px -34px rgba(20, 23, 20, 0.35);
+  border-color: var(--signature);
+  box-shadow:
+    0 0 0 4px var(--signature-tint),
+    0 24px 60px -34px rgba(32, 32, 33, 0.35);
 }
 
+/* Dim the contents, not the card: the entrance animation owns the card's
+   own opacity as an inline style, which would beat this class. */
 .declined {
+  box-shadow: none;
+}
+
+.declined > * {
   opacity: 0.5;
-}
-
-.offerHead {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 1rem;
-}
-
-.shop {
-  display: flex;
-  align-items: center;
-  gap: 0.8rem;
-  min-width: 0;
 }
 
 .avatar {
   display: grid;
   place-items: center;
   flex: none;
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  background: var(--tint-green);
-  color: var(--brand-strong);
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  color: var(--text-primary);
   font-family: var(--font-display), Georgia, serif;
-  font-size: 1.25rem;
+  font-size: 1.3rem;
   font-weight: 700;
+  box-shadow: inset 0 0 0 1px rgba(32, 32, 33, 0.06);
+}
+
+.green {
+  background: var(--tint-green);
+}
+.sky {
+  background: var(--tint-sky);
+}
+.blush {
+  background: var(--tint-blush);
+}
+.sand {
+  background: var(--tint-sand);
 }
 
 .shopName {
   font-family: var(--font-display), Georgia, serif;
-  font-size: 1.2rem;
+  font-size: 1.22rem;
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.2;
@@ -105,13 +533,15 @@
 }
 
 .amount {
-  font-size: clamp(1.4rem, 3vw, 1.75rem);
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(1.5rem, 3.2vw, 1.9rem);
   font-weight: 700;
-  line-height: 1.1;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
 }
 
 .was {
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   color: var(--text-tertiary);
   text-decoration: line-through;
 }
@@ -122,37 +552,52 @@
   gap: 0.4rem;
 }
 
-.product {
-  font-weight: 650;
-  font-size: 1.02rem;
+.agent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
 }
 
-/* The agent's message: violet is reserved for agent activity. */
-.agent {
-  padding: 0.9rem 1rem;
-  border-radius: 12px;
+.agentAvatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  margin-top: 2px;
+  border-radius: 50%;
+  background: var(--agent-fill);
+  border: 1px solid var(--agent-border);
+  color: var(--agent-icon);
+}
+
+.agentAvatar svg {
+  width: 15px;
+  height: 15px;
+}
+
+.bubble {
+  flex: 1;
+  min-width: 0;
+  padding: 0.75rem 1rem 0.85rem;
+  border-radius: 4px 16px 16px 16px;
   background: var(--agent-fill);
   border: 1px solid var(--agent-border);
   line-height: 1.55;
 }
 
 .agentLabel {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  margin-bottom: 0.3rem;
-  font-size: 0.78rem;
+  display: block;
+  margin-bottom: 0.2rem;
+  font-size: 0.76rem;
   font-weight: 700;
   color: var(--agent-text);
 }
 
-.agentLabel svg {
-  width: 14px;
-  height: 14px;
-}
-
 .reason {
+  flex: 1 1 260px;
   font-size: 0.9rem;
+  line-height: 1.5;
   color: var(--text-tertiary);
 }
 
@@ -170,46 +615,761 @@
 
 .acceptedNote {
   padding: 0.8rem 1rem;
-  border-radius: 10px;
-  background: var(--tint-green);
-  color: var(--action-subtle-text);
+  border-radius: 12px;
+  background: var(--signature-tint);
+  color: var(--signature-text);
   font-weight: 650;
 }
 
+.escrow {
+  display: grid;
+  gap: 12px;
+}
+
+/* ----------------------------------------------------------------- empty */
+
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: 1.1rem;
+  padding: clamp(2rem, 5vw, 3rem) 1.5rem;
+  border-radius: 22px;
+  text-align: center;
+}
+
+.emptyText {
+  display: grid;
+  gap: 0.35rem;
+  max-width: 40ch;
+}
+
+.emptyTitle {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+/* Rings going out from the request, like a call to the market. */
+.radar {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--signature-tint);
+  color: var(--signature-text);
+}
+
+.radar svg {
+  width: 24px;
+  height: 24px;
+}
+
+.radar span {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid var(--signature);
+  animation: radar 2.6s ease-out infinite;
+}
+
+.radar span:nth-child(2) {
+  animation-delay: 1.3s;
+}
+
+@keyframes radar {
+  from {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  to {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .statusDot::after,
+  .radar span {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+/* ---------------------------------------------------------------- compact card */
+
+/* The click-anywhere area: "View details" stretches over it (see .open). */
+.hit {
+  position: relative;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.card {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.thumb {
+  position: relative;
+  flex: none;
+  width: 112px;
+  height: 112px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--bg-raised);
+  box-shadow: inset 0 0 0 1px rgba(32, 32, 33, 0.06);
+}
+
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hit:hover .thumb img {
+  transform: scale(1.05);
+}
+
+.thumbLetter {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.thumbCount {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  padding: 0.1rem 0.4rem;
+  border-radius: 999px;
+  background: rgba(20, 20, 20, 0.62);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  backdrop-filter: blur(4px);
+}
+
+.cardMain {
+  display: grid;
+  gap: 0.45rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.cardTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.cardWho {
+  min-width: 0;
+}
+
+.where {
+  font-size: 0.84rem;
+  line-height: 1.4;
+  color: var(--text-tertiary);
+}
+
+.productLine {
+  font-size: 0.95rem;
+  font-weight: 650;
+  color: var(--text-primary);
+}
+
+/* The agent's opening line, clipped to two lines; the panel has it in full. */
+.agentLine {
+  display: flex;
+  gap: 0.45rem;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.agentLine svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin-top: 0.2rem;
+  color: var(--agent-icon);
+}
+
+.agentLine span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+.cardFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.85rem;
+  border-top: 1px dashed var(--border-default);
+}
+
+/* "View details": a quiet link whose ::after covers the card, so a click
+   anywhere on the card opens the panel. Real buttons sit above it. */
+.open {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.35rem 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 650;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.open::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+}
+
+.open svg {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.2s ease;
+}
+
+.hit:hover .open {
+  color: var(--text-primary);
+}
+
+.hit:hover .open svg {
+  transform: translateX(3px);
+}
+
+.open:focus-visible {
+  outline: none;
+}
+
+.open:focus-visible::after {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 4px;
+}
+
+/* Above the card-wide click area. Not the confirm <dialog>: it lives in the
+   top layer and needs its own fixed position. */
+.hit .action > :not(dialog),
+.hit .chosenLink {
+  position: relative;
+  z-index: 1;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- preview panel */
+
+/* A drawer from the right on desktop, a sheet from the bottom on phones.
+   Opening and closing animate with @starting-style and allow-discrete;
+   browsers without them simply show and hide it. */
+.panel {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(560px, 100vw);
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: -24px 0 80px -30px rgba(32, 32, 33, 0.45);
+  transform: translateX(100%);
+  transition:
+    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    overlay 0.38s allow-discrete,
+    display 0.38s allow-discrete;
+}
+
+.panel[open] {
+  transform: none;
+}
+
+@starting-style {
+  .panel[open] {
+    transform: translateX(100%);
+  }
+}
+
+.panel::backdrop {
+  background: rgba(20, 20, 20, 0);
+  transition:
+    background 0.38s ease,
+    overlay 0.38s allow-discrete,
+    display 0.38s allow-discrete;
+}
+
+.panel[open]::backdrop {
+  background: rgba(20, 20, 20, 0.38);
+}
+
+@starting-style {
+  .panel[open]::backdrop {
+    background: rgba(20, 20, 20, 0);
+  }
+}
+
+.panelInner {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100%;
+}
+
+.panelBar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 0.75rem 0.9rem 0;
+}
+
+.grabber {
+  display: none;
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--border-default);
+  border-radius: 50%;
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.panel:focus {
+  outline: none;
+}
+
+.close:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.close:hover {
+  background: var(--bg-raised);
+  color: var(--text-primary);
+}
+
+.close svg {
+  width: 18px;
+  height: 18px;
+}
+
+.panelBody {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.25rem clamp(1.1rem, 3vw, 1.75rem) 1.5rem;
+}
+
+.panelActions {
+  padding: 0.9rem clamp(1.1rem, 3vw, 1.75rem) calc(0.9rem + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+}
+
+.panelAccept {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.panelTotal {
+  display: grid;
+  line-height: 1.2;
+}
+
+.panelTotal strong {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.panelNote {
+  font-size: 0.92rem;
+  font-weight: 550;
+  color: var(--text-secondary);
+}
+
+.detail {
+  display: grid;
+  gap: 1.15rem;
+}
+
+.detailHead {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.detailShop {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.45rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.detailPriceRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.detailProduct {
+  font-size: 1.1rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.detailSection {
+  display: grid;
+  gap: 0.6rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.detailLabel {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .panel::backdrop {
+    transition: none;
+  }
+}
+
+/* ---------------------------------------------------------------- phones */
+
+@media (max-width: 600px) {
+  .panel {
+    inset: auto 0 0 0;
+    width: 100vw;
+    height: auto;
+    max-height: 92dvh;
+    border-radius: 22px 22px 0 0;
+    box-shadow: 0 -20px 60px -24px rgba(32, 32, 33, 0.45);
+    transform: translateY(100%);
+  }
+  .panel[open] {
+    transform: none;
+  }
+  @starting-style {
+    .panel[open] {
+      transform: translateY(100%);
+    }
+  }
+  .panelInner {
+    height: auto;
+    max-height: 92dvh;
+  }
+  .panelBar {
+    position: relative;
+    justify-content: flex-end;
+    padding-top: 0.6rem;
+  }
+  .grabber {
+    display: block;
+    position: absolute;
+    left: 50%;
+    top: 8px;
+    width: 40px;
+    height: 4px;
+    margin-left: -20px;
+    border-radius: 4px;
+    background: var(--border-heavy);
+  }
+}
+
 @media (max-width: 520px) {
-  .offerHead {
+  .editFields {
+    grid-template-columns: 1fr;
+  }
+  .summaryNote {
+    display: none;
+  }
+  .thumb {
+    width: 84px;
+    height: 84px;
+  }
+  .cardTop {
     flex-direction: column;
+    gap: 0.25rem;
   }
   .price {
     justify-items: start;
   }
+  .cardFoot .action,
+  .cardFoot .action button {
+    flex: 1;
+  }
+  .cardFoot .action {
+    justify-content: flex-end;
+  }
 }
 
-/* The offered item: photo beside its name and details. */
-.item {
-  display: flex;
-  gap: 18px;
-  align-items: flex-start;
+/* ---------------------------------------------------------------- accept: confirm */
+
+.confirm {
+  position: fixed;
+  inset: 0;
+  width: min(440px, calc(100vw - 2rem));
+  max-width: none;
+  height: fit-content;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 22px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: 0 30px 80px -30px rgba(32, 32, 33, 0.5);
+  opacity: 0;
+  transform: translateY(12px) scale(0.98);
+  transition:
+    opacity 0.22s ease,
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    overlay 0.28s allow-discrete,
+    display 0.28s allow-discrete;
 }
 
-.itemText {
+.confirm[open] {
+  opacity: 1;
+  transform: none;
+}
+
+@starting-style {
+  .confirm[open] {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+}
+
+.confirm::backdrop {
+  background: rgba(20, 20, 20, 0);
+  transition:
+    background 0.28s ease,
+    overlay 0.28s allow-discrete,
+    display 0.28s allow-discrete;
+}
+
+.confirm[open]::backdrop {
+  background: rgba(20, 20, 20, 0.42);
+}
+
+.confirmInner {
   display: grid;
-  gap: 10px;
-  min-width: 0;
-  flex: 1;
+  gap: 1.1rem;
+  padding: 1.5rem;
 }
 
-.itemPhoto {
-  flex: none;
-  width: 220px;
+.confirmTitle {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
 }
 
-@media (max-width: 560px) {
-  .item {
-    flex-direction: column;
-    gap: 14px;
+.confirmItem {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.75rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  background: var(--bg-raised);
+}
+
+.confirmItem > img,
+.confirmItem > span {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.confirmItem > span {
+  display: grid;
+  place-items: center;
+  background: var(--tint-sand);
+  font-weight: 700;
+}
+
+.confirmItem p {
+  margin: 0;
+  font-size: 0.88rem;
+}
+
+.confirmProduct {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.confirmPrice {
+  font-size: 1.15rem;
+}
+
+.confirmPoints {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+}
+
+.confirmPoints li {
+  position: relative;
+  padding-left: 1.4rem;
+}
+
+.confirmPoints li::before {
+  content: "";
+  position: absolute;
+  left: 0.25rem;
+  top: 0.55em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--signature);
+}
+
+.confirmActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  padding-top: 0.25rem;
+}
+
+@media (max-width: 600px) {
+  .confirm {
+    inset: auto 0 0 0;
+    width: 100vw;
+    margin: 0;
+    border-radius: 22px 22px 0 0;
+    transform: translateY(100%);
   }
-  .itemPhoto {
-    width: 100%;
+  .confirm[open] {
+    transform: none;
   }
+  @starting-style {
+    .confirm[open] {
+      transform: translateY(100%);
+    }
+  }
+  .confirmInner {
+    padding: 1.4rem 1.1rem calc(1.1rem + env(safe-area-inset-bottom));
+  }
+  .confirmActions > * {
+    flex: 1;
+  }
+}
+
+/* ---------------------------------------------------------------- the chosen offer */
+
+.chosenRow {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+@media (max-width: 520px) {
+  .chosenRow .chosen {
+    display: none; /* the button and the pill at the top already say it */
+  }
+}
+
+.chosen {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.chosenDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--signature);
+}
+
+.chosenDot.done {
+  background: var(--green-700);
+}
+
+.chosenDot.warn {
+  background: var(--danger-500);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .confirm,
+  .confirm::backdrop {
+    transition: none;
+  }
+}
+
+/* Link to the shop's own store page. */
+.storeLink {
+  font-size: 0.86rem;
+  font-weight: 650;
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-decoration-color: var(--signature);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  white-space: nowrap;
+}
+
+.storeLink:hover {
+  text-decoration-color: currentColor;
+}
+
+.detailHead {
+  flex-wrap: wrap;
+}
+
+.detailHead .storeLink {
+  margin-left: auto;
 }

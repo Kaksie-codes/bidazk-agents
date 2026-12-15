@@ -11,10 +11,13 @@
     "typecheck": "tsc --noEmit",
     "test": "tsx --test \"lib/**/*.test.ts\"",
     "photos": "tsx scripts/photos.ts",
-    "embeddings": "tsx --env-file=.env.local scripts/embeddings.ts"
+    "embeddings": "tsx --env-file=.env.local scripts/embeddings.ts",
+    "stellar:setup": "tsx --env-file=.env.local scripts/stellar-setup.ts",
+    "escrow:smoke": "tsx --conditions=react-server --env-file=.env.local scripts/escrow-smoke.ts"
   },
   "dependencies": {
     "@google/genai": "^3.9.0",
+    "@stellar/stellar-sdk": "^17.5.0",
     "@supabase/supabase-js": "^2.120.0",
     "motion": "^13.5.1",
     "next": "16.5.1",

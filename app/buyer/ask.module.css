@@ -38,30 +38,38 @@
 
 /* ---------------------------------------------------------------- composer */
 
+/* A white card set in a soft frame (the bezel is the box-shadow ring), so
+   the box reads as one solid object rather than a bordered form field. */
 .composer {
   position: relative;
   background: var(--bg-surface);
   border: 1px solid var(--border-default);
   border-radius: 24px;
   box-shadow:
-    0 1px 2px rgba(0, 30, 0, 0.06),
-    0 32px 70px -40px rgba(1, 46, 23, 0.45);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    0 0 0 6px color-mix(in srgb, var(--bg-surface) 70%, transparent),
+    0 0 0 7px var(--border-subtle),
+    0 2px 4px rgba(32, 32, 33, 0.04),
+    0 36px 80px -44px rgba(32, 32, 33, 0.5);
+  transition: border-color 0.2s ease, box-shadow 0.25s ease;
 }
 
 .composer:focus-within {
-  border-color: var(--brand-glow);
+  border-color: var(--signature);
   box-shadow:
-    0 0 0 4px var(--tint-green),
-    0 32px 70px -40px rgba(1, 46, 23, 0.5);
+    0 0 0 6px var(--signature-tint),
+    0 0 0 7px var(--signature-line),
+    0 2px 4px rgba(32, 32, 33, 0.04),
+    0 36px 80px -44px color-mix(in srgb, var(--signature) 60%, transparent);
 }
 
 .composerLive,
 .composerLive:focus-within {
   border-color: var(--danger-soft);
   box-shadow:
-    0 0 0 4px var(--danger-fill),
-    0 32px 70px -40px rgba(1, 46, 23, 0.45);
+    0 0 0 6px var(--danger-fill),
+    0 0 0 7px var(--danger-line),
+    0 2px 4px rgba(32, 32, 33, 0.04),
+    0 36px 80px -44px rgba(32, 32, 33, 0.5);
 }
 
 /* A light sweeping across the top edge while the AI reads the request. */
@@ -70,7 +78,7 @@
   inset: -1px 22px auto;
   height: 3px;
   border-radius: 3px;
-  background: linear-gradient(90deg, transparent, var(--brand-bright), var(--agent-glow), transparent);
+  background: linear-gradient(90deg, transparent, var(--signature), var(--agent-glow), transparent);
   background-size: 50% 100%;
   background-repeat: no-repeat;
   animation: sweep 1.3s ease-in-out infinite;
@@ -259,7 +267,9 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.6rem;
-  padding: 0.65rem 0.8rem 0.8rem;
+  margin: 0.55rem 0.8rem 0;
+  padding: 0.7rem 0 0.8rem;
+  border-top: 1px solid var(--border-subtle);
 }
 
 .tools {
@@ -273,14 +283,14 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  height: 40px;
-  padding: 0 0.95rem 0 0.8rem;
-  border-radius: 999px;
-  border: 1px solid var(--border-default);
-  background: var(--bg-surface);
+  height: 38px;
+  padding: 0 0.9rem 0 0.75rem;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: var(--bg-raised);
   color: var(--text-secondary);
   font-family: inherit;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 600;
   cursor: pointer;
   user-select: none;
@@ -288,9 +298,8 @@
 }
 
 .tool:hover:not(:disabled) {
-  border-color: var(--brand-glow);
-  background: var(--tint-green);
-  color: var(--action-subtle-text);
+  background: var(--bg-muted);
+  color: var(--text-primary);
 }
 
 .tool:active:not(:disabled) {
@@ -304,8 +313,8 @@
 }
 
 .tool svg {
-  width: 18px;
-  height: 18px;
+  width: 17px;
+  height: 17px;
   flex: none;
 }
 
@@ -412,11 +421,11 @@
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  height: 44px;
-  padding: 0 1.05rem 0 1.3rem;
+  height: 42px;
+  padding: 0 0.95rem 0 1.15rem;
   flex: none;
   border: 0;
-  border-radius: 999px;
+  border-radius: 13px;
   background: var(--action-primary);
   color: var(--action-primary-text);
   font-family: inherit;
@@ -438,10 +447,43 @@
 }
 
 .send:disabled {
-  background: var(--bg-sunken);
-  color: var(--text-placeholder);
+  background: color-mix(in srgb, var(--action-primary) 28%, var(--bg-surface));
+  color: color-mix(in srgb, var(--action-primary-text) 45%, transparent);
   box-shadow: none;
   cursor: not-allowed;
+}
+
+.sendArea {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex: none;
+}
+
+/* Keyboard hint, shown once there is something to send. */
+.hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  color: var(--text-tertiary);
+  white-space: nowrap;
+}
+
+.hint kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 0.3rem;
+  border: 1px solid var(--border-default);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  background: var(--bg-surface);
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 650;
+  color: var(--text-secondary);
 }
 
 .send svg {
@@ -479,7 +521,7 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  margin-top: 1.4rem;
+  margin-top: 1.75rem;
 }
 
 .examplesLabel {
@@ -499,10 +541,13 @@
 }
 
 .example {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
   font-family: inherit;
-  font-size: 0.86rem;
-  font-weight: 500;
-  padding: 0.45rem 0.9rem;
+  font-size: 0.85rem;
+  font-weight: 550;
+  padding: 0.42rem 0.75rem 0.42rem 0.9rem;
   border-radius: 999px;
   border: 1px solid var(--border-default);
   background: var(--bg-surface);
@@ -512,16 +557,296 @@
   transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease, transform 0.15s ease;
 }
 
+.example svg {
+  width: 14px;
+  height: 14px;
+  opacity: 0;
+  transform: translate(-4px, 2px) rotate(45deg);
+  transition: opacity 0.15s ease, transform 0.2s ease;
+}
+
 .example:hover:not(:disabled) {
-  border-color: var(--brand-glow);
-  background: var(--tint-green);
+  border-color: var(--signature-line);
+  background: var(--signature-tint);
   color: var(--text-primary);
   transform: translateY(-1px);
+}
+
+.example:hover:not(:disabled) svg {
+  opacity: 1;
+  transform: translate(0, 0) rotate(45deg);
 }
 
 .example:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+}
+
+/* ---------------------------------------------------------------- sending */
+
+.status {
+  margin-top: 1rem;
+  text-align: center;
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+}
+
+.status strong {
+  color: var(--text-primary);
+  font-weight: 650;
+}
+
+/* ---------------------------------------------------------------- budget question */
+
+.ask {
+  display: grid;
+  gap: 1.15rem;
+  padding: clamp(1.1rem, 3vw, 1.6rem);
+}
+
+/* What we understood, in one line, with a way to change it. */
+.understood {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.75rem 0.85rem 0.75rem 1rem;
+  border-radius: 16px;
+  background: var(--bg-raised);
+  border-left: 3px solid var(--signature);
+}
+
+.understoodPhoto {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 2px solid var(--bg-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.understoodText {
+  flex: 1;
+  min-width: 0;
+}
+
+.understoodLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+.understoodLabel svg {
+  width: 13px;
+  height: 13px;
+  color: var(--agent-icon);
+}
+
+.understoodItem {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  color: var(--text-primary);
+}
+
+.understoodMeta {
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.editLink {
+  flex: none;
+  height: 34px;
+  padding: 0 0.85rem;
+  border: 1px solid var(--border-default);
+  border-radius: 10px;
+  background: var(--bg-surface);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.editLink:hover:not(:disabled) {
+  border-color: var(--border-heavy);
+  color: var(--text-primary);
+}
+
+.question {
+  display: grid;
+  gap: 0.2rem;
+  padding-top: 0.2rem;
+}
+
+.questionTitle {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(1.35rem, 2.6vw, 1.6rem);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.budgets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.6rem;
+}
+
+/* A budget is one tap: it picks and sends. */
+.budget {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 56px;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--border-default);
+  border-radius: 14px;
+  background: var(--bg-surface);
+  font-family: inherit;
+  font-size: 1.08rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.budgetUpTo {
+  font-size: 0.78rem;
+  font-weight: 550;
+  color: var(--text-tertiary);
+}
+
+.budget:hover:not(:disabled) {
+  border-color: var(--signature);
+  background: var(--signature-tint);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px -14px color-mix(in srgb, var(--signature) 80%, transparent);
+}
+
+.budget:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.budget:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.budgetOn,
+.budgetOn:disabled {
+  opacity: 1;
+  border-color: var(--signature);
+  background: var(--signature-tint);
+}
+
+.budget .spinner {
+  width: 14px;
+  height: 14px;
+}
+
+.otherRow {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.otherField {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+  height: 48px;
+  padding: 0 0.95rem;
+  border: 1px solid var(--border-default);
+  border-radius: 14px;
+  background: var(--bg-surface);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.otherField:focus-within {
+  border-color: var(--signature);
+  box-shadow: 0 0 0 4px var(--signature-tint);
+}
+
+.naira {
+  font-weight: 700;
+  color: var(--text-tertiary);
+}
+
+.otherField input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: 1.02rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}
+
+.otherField input::placeholder {
+  font-weight: 500;
+  color: var(--text-placeholder);
+}
+
+.otherRow .send {
+  height: 48px;
+}
+
+.askFoot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.skip {
+  padding: 0.35rem 0.2rem;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-decoration: underline;
+  text-decoration-color: var(--border-heavy);
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.skip:hover:not(:disabled) {
+  color: var(--text-primary);
+  text-decoration-color: currentColor;
+}
+
+.skip:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.askNote {
+  font-size: 0.88rem;
+  color: var(--text-tertiary);
 }
 
 /* ---------------------------------------------------------------- review */
@@ -535,8 +860,8 @@
 .heard {
   padding: 1rem 1.15rem;
   border-radius: 16px;
-  background: var(--tint-green);
-  border: 1px solid var(--brand-wash);
+  background: var(--bg-raised);
+  border-left: 3px solid var(--signature);
 }
 
 .heardLabel {
@@ -547,7 +872,7 @@
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--action-subtle-text);
+  color: var(--text-tertiary);
 }
 
 .heardLabel svg {
@@ -604,9 +929,13 @@
   }
 
   .tool {
-    width: 40px;
+    width: 38px;
     padding: 0;
     justify-content: center;
+  }
+
+  .hint {
+    display: none;
   }
 
   .meterMax {

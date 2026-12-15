@@ -2,7 +2,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { toPgVector } from "@/lib/ai/embed";
 import { hashPassword } from "@/lib/auth/password";
 import { seedVectors } from "./embedding-cache";
-import { DEMO_BUYERS, DEMO_PASSWORD, SEED_SHOPS, seedImages, type SeedProduct } from "./seed-data";
+import { DEMO_BUYERS, DEMO_PASSWORD, DEMO_REFEREE, SEED_SHOPS, seedImages, type SeedProduct } from "./seed-data";
 
 export const PRODUCT_IMAGE_BUCKET = "product-images";
 
@@ -82,6 +82,13 @@ export async function resetDemo(db: SupabaseClient) {
       display_name: b.displayName,
       shop_id: null,
     })),
+    {
+      username: DEMO_REFEREE.username,
+      password_hash: hashPassword(DEMO_PASSWORD),
+      role: "referee",
+      display_name: DEMO_REFEREE.displayName,
+      shop_id: null,
+    },
     ...SEED_SHOPS.map((s) => ({
       username: s.slug,
       password_hash: hashPassword(DEMO_PASSWORD),

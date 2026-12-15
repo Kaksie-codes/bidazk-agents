@@ -46,17 +46,45 @@
   background: var(--tint-blush);
 }
 
-/* Live status: a green dot with a soft ring, the one place colour means
-   "this is running now". */
-.live {
-  color: var(--brand);
+/* Live status: an amber dot that sends out a slow pulse, the one place a
+   label moves. It means "this is running now", so it should look alive. */
+.icon.live {
+  position: relative;
+  background: var(--signature-tint);
+  color: var(--signature);
+  box-shadow: inset 0 0 0 1px var(--signature-line);
 }
 
 .live svg {
-  width: 12px;
-  height: 12px;
+  position: relative;
+  z-index: 1;
+  width: 18px;
+  height: 18px;
+  filter: drop-shadow(0 0 3px color-mix(in srgb, var(--signature) 70%, transparent));
+}
+
+.live::after {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
   border-radius: 50%;
-  box-shadow: 0 0 0 3px var(--brand-line);
+  background: var(--signature);
+  animation: live-pulse 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes live-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  80%,
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
 }
 
 .onDark {

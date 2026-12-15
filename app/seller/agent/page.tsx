@@ -23,7 +23,10 @@ const FILTERS: { key: string; label: string; status?: ShopBid["status"] }[] = [
 export default async function AgentPage({ searchParams }: PageProps<"/seller/agent">) {
   const seller = await requireSeller();
   const { show } = await searchParams;
-  const [shop, bids] = await Promise.all([getShop(seller.shop.id), getShopBids(seller.shop.id)]);
+  const [shop, allBids] = await Promise.all([getShop(seller.shop.id), getShopBids(seller.shop.id)]);
+  // The agent's own offers only: store-link orders had no agent in them. They
+  // show on the Orders page once paid, when there is something to do.
+  const bids = allBids.filter((b) => b.reasoning.source !== "store");
 
   const active = FILTERS.find((f) => f.key === show) ?? FILTERS[0];
   const shown = active.status ? bids.filter((b) => b.status === active.status) : bids;

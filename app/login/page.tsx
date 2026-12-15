@@ -25,7 +25,7 @@ export default async function LoginPage() {
     .returns<
       {
         username: string;
-        role: "buyer" | "seller";
+        role: "buyer" | "seller" | "referee";
         display_name: string;
         shops: { name: string; market: string; area: string } | null;
       }[]
@@ -36,7 +36,7 @@ export default async function LoginPage() {
     username: a.username,
     role: a.role,
     title: a.shops?.name ?? a.display_name,
-    owner: a.shops ? a.display_name : "Demo buyer",
+    owner: a.shops ? a.display_name : a.role === "referee" ? "Settles disputes" : "Demo buyer",
     place: a.shops ? `${a.shops.market} · ${a.shops.area}` : null,
   }));
 

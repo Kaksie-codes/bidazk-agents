@@ -36,8 +36,11 @@ h3 em {
 
 /* The signature accent: headline words stay ink and get an amber
    highlighter stroke laid behind them, like a price marked up on a stall
-   board. It draws in once on load (instant under reduced motion). */
-h1 em {
+   board. The stroke starts at zero width; highlighter.tsx draws it left to
+   right, once, when the words come into view (page titles after their
+   entrance, section headings on scroll). Instant under reduced motion. */
+h1 em,
+h2 em {
   color: var(--accent-word);
   background-image: linear-gradient(
     100deg,
@@ -47,17 +50,18 @@ h1 em {
     transparent calc(100% - 0.08em)
   );
   background-repeat: no-repeat;
-  background-size: 100% 0.36em;
+  background-size: 0% 0.36em;
   background-position: 0 86%;
   padding-inline: 0.04em;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
-  animation: highlight-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.5s both;
 }
 
-@keyframes highlight-in {
-  from {
-    background-size: 0% 0.36em;
+/* Without JavaScript nothing draws it: show the stroke drawn. */
+@media (scripting: none) {
+  h1 em,
+  h2 em {
+    background-size: 100% 0.36em;
   }
 }
 
@@ -124,6 +128,11 @@ a {
 :focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
+}
+
+/* No page scrolling behind an open modal (offer preview panel). */
+html:has(dialog[open]) {
+  overflow: hidden;
 }
 
 @media (prefers-reduced-motion: reduce) {

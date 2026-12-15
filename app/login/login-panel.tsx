@@ -7,7 +7,7 @@ import styles from "./login.module.css";
 
 export type DemoAccount = {
   username: string;
-  role: "buyer" | "seller";
+  role: "buyer" | "seller" | "referee";
   title: string;
   owner: string;
   place: string | null;
@@ -16,7 +16,8 @@ export type DemoAccount = {
 export function LoginPanel({ accounts, password }: { accounts: DemoAccount[]; password: string }) {
   const [state, formAction, pending] = useActionState<LoginState, FormData>(login, null);
   const shops = accounts.filter((a) => a.role === "seller");
-  const buyers = accounts.filter((a) => a.role === "buyer");
+  // Demo buyers first, then the referee who settles escrow disputes.
+  const others = [...accounts.filter((a) => a.role === "buyer"), ...accounts.filter((a) => a.role === "referee")];
 
   // Each card is its own small form posting the shown credentials, so logging
   // in goes through exactly the same password check as typing them would.
@@ -50,11 +51,12 @@ export function LoginPanel({ accounts, password }: { accounts: DemoAccount[]; pa
         <div>
           <h2 className={styles.moreTitle}>Recording a walkthrough?</h2>
           <p className={ui.muted}>
-            Log in as a fixed demo buyer instead of a fresh guest. Password for every account:{" "}
+            Log in as a fixed demo buyer instead of a fresh guest, or as the referee who settles disputed payments.
+            Password for every account:{" "}
             <code className={styles.code}>{password}</code>
           </p>
           <div className={styles.buyers}>
-            {buyers.map((a) => (
+            {others.map((a) => (
               <form key={a.username} action={formAction}>
                 <input type="hidden" name="username" value={a.username} />
                 <input type="hidden" name="password" value={password} />

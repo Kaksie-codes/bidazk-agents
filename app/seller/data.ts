@@ -9,7 +9,14 @@ export type ShopBid = {
   message: string;
   match_reason: string;
   created_at: string;
-  reasoning: { total_kobo: number; quantity: number; within_budget: boolean | null; steps: { rule: string; detail: string }[] };
+  reasoning: {
+    total_kobo: number;
+    quantity: number;
+    within_budget: boolean | null;
+    steps: { rule: string; detail: string }[];
+    /** "store" when a customer ordered from the store link; absent for the agent's own offers. */
+    source?: "store";
+  };
   products: { id: string; name: string; images: string[] };
   requests: { item: string; details: string | null; budget_kobo: number | null; area: string | null };
 };
@@ -68,8 +75,13 @@ export async function getShopProduct(shopId: string, productId: string) {
 export async function getShop(shopId: string) {
   const { data } = await createAdminClient()
     .from("shops")
-    .select("agent_enabled, max_discount_pct")
+    .select("slug, name, agent_enabled, max_discount_pct")
     .eq("id", shopId)
-    .single<{ agent_enabled: boolean; max_discount_pct: number }>();
-  return { agentEnabled: data?.agent_enabled ?? false, maxDiscountPct: Number(data?.max_discount_pct ?? 0) };
+    .single<{ slug: string; name: string; agent_enabled: boolean; max_discount_pct: number }>();
+  return {
+    slug: data?.slug ?? "",
+    name: data?.name ?? "",
+    agentEnabled: data?.agent_enabled ?? false,
+    maxDiscountPct: Number(data?.max_discount_pct ?? 0),
+  };
 }

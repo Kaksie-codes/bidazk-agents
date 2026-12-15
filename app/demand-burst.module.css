@@ -161,7 +161,7 @@
 }
 
 .green {
-  background: var(--brand);
+  background: var(--green-700); /* fixed: not the brand colour, see tokens.css panel tints */
 }
 
 .green.card b,

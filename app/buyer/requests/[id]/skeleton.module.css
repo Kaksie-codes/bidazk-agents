@@ -1,0 +1,42 @@
+/* Loading placeholders for the request page (loading.tsx). */
+
+.block {
+  display: block;
+  max-width: 100%;
+  border-radius: 8px;
+  /* A little darker than the raised surface, so it reads on bright screens. */
+  --sk: color-mix(in srgb, var(--bg-muted) 55%, var(--bg-raised));
+  background: linear-gradient(100deg, var(--sk) 30%, var(--bg-raised) 50%, var(--sk) 70%);
+  background-size: 300% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+.card {
+  pointer-events: none;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.stack {
+  display: grid;
+  gap: 0.5rem;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .block {
+    animation: none;
+  }
+}

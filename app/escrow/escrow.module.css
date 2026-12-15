@@ -1,0 +1,243 @@
+/* Escrow: the pay panel, the deal status card and the Stellar timeline.
+   Site palette only (tokens.css). */
+
+/* ---------------------------------------------------------------- pay panel */
+.pay {
+  display: grid;
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  background: var(--bg-raised);
+}
+
+.payHead {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.lock {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--tint-green);
+  color: var(--brand-strong);
+}
+
+.payTitle {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.payLede {
+  margin-top: 4px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.paySteps {
+  display: grid;
+  gap: 10px;
+  list-style: none;
+}
+
+.paySteps li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  background: var(--bg-surface);
+}
+
+.stepNum {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--bg-sunken);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.stepDone .stepNum {
+  background: var(--brand);
+  color: #ffffff;
+}
+
+.stepBody {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  min-width: 180px;
+}
+
+.stepBody strong {
+  font-size: 0.95rem;
+}
+
+.stepBody span {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.stepBody b {
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.fine {
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--text-tertiary);
+}
+
+/* ---------------------------------------------------------------- deal status */
+.deal {
+  display: grid;
+  gap: 14px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  border: 1px solid var(--border-subtle);
+}
+
+.wait {
+  background: var(--tint-sky);
+}
+.good {
+  background: var(--tint-green);
+}
+.warn {
+  background: var(--tint-sand);
+}
+.done {
+  background: var(--bg-raised);
+}
+
+.dealTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px 20px;
+}
+
+.dealText {
+  display: grid;
+  flex: 1;
+  gap: 4px;
+  min-width: 220px;
+}
+
+.dealText strong {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.dealText span {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.timer {
+  display: grid;
+  justify-items: end;
+  gap: 2px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: var(--bg-surface);
+}
+
+.timer span {
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+.timer b {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.35rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.dealButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ---------------------------------------------------------------- timeline */
+.timeline {
+  font-size: 0.86rem;
+}
+
+.timeline summary {
+  width: fit-content;
+  font-weight: 650;
+  color: var(--brand-strong);
+  cursor: pointer;
+}
+
+.timeline ol {
+  display: grid;
+  gap: 10px;
+  margin: 12px 0;
+  padding-left: 4px;
+  list-style: none;
+}
+
+.timeline li {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 10px;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--brand);
+}
+
+.event {
+  font-weight: 600;
+}
+
+.when {
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+.txLink {
+  grid-column: 2 / -1;
+  width: fit-content;
+  color: var(--brand-strong);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.txLink:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 520px) {
+  .paySteps li > button,
+  .dealButtons button {
+    width: 100%;
+  }
+}

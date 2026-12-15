@@ -22,6 +22,7 @@ export async function getOrCreateBuyer(): Promise<GuestResult> {
   const current = await getCurrentAccount();
   if (current?.role === "buyer") return { ok: true, buyer: current };
   if (current?.role === "seller") return { ok: false, error: "You're logged in as a shop. Log out to shop as a buyer." };
+  if (current?.role === "referee") return { ok: false, error: "You're logged in as the referee. Log out to shop as a buyer." };
 
   const ip = (await headers()).get("x-forwarded-for")?.split(",")[0].trim() || "local";
   const now = Date.now();

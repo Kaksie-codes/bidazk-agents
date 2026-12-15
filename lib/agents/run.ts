@@ -10,6 +10,7 @@ import type { Spec } from "@/lib/catalog";
 //   2. AI check: drop wrong items, write the reason and the message (Gemini)
 //   3. price rules set each bid (plain code), one bid per shop
 //   4. save; the database refuses any bid under the floor
+// Steps 2-4 run per shop, in parallel, so offers arrive one by one.
 // Safe to run twice: a shop that already bid on a request is skipped.
 
 const MATCH_COUNT = 10; // more candidates = slower AI check, little gain
@@ -75,10 +76,40 @@ export async function runAgents(db: SupabaseClient, requestId: string): Promise<
   );
   if (candidates.length === 0) return { candidates: 0, relevant: 0, bids: 0 };
 
+  // 2-4. Each shop's agent works on its own, in parallel: it checks its own
+  // products, prices the best one and saves its offer the moment it's done.
+  // Offers then reach the buyer one by one, and one slow or failing shop
+  // never holds up or breaks the others.
+  const byShop = new Map<string, ProductRow[]>();
+  for (const p of candidates) byShop.set(p.shop_id, [...(byShop.get(p.shop_id) ?? []), p]);
+
+  const results = await Promise.allSettled(
+    [...byShop.values()].map((products) => withOneRetry(() => runShopAgent(db, request, products, similarity))),
+  );
+  const failed = results.filter((r) => r.status === "rejected");
+  for (const f of failed) console.error("shop agent failed:", (f as PromiseRejectedResult).reason);
+  // Only an outright failure (every shop errored) is an error for the caller.
+  if (failed.length === results.length) throw new Error("every shop agent failed");
+
+  const done = results.flatMap((r) => (r.status === "fulfilled" ? [r.value] : []));
+  return {
+    candidates: candidates.length,
+    relevant: done.reduce((n, r) => n + r.relevant, 0),
+    bids: done.reduce((n, r) => n + r.bid, 0),
+  };
+}
+
+/** One shop's agent: AI check of its candidates, price rules, save one offer. */
+async function runShopAgent(
+  db: SupabaseClient,
+  request: RequestRow,
+  products: ProductRow[],
+  similarity: Map<string, number>,
+): Promise<{ relevant: number; bid: 0 | 1 }> {
   // 2. AI check.
   const reviews = await reviewCandidates(
     { item: request.item, details: request.details, quantity: request.quantity, area: request.area },
-    candidates.map((p) => ({
+    products.map((p) => ({
       ref: p.id,
       shopName: p.shops.name,
       market: p.shops.market,
@@ -88,11 +119,11 @@ export async function runAgents(db: SupabaseClient, requestId: string): Promise<
       specs: p.specs,
     })),
   );
-  const relevant = candidates.filter((p) => reviews.get(p.id)?.relevant);
+  const relevant = products.filter((p) => reviews.get(p.id)?.relevant);
 
-  // 3. Price each relevant product, then keep each shop's best one:
+  // 3. Price each relevant product and keep the shop's best one:
   //    within budget first, then the closest match.
-  const best = new Map<string, { product: ProductRow; price: PriceResult; sim: number }>();
+  let best: { product: ProductRow; price: PriceResult; sim: number } | null = null;
   for (const product of relevant) {
     const price = priceBid({
       listPriceKobo: product.price_kobo,
@@ -102,14 +133,21 @@ export async function runAgents(db: SupabaseClient, requestId: string): Promise<
       quantity: request.quantity,
     });
     const sim = similarity.get(product.id) ?? 0;
-    const current = best.get(product.shop_id);
-    if (!current || isBetter({ price, sim }, current)) best.set(product.shop_id, { product, price, sim });
+    if (!best || isBetter({ price, sim }, best)) best = { product, price, sim };
   }
+  if (!best) return { relevant: 0, bid: 0 };
+
+  // The agents run in the background now, so the buyer may have accepted an
+  // offer (or changed the request) while this shop was thinking. Don't add
+  // an offer to a request that is no longer open.
+  const { data: still } = await db.from("requests").select("status").eq("id", request.id).maybeSingle();
+  if (still?.status !== "open") return { relevant: relevant.length, bid: 0 };
 
   // 4. Save. price_kobo is per unit: the database checks it against the floor.
-  const rows = [...best.values()].map(({ product, price, sim }) => {
-    const review = reviews.get(product.id)!;
-    return {
+  const { product, price, sim } = best;
+  const review = reviews.get(product.id)!;
+  const { error } = await db.from("bids").upsert(
+    {
       request_id: request.id,
       shop_id: product.shop_id,
       product_id: product.id,
@@ -125,14 +163,24 @@ export async function runAgents(db: SupabaseClient, requestId: string): Promise<
         within_budget: price.withinBudget,
         steps: price.steps, // includes the floor: shown to the merchant only
       },
-    };
-  });
-  if (rows.length > 0) {
-    const { error } = await db.from("bids").upsert(rows, { onConflict: "request_id,shop_id", ignoreDuplicates: true });
-    if (error) throw new Error(`save bids failed: ${error.message}`);
-  }
+    },
+    { onConflict: "request_id,shop_id", ignoreDuplicates: true },
+  );
+  if (error) throw new Error(`save bid failed: ${error.message}`);
+  return { relevant: relevant.length, bid: 1 };
+}
 
-  return { candidates: candidates.length, relevant: relevant.length, bids: rows.length };
+/** One shop's agent failing (a model error, or a reply that doesn't parse)
+    shouldn't lose that shop's offer: try once more after a short pause.
+    With every shop calling the model at once, occasional failures happen. */
+async function withOneRetry<T>(run: () => Promise<T>): Promise<T> {
+  try {
+    return await run();
+  } catch (err) {
+    console.warn("shop agent failed, retrying once:", err instanceof Error ? err.message : err);
+    await new Promise((r) => setTimeout(r, 800 + Math.random() * 700));
+    return run();
+  }
 }
 
 function isBetter(a: { price: PriceResult; sim: number }, b: { price: PriceResult; sim: number }): boolean {

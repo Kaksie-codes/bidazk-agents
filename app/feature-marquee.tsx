@@ -7,7 +7,7 @@ import styles from "./feature-marquee.module.css";
 type Tint = "green" | "amber" | "blue" | "violet" | "rose";
 
 const FEATURES: { label: string; icon: string; tint: Tint }[] = [
-  { label: "Escrow on every order", tint: "green", icon: "M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1h1zm2 0h6V7a3 3 0 0 0-6 0v3z" },
+  { label: "Escrow on online orders", tint: "green", icon: "M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1h1zm2 0h6V7a3 3 0 0 0-6 0v3z" },
   { label: "Wanted posts", tint: "blue", icon: "M10.5 3a7.5 7.5 0 0 1 6 12l4.3 4.3-1.4 1.4-4.3-4.3A7.5 7.5 0 1 1 10.5 3zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11z" },
   { label: "Bids from nearby shops", tint: "amber", icon: "M12 2a7 7 0 0 1 7 7c0 5-7 13-7 13S5 14 5 9a7 7 0 0 1 7-7zm0 4.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z" },
   { label: "Delivery deadlines and auto-refunds", tint: "green", icon: "M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm0 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16zm1 3v5.2l3.6 2.1-1 1.7L11 13.4V7h2z" },

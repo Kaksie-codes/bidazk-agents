@@ -1419,3 +1419,9 @@ a.feedProduct:hover {
     animation: none;
   }
 }
+
+/* The shop's own store link: the URL to copy, with a short why. */
+.storeLink {
+  display: grid;
+  gap: 0.85rem;
+}

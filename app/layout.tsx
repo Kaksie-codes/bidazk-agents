@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Archivo } from "next/font/google";
 import { MotionProvider } from "./motion";
+import { Highlighter } from "./highlighter";
 import { BrandLab, BRAND_LAB_BOOT } from "./brand-lab";
 import "./globals.css";
 
@@ -35,6 +36,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       )}
       <body>
         <MotionProvider>{children}</MotionProvider>
+        <Highlighter />
         {LAB && <BrandLab />}
       </body>
     </html>

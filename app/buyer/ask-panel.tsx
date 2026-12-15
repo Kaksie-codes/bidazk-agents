@@ -8,6 +8,7 @@ import ui from "../app-ui.module.css";
 import styles from "./ask.module.css";
 import { shrinkImage } from "@/lib/client/shrink-image";
 import { MAX_VOICE_SECONDS, useCanDictate, useClipRecorder, useDictation } from "./use-voice";
+import { naira } from "@/lib/bidding/price";
 
 type Card = {
   is_shopping_request: boolean;
@@ -18,7 +19,14 @@ type Card = {
   budget_naira: number | null;
   area: string | null;
   search_text: string;
+  sure: boolean;
+  budget_hints: number[];
 };
+
+// After the AI reads the ask: straight to shops when it is sure and has a
+// budget; one budget question when that is missing; the full check only
+// when the AI had to guess the item.
+type Step = "budget" | "review";
 
 type Photo = { id: string; blob: Blob; url: string };
 
@@ -27,10 +35,11 @@ const MAX_PHOTOS = 4;
 const PHOTO_MAX_SIDE = 1280;
 const EASE = [0.22, 1, 0.36, 1] as const;
 
+// Short labels keep the row on one line; a click fills in the full ask.
 const EXAMPLES = [
-  "Tokunbo iPhone 12, 128GB. My budget na 400k",
-  "Small generator for my fan and TV, under 250k",
-  "2 chest freezers for my fish business",
+  { label: "Tokunbo iPhone 12, ₦400k", text: "Tokunbo iPhone 12, 128GB. My budget na 400k" },
+  { label: "Generator for fan and TV", text: "Small generator for my fan and TV, under 250k" },
+  { label: "2 chest freezers", text: "2 chest freezers for my fish business" },
 ];
 
 // Cycles in the empty box, so it shows what people can ask.
@@ -70,6 +79,7 @@ export function AskPanel() {
   const [busy, setBusy] = useState<null | "reading" | "sending">(null);
   const [error, setError] = useState<string | null>(null);
   const [card, setCard] = useState<Card | null>(null);
+  const [step, setStep] = useState<Step | null>(null);
   const router = useRouter();
 
   const canDictate = useCanDictate();
@@ -142,15 +152,16 @@ export function AskPanel() {
         throw new Error("That doesn't sound like something to buy. Try: “I wan buy tokunbo iPhone 12, budget 400k”.");
       }
       setCard(c);
+      if (!c.sure) setStep("review");
+      else if (c.budget_naira === null) setStep("budget");
+      else return send(c);
     } catch (e) {
       setError(e instanceof Error ? e.message : "Something went wrong. Try again.");
-    } finally {
-      setBusy(null);
     }
+    setBusy(null);
   }
 
-  async function send() {
-    if (!card) return;
+  async function send(card: Card) {
     setBusy("sending");
     setError(null);
     const result = await sendRequest({
@@ -165,6 +176,7 @@ export function AskPanel() {
     });
     if (result.ok) {
       router.push(`/buyer/requests/${result.requestId}`);
+      // Stay busy until the next page replaces this one.
     } else {
       setBusy(null);
       setError(result.error);
@@ -174,6 +186,7 @@ export function AskPanel() {
   function startOver() {
     photos.forEach((p) => URL.revokeObjectURL(p.url));
     setCard(null);
+    setStep(null);
     setError(null);
     setText("");
     setPhotos([]);
@@ -185,23 +198,35 @@ export function AskPanel() {
     <div className={styles.stage}>
       <span className={styles.glow} aria-hidden="true" />
       <AnimatePresence mode="wait" initial={false}>
-        {card ? (
+        {card && step ? (
           <motion.div
-            key="review"
+            key={step}
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.4, ease: EASE }}
           >
-            <Review
-              card={card}
-              onCard={setCard}
-              photos={photos}
-              busy={busy}
-              error={error}
-              onSend={send}
-              onStartOver={startOver}
-            />
+            {step === "budget" ? (
+              <BudgetAsk
+                card={card}
+                photos={photos}
+                busy={busy}
+                error={error}
+                onSend={(budget) => send({ ...card, budget_naira: budget })}
+                onEdit={() => setStep("review")}
+                onStartOver={startOver}
+              />
+            ) : (
+              <Review
+                card={card}
+                onCard={setCard}
+                photos={photos}
+                busy={busy}
+                error={error}
+                onSend={() => send(card)}
+                onStartOver={startOver}
+              />
+            )}
           </motion.div>
         ) : (
           <motion.div
@@ -212,9 +237,9 @@ export function AskPanel() {
             transition={{ duration: 0.55, ease: EASE, delay: 0.15 }}
           >
             <div
-              className={`${styles.composer} ${live ? styles.composerLive : ""} ${busy === "reading" ? styles.composerBusy : ""}`}
+              className={`${styles.composer} ${live ? styles.composerLive : ""} ${busy ? styles.composerBusy : ""}`}
             >
-              {busy === "reading" && <span className={styles.progress} aria-hidden="true" />}
+              {busy && <span className={styles.progress} aria-hidden="true" />}
 
               {/* Attachments: photos and, without live dictation, the voice clip. */}
               <AnimatePresence initial={false}>
@@ -360,29 +385,47 @@ export function AskPanel() {
                   </AnimatePresence>
                 </div>
 
-                <button
-                  type="button"
-                  className={styles.send}
-                  onClick={readRequest}
-                  disabled={!ready || busy !== null}
-                  aria-label="Continue"
-                >
-                  {busy === "reading" ? (
-                    <>
-                      <span className={styles.spinner} aria-hidden="true" />
-                      <span className={styles.sendLabel}>Reading…</span>
-                    </>
-                  ) : (
-                    <>
-                      <span className={styles.sendLabel}>Continue</span>
-                      <Icon d={ICON.arrow} />
-                    </>
+                <div className={styles.sendArea}>
+                  {ready && busy === null && !live && (
+                    <span className={styles.hint} aria-hidden="true">
+                      <kbd>↵</kbd> to continue
+                    </span>
                   )}
-                </button>
+                  <button
+                    type="button"
+                    className={styles.send}
+                    onClick={readRequest}
+                    disabled={!ready || busy !== null}
+                    aria-label="Continue"
+                  >
+                    {busy ? (
+                      <>
+                        <span className={styles.spinner} aria-hidden="true" />
+                        <span className={styles.sendLabel}>{busy === "reading" ? "Reading…" : "Sending…"}</span>
+                      </>
+                    ) : (
+                      <>
+                        <span className={styles.sendLabel}>Continue</span>
+                        <Icon d={ICON.arrow} />
+                      </>
+                    )}
+                  </button>
+                </div>
               </div>
             </div>
 
             <AnimatePresence>
+              {busy === "sending" && (
+                <motion.p
+                  className={styles.status}
+                  role="status"
+                  initial={{ opacity: 0, y: -6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0 }}
+                >
+                  Got it: <strong>{card?.item}</strong>. Sending it to shops near you…
+                </motion.p>
+              )}
               {error && (
                 <motion.p
                   className={styles.error}
@@ -403,11 +446,11 @@ export function AskPanel() {
               </span>
               {EXAMPLES.map((ex, i) => (
                 <motion.button
-                  key={ex}
+                  key={ex.label}
                   type="button"
                   className={styles.example}
                   onClick={() => {
-                    setText(ex);
+                    setText(ex.text);
                     setSpoke(false);
                   }}
                   disabled={busy !== null || live}
@@ -415,7 +458,8 @@ export function AskPanel() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.45, ease: EASE, delay: 0.35 + i * 0.08 }}
                 >
-                  {ex}
+                  {ex.label}
+                  <Icon d={ICON.arrow} />
                 </motion.button>
               ))}
             </div>
@@ -461,6 +505,143 @@ function ClipPlayer({ clip }: { clip: Blob }) {
   return <audio controls src={url} className={styles.clipAudio} />;
 }
 
+/** The one question asked before sending, and only when no budget was given:
+    shops use it to price, rank and decide how much to take off. */
+function BudgetAsk({
+  card,
+  photos,
+  busy,
+  error,
+  onSend,
+  onEdit,
+  onStartOver,
+}: {
+  card: Card;
+  photos: Photo[];
+  busy: null | "reading" | "sending";
+  error: string | null;
+  onSend: (budgetNaira: number | null) => void;
+  onEdit: () => void;
+  onStartOver: () => void;
+}) {
+  const [other, setOther] = useState("");
+  const [picked, setPicked] = useState<number | "none" | null>(null);
+  const amount = Number(other.replace(/[^\d]/g, ""));
+  const sending = busy === "sending";
+
+  function go(choice: number | "none") {
+    if (busy) return;
+    setPicked(choice);
+    onSend(choice === "none" ? null : choice);
+  }
+
+  return (
+    <div className={`${styles.composer} ${styles.ask} ${sending ? styles.composerBusy : ""}`}>
+      {sending && <span className={styles.progress} aria-hidden="true" />}
+
+      <div className={styles.understood}>
+        {photos[0] && (
+          /* eslint-disable-next-line @next/next/no-img-element -- local blob preview */
+          <img className={styles.understoodPhoto} src={photos[0].url} alt="" />
+        )}
+        <div className={styles.understoodText}>
+          <span className={styles.understoodLabel}>
+            <Icon d={ICON.spark} />
+            Got it
+          </span>
+          <p className={styles.understoodItem}>
+            {card.quantity > 1 ? `${card.quantity} × ` : ""}
+            {card.item}
+          </p>
+          {(card.details || card.area) && (
+            <p className={styles.understoodMeta}>{[card.details, card.area].filter(Boolean).join(" · ")}</p>
+          )}
+        </div>
+        <button type="button" className={styles.editLink} onClick={onEdit} disabled={busy !== null}>
+          Edit
+        </button>
+      </div>
+
+      <div className={styles.question}>
+        <h2 className={styles.questionTitle}>What&apos;s your budget?</h2>
+        <p className={ui.muted}>Shops use it to price their offers, and their agents bargain toward it.</p>
+      </div>
+
+      {card.budget_hints.length > 0 && (
+        <div className={styles.budgets} role="group" aria-label="Pick a budget">
+          {card.budget_hints.map((b, i) => (
+            <motion.button
+              key={b}
+              type="button"
+              className={`${styles.budget} ${picked === b ? styles.budgetOn : ""}`}
+              onClick={() => go(b)}
+              disabled={busy !== null}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.35, ease: EASE, delay: 0.1 + i * 0.06 }}
+            >
+              <span className={styles.budgetUpTo}>Up to</span>
+              {naira(b * 100)}
+              {picked === b && sending && <span className={styles.spinner} aria-hidden="true" />}
+            </motion.button>
+          ))}
+        </div>
+      )}
+
+      <form
+        className={styles.otherRow}
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (amount > 0) go(amount);
+        }}
+      >
+        <label className={styles.otherField}>
+          <span className={styles.naira} aria-hidden="true">
+            ₦
+          </span>
+          <input
+            inputMode="numeric"
+            placeholder={card.budget_hints.length ? "Or type your own" : "Type your budget"}
+            aria-label="Your budget in naira"
+            value={other ? Number(amount).toLocaleString("en-NG") : ""}
+            onChange={(e) => setOther(e.target.value)}
+            disabled={busy !== null}
+          />
+        </label>
+        <button type="submit" className={styles.send} disabled={!(amount > 0) || busy !== null}>
+          {picked === amount && sending ? (
+            <>
+              <span className={styles.spinner} aria-hidden="true" />
+              <span className={styles.sendLabel}>Sending…</span>
+            </>
+          ) : (
+            <>
+              <span className={styles.sendLabel}>Send</span>
+              <Icon d={ICON.arrow} />
+            </>
+          )}
+        </button>
+      </form>
+
+      <div className={styles.askFoot}>
+        <button type="button" className={styles.skip} onClick={() => go("none")} disabled={busy !== null}>
+          {picked === "none" && sending ? "Sending…" : "No budget, just show me offers"}
+        </button>
+        <button type="button" className={styles.skip} onClick={onStartOver} disabled={busy !== null}>
+          Start over
+        </button>
+      </div>
+
+      {error && <p className={ui.error}>{error}</p>}
+      {sending && (
+        <p className={styles.askNote} role="status">
+          Sending it to shops near you…
+        </p>
+      )}
+    </div>
+  );
+}
+
 function Review({
   card,
   onCard,
@@ -497,8 +678,12 @@ function Review({
       </div>
 
       <div>
-        <h2 className={ui.h2}>Check your request</h2>
-        <p className={ui.muted}>Fix anything we got wrong, then send it to nearby shops.</p>
+        <h2 className={ui.h2}>{card.sure ? "Check your request" : "Did we get this right?"}</h2>
+        <p className={ui.muted}>
+          {card.sure
+            ? "Change anything you like, then send it to nearby shops."
+            : "We weren't sure what you meant. Fix anything we got wrong, then send it to nearby shops."}
+        </p>
       </div>
 
       <div className={styles.fields}>
@@ -548,7 +733,7 @@ function Review({
           {busy === "sending" ? (
             <>
               <span className={styles.spinner} aria-hidden="true" />
-              Asking nearby shops…
+              Sending…
             </>
           ) : (
             "Send to shops"
@@ -559,7 +744,7 @@ function Review({
         </button>
       </div>
       {busy === "sending" && (
-        <p className={ui.muted}>Each matching shop&apos;s sales agent is pricing an offer for you. This takes a few seconds.</p>
+        <p className={ui.muted}>Sending it to shops near you…</p>
       )}
     </div>
   );

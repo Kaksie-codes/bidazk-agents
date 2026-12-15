@@ -189,7 +189,7 @@ export default function WhyBidazkPage() {
                 The buyer will not pay first and the shop will not deliver
                 first, so the money waits in between. It leaves the buyer when
                 they accept a bid, and reaches the shop only when the deal is
-                done. These rules hold for every order:
+                done. These rules hold for every order paid through Bidazk:
               </p>
               <ul className={styles.rules}>
                 {rules.map((r) => (

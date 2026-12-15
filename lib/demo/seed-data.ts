@@ -53,6 +53,9 @@ export const DEMO_BUYERS = [
   { username: "ime", displayName: "Ime Etuk" },
 ];
 
+/** Settles disputed escrow orders (the contract's arbiter signs for them). */
+export const DEMO_REFEREE = { username: "referee", displayName: "Bidazk referee" };
+
 export const SEED_SHOPS: SeedShop[] = [
   {
     slug: "etim-phones",

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import SiteHeader from "../site-header";
 import SiteFooter from "../site-footer";
 import AppCard from "../app-card";
@@ -150,6 +151,9 @@ export default function ShopsPage() {
                 { title: "Customers order and pay into escrow", body: "Payment waits in escrow until they confirm they got the item, so you never fall for a fake transfer alert." },
               ]}
             />
+            <p className={s.note}>
+              See a real one: <Link href="/store/ita-tokunbo">Ita Tokunbo Store</Link>, built from its stock.
+            </p>
           </div>
           {/* The chat phone alone: a photo of someone holding their own phone
               behind it read as two phones telling two different stories. */}
@@ -213,7 +217,7 @@ export default function ShopsPage() {
             </div>
             <div>
               <b>Never touches money</b>
-              <span>It cannot accept for the buyer or move funds. Payment always goes through escrow.</span>
+              <span>It cannot accept for the buyer or move funds. Orders paid online always go through escrow.</span>
             </div>
             <div>
               <b>Always explained</b>
@@ -287,19 +291,22 @@ export default function ShopsPage() {
             <div className={s.priceText}>
               <h3 className={how.h3}>So how does Bidazk make money?</h3>
               <p className={how.body}>
-                From marketplace sales that complete through escrow, and from
-                demand reports for brands and importers. Those reports only ever
-                use counts for an area, never a buyer&apos;s name.
+                Mostly from the Sales Agent, the paid add-on that bids on
+                buyers&apos; requests for you. Then from a small fee on orders
+                paid online through escrow, and from demand reports for brands
+                and importers. Those reports only ever use counts for an area,
+                never a buyer&apos;s name.
               </p>
               <p className={how.body}>
                 The tools stay free because every shop that uses them makes the
-                matching better for everyone.
+                matching better for everyone. And a buyer who would rather come
+                to your shop and pay at the counter can: that sale is all yours.
               </p>
               <h3 className={`${how.h3} ${s.priceSecond}`}>And the escrow?</h3>
               <p className={how.body}>
-                Every marketplace order is paid into escrow. The money waits
-                until the buyer confirms delivery, and a missed deadline
-                refunds the buyer automatically.
+                Every order paid online goes into escrow. The money waits until
+                the buyer confirms delivery, and a missed deadline refunds the
+                buyer automatically.
               </p>
             </div>
           </div>

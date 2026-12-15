@@ -6,6 +6,7 @@ import SectionLabel from "../section-label";
 import { getShop, getShopBids, getShopProducts } from "./data";
 import { Icon } from "./icons";
 import { OfferList } from "./offer-list";
+import { ShareLink } from "../store/share-link";
 import styles from "./seller.module.css";
 
 export const metadata: Metadata = { title: "Overview · Your shop · Bidazk" };
@@ -26,9 +27,12 @@ export default async function SellerOverview() {
     getShop(seller.shop.id),
   ]);
 
-  const won = bids.filter((b) => b.status === "accepted");
-  const waiting = bids.filter((b) => b.status === "offered").length;
-  const sales = won.reduce((sum, b) => sum + b.reasoning.total_kobo, 0);
+  // The offer and acceptance numbers describe the sales agent, so store-link
+  // orders (no agent involved) are left out of them. They are sales all the same.
+  const agentBids = bids.filter((b) => b.reasoning.source !== "store");
+  const won = agentBids.filter((b) => b.status === "accepted");
+  const waiting = agentBids.filter((b) => b.status === "offered").length;
+  const sales = bids.filter((b) => b.status === "accepted").reduce((sum, b) => sum + b.reasoning.total_kobo, 0);
   const inStock = products.filter((p) => p.stock_qty > 0);
   const units = inStock.reduce((sum, p) => sum + p.stock_qty, 0);
   const low = products.filter((p) => p.stock_qty <= LOW_STOCK).sort((a, b) => a.stock_qty - b.stock_qty);
@@ -54,7 +58,7 @@ export default async function SellerOverview() {
           <span className={styles.statIcon}>
             <Icon name="offers" />
           </span>
-          <strong className={styles.statValue}>{bids.length}</strong>
+          <strong className={styles.statValue}>{agentBids.length}</strong>
           <span className={styles.statLabel}>Offers made</span>
           <span className={styles.statNote}>{waiting} waiting for the buyer</span>
         </div>
@@ -65,7 +69,7 @@ export default async function SellerOverview() {
           <strong className={styles.statValue}>{won.length}</strong>
           <span className={styles.statLabel}>Accepted</span>
           <span className={styles.statNote}>
-            {bids.length ? `${Math.round((won.length / bids.length) * 100)}% of offers` : "No offers yet"}
+            {agentBids.length ? `${Math.round((won.length / agentBids.length) * 100)}% of offers` : "No offers yet"}
           </span>
         </div>
         <div className={styles.stat}>
@@ -85,6 +89,23 @@ export default async function SellerOverview() {
           <span className={styles.statNote}>{units} units on the shelf</span>
         </div>
       </section>
+
+      {shop.slug && (
+        <section className={`${styles.panel} ${styles.storeLink}`}>
+          <div className={styles.panelHead}>
+            <h2 className={styles.panelTitle}>Your store link</h2>
+            <Link className={styles.link} href={`/store/${shop.slug}`} target="_blank">
+              Open your store ↗
+            </Link>
+          </div>
+          <p className={styles.panelNote}>
+            Your {inStock.length} in-stock {inStock.length === 1 ? "item shows" : "items show"} here with photos and
+            prices, and it updates as you sell. Put it in your WhatsApp status or Instagram bio. Customers order and pay
+            into escrow.
+          </p>
+          <ShareLink path={`/store/${shop.slug}`} title={shop.name} showUrl />
+        </section>
+      )}
 
       <section className={styles.panel}>
         <div className={styles.panelHead}>
@@ -119,14 +140,14 @@ export default async function SellerOverview() {
         <section className={styles.panel}>
           <div className={styles.panelHead}>
             <h2 className={styles.panelTitle}>Latest offers</h2>
-            {bids.length > 0 && (
+            {agentBids.length > 0 && (
               <Link className={styles.link} href="/seller/agent">
-                See all {bids.length} →
+                See all {agentBids.length} →
               </Link>
             )}
           </div>
-          {bids.length ? (
-            <OfferList bids={bids.slice(0, 3)} />
+          {agentBids.length ? (
+            <OfferList bids={agentBids.slice(0, 3)} />
           ) : (
             <div className={styles.empty}>
               <span className={styles.emptyIcon}>
