@@ -10,7 +10,8 @@
     "seed": "tsx --env-file=.env.local scripts/seed.ts",
     "typecheck": "tsc --noEmit",
     "test": "tsx --test \"lib/**/*.test.ts\"",
-    "photos": "tsx scripts/photos.ts"
+    "photos": "tsx scripts/photos.ts",
+    "embeddings": "tsx --env-file=.env.local scripts/embeddings.ts"
   },
   "dependencies": {
     "@google/genai": "^3.9.0",

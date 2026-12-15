@@ -1,6 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { embedTexts, toPgVector } from "@/lib/ai/embed";
+import { toPgVector } from "@/lib/ai/embed";
 import { hashPassword } from "@/lib/auth/password";
+import { seedVectors } from "./embedding-cache";
 import { DEMO_BUYERS, DEMO_PASSWORD, SEED_SHOPS, seedImages, type SeedProduct } from "./seed-data";
 
 export const PRODUCT_IMAGE_BUCKET = "product-images";
@@ -21,12 +22,13 @@ export function productEmbeddingText(
  * Wipes all demo data and restores the 12 seed shops, their products and the
  * demo accounts. Used by `pnpm seed` and, later, the "Reset demo" button.
  *
- * Embeddings are computed BEFORE anything is deleted, so if Gemini fails the
- * existing data is left untouched.
+ * Embeddings come from lib/demo/seed-embeddings.json; only products whose
+ * text changed since it was built go to Gemini. They are gathered BEFORE
+ * anything is deleted, so if Gemini fails the existing data is left untouched.
  */
 export async function resetDemo(db: SupabaseClient) {
   const allProducts = SEED_SHOPS.flatMap((s) => s.products);
-  const vectors = await embedTexts(allProducts.map(productEmbeddingText), "document");
+  const { vectors, embedded } = await seedVectors(allProducts.map(productEmbeddingText));
 
   // Deleting shops cascades to their products, seller accounts and bids.
   // Deleting accounts cascades to buyers' requests.
@@ -90,7 +92,7 @@ export async function resetDemo(db: SupabaseClient) {
   ];
   await check(db.from("accounts").insert(accountRows), "insert accounts");
 
-  return { shops: shops.length, products: productRows.length, accounts: accountRows.length };
+  return { shops: shops.length, products: productRows.length, accounts: accountRows.length, embedded };
 }
 
 /** Photos sellers uploaded with "Add an item" go when their products do.
