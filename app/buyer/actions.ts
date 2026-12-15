@@ -7,6 +7,8 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { embedTexts, toPgVector } from "@/lib/ai/embed";
 import { runAgents } from "@/lib/agents/run";
 import { needsReask } from "@/lib/bidding/reask";
+import { lowestAllowedKobo } from "@/lib/bidding/price";
+import { CounterError, answerCounter, counterReply, type CounterOutcome } from "@/lib/bidding/counter";
 import { revalidatePath } from "next/cache";
 import { after } from "next/server";
 
@@ -117,6 +119,106 @@ export async function acceptBid(requestId: string, bidId: string): Promise<{ ok:
   if (!data) return { ok: false, error: "This offer is no longer available." };
   revalidatePath(`/buyer/requests/${requestId}`, "layout"); // the offers and the order page under it
   return { ok: true };
+}
+
+type CounterBid = {
+  id: string;
+  status: string;
+  message: string | null;
+  requests: { id: string; buyer_id: string; status: string; quantity: number; budget_kobo: number | null };
+  products: { price_kobo: number; floor_price_kobo: number; shops: { max_discount_pct: number } };
+  reasoning: {
+    total_kobo: number;
+    quantity: number;
+    steps?: { rule: string; detail: string }[];
+    counter?: unknown;
+  } & Record<string, unknown>;
+};
+
+export type CounterResult =
+  | { ok: true; outcome: CounterOutcome; totalKobo: number; reply: string }
+  | { ok: false; error: string };
+
+/**
+ * The buyer proposes a lower price for one offer, once. The shop's agent
+ * answers by fixed rules (lib/bidding/counter.ts) inside the shop's current
+ * floor and max discount, read fresh here, never from the client. The bid's
+ * new price goes through the database's floor trigger like any other.
+ */
+export async function counterOffer(requestId: string, bidId: string, counterNaira: number): Promise<CounterResult> {
+  const buyer = await requireBuyer();
+  if (!Number.isInteger(counterNaira) || counterNaira <= 0 || counterNaira > 1_000_000_000)
+    return { ok: false, error: "Enter the price you'd like to pay, in naira." };
+
+  const db = createAdminClient();
+  const { data: bid } = await db
+    .from("bids")
+    .select(
+      "id, status, message, reasoning, requests!inner(id, buyer_id, status, quantity, budget_kobo), products!inner(price_kobo, floor_price_kobo, shops!inner(max_discount_pct))",
+    )
+    .eq("id", bidId)
+    .eq("request_id", requestId)
+    .maybeSingle()
+    .overrideTypes<CounterBid, { merge: false }>();
+  if (!bid || bid.requests.buyer_id !== buyer.id) return { ok: false, error: "Offer not found." };
+  if (bid.requests.status !== "open" || bid.status !== "offered")
+    return { ok: false, error: "This offer is no longer open." };
+  if (bid.reasoning.counter) return { ok: false, error: "You've already countered this offer." };
+
+  const quantity = bid.requests.quantity;
+  const offered = bid.reasoning.total_kobo;
+  const p = bid.products;
+  const lowest = lowestAllowedKobo(p.price_kobo, p.floor_price_kobo, Number(p.shops.max_discount_pct)) * quantity;
+  const asked = counterNaira * 100;
+  const budget = bid.requests.budget_kobo;
+
+  let result;
+  try {
+    // The shop may have raised its floor since the offer: never go under it now,
+    // but never above what was already offered either.
+    result = answerCounter({ offeredTotalKobo: offered, lowestTotalKobo: Math.min(lowest, offered), counterTotalKobo: asked, quantity });
+  } catch (err) {
+    if (err instanceof CounterError) return { ok: false, error: err.message };
+    throw err;
+  }
+  const reply = counterReply(result.outcome, result.totalKobo, asked, offered <= lowest);
+
+  const counter = {
+    asked_kobo: asked,
+    before_kobo: offered,
+    outcome: result.outcome,
+    total_kobo: result.totalKobo,
+    reply,
+    at: new Date().toISOString(),
+  };
+  // Conditional write: only if still offered and not countered (a double tap,
+  // or another tab, finds nothing to update).
+  const { data: saved, error } = await db
+    .from("bids")
+    .update({
+      price_kobo: result.unitPriceKobo,
+      reasoning: {
+        ...bid.reasoning,
+        unit_price_kobo: result.unitPriceKobo,
+        total_kobo: result.totalKobo,
+        within_budget: budget === null ? null : result.totalKobo <= budget,
+        steps: [...(bid.reasoning.steps ?? []), { rule: "Counter-offer", detail: result.detail }],
+        counter,
+      },
+    })
+    .eq("id", bidId)
+    .eq("status", "offered")
+    .is("reasoning->counter", null)
+    .select("id");
+  if (error) {
+    console.error("counter failed:", error);
+    return { ok: false, error: "Couldn't send your counter. Please try again." };
+  }
+  if (!saved?.length) return { ok: false, error: "This offer changed. Refresh to see it." };
+
+  revalidatePath(`/buyer/requests/${requestId}`, "layout");
+  revalidatePath("/seller", "layout");
+  return { ok: true, outcome: result.outcome, totalKobo: result.totalKobo, reply };
 }
 
 const EditSchema = z.object({

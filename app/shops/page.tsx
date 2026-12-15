@@ -35,6 +35,10 @@ const NEXT = [
   {
     group: "Sell in your chats",
     items: [
+      {
+        title: "Your Sales Agent in WhatsApp and Telegram",
+        body: "The same agent answers your customers' messages from your stock, haggles inside your floor and closes the sale with an escrow payment link.",
+      },
       { title: "Escrow payment links", body: "Selling on WhatsApp or Instagram? Send a link. The buyer pays into escrow and you deliver knowing the money is real." },
       { title: "Order on WhatsApp", body: "Customers pick items on your store link and send you one complete order with the total already worked out." },
       { title: "QR code for your counter", body: "Print your store link as a QR code for your shop front, flyers and packaging." },
@@ -54,7 +58,7 @@ const NEXT = [
     items: [
       { title: "Coupons, influencer links and points", body: "Discount codes for a sale, links that pay creators a commission, and points that bring buyers back." },
       { title: "Verified shops and reviews", body: "A verified badge once we have checked your business, and reviews that only buyers with a completed escrow deal can leave." },
-      { title: "An agent that replies for you", body: "Your Sales Agent also answers customer messages and follows up on bids that were not accepted, in your shop's name." },
+      { title: "Follow-ups on open offers", body: "When a buyer hasn't picked an offer yet, your agent sends a friendly reminder. It never lowers your price on its own." },
     ],
   },
 ];
@@ -231,8 +235,9 @@ export default function ShopsPage() {
           <SectionLabel icon="planned" tone="sand">Planned</SectionLabel>
           <h2 className={how.h2}>Coming next for shops</h2>
           <p className={`${how.lede} ${s.narrow}`}>
-            Beyond the four tools above, this is what we plan to build next.
-            None of it is live yet.
+            Today your Sales Agent works on Bidazk: it answers buyers&apos;
+            requests with offers while you serve customers. Next, it works in
+            your own chats. None of the items below is live yet.
           </p>
           <div className={s.nextGrid}>
             {NEXT.map((g) => (

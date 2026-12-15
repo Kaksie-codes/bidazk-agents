@@ -27,6 +27,7 @@ export function OfferList({ bids }: { bids: ShopBid[] }) {
         const status = STATUS[b.status];
         const qty = b.reasoning.quantity;
         const budget = b.requests.budget_kobo;
+        const c = b.reasoning.counter;
         return (
           <li key={b.id} className={`${styles.offer} ${status.cls}`}>
             <div className={styles.offerHead}>
@@ -70,7 +71,7 @@ export function OfferList({ bids }: { bids: ShopBid[] }) {
                   <Link className={styles.replyName} href={`/seller/stock/${b.products.id}`}>
                     {b.products.name}
                   </Link>
-                  <strong className={styles.replyPrice}>{naira(b.reasoning.total_kobo)}</strong>
+                  <strong className={styles.replyPrice}>{naira(c ? c.before_kobo : b.reasoning.total_kobo)}</strong>
                 </div>
                 <p className={styles.replyMsg}>“{b.message}”</p>
               </div>
@@ -78,6 +79,37 @@ export function OfferList({ bids }: { bids: ShopBid[] }) {
                 <Icon name="spark" />
               </span>
             </div>
+
+            {/* The buyer's counter and how the agent answered it. */}
+            {c && (
+              <>
+                <div className={styles.ask}>
+                  <span className={styles.askAvatar} aria-hidden="true">
+                    <Icon name="buyer" />
+                  </span>
+                  <div className={styles.askBubble}>
+                    <span className={styles.askLabel}>The buyer countered</span>
+                    <p className={styles.askItem}>{naira(c.asked_kobo)}</p>
+                  </div>
+                </div>
+                <div className={styles.reply}>
+                  <div className={styles.replyBubble}>
+                    <span className={styles.replyLabel}>
+                      <Icon name="spark" />{" "}
+                      {c.outcome === "agreed"
+                        ? `Your agent agreed · ${naira(c.total_kobo)}`
+                        : c.outcome === "best"
+                          ? `Your agent came down to ${naira(c.total_kobo)}`
+                          : "Your agent declined"}
+                    </span>
+                    <p className={styles.replyMsg}>“{c.reply}”</p>
+                  </div>
+                  <span className={styles.replyAvatar} aria-hidden="true">
+                    <Icon name="spark" />
+                  </span>
+                </div>
+              </>
+            )}
 
             <details className={styles.why}>
               <summary>How it set the price</summary>

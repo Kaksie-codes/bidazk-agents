@@ -1373,3 +1373,52 @@
 .detailHead .storeLink {
   margin-left: auto;
 }
+
+/* Counter-offers: the buyer's counter and the agent's answer. */
+.footActions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.counterThread {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.counterMine {
+  justify-self: end;
+  display: grid;
+  max-width: 80%;
+  padding: 0.65rem 1rem 0.75rem;
+  border-radius: 16px 4px 16px 16px;
+  background: var(--tint-sky);
+  line-height: 1.4;
+}
+
+.counterInput {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+
+.counterInput input {
+  font-size: 1.1rem;
+  font-weight: 650;
+}
+
+.counterNote {
+  font-size: 0.82rem;
+  color: var(--text-tertiary);
+}
+
+@media (max-width: 600px) {
+  .footActions {
+    flex: 1;
+    justify-content: flex-end;
+  }
+}

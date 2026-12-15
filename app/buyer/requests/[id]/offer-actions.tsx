@@ -2,7 +2,7 @@
 
 import { useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { acceptBid, askShopsAgain, updateRequest } from "../../actions";
+import { acceptBid, askShopsAgain, counterOffer, updateRequest } from "../../actions";
 import { naira } from "@/lib/bidding/price";
 import { orderHref } from "@/lib/escrow/stage";
 import { possessive } from "@/lib/possessive";
@@ -128,6 +128,155 @@ export function AcceptButton({ offer, large = true }: { offer: AcceptOffer; larg
             </button>
           </div>
         </div>
+      </dialog>
+    </div>
+  );
+}
+
+/**
+ * "Counter" lets the buyer propose a lower price, once per offer. The shop's
+ * agent answers at once by the shop's own rules (counterOffer); the answer
+ * shows here and stays on the offer card. The trigger hides once the offer
+ * has been countered, but the dialog stays mounted so the buyer can read the
+ * reply after the page refreshes under it.
+ */
+export function CounterButton({
+  requestId,
+  bidId,
+  shopName,
+  totalKobo,
+  countered,
+}: {
+  requestId: string;
+  bidId: string;
+  shopName: string;
+  totalKobo: number;
+  countered: boolean;
+}) {
+  const ref = useRef<HTMLDialogElement>(null);
+  const [pending, start] = useTransition();
+  const [digits, setDigits] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const [answer, setAnswer] = useState<{ reply: string; totalKobo: number; outcome: string } | null>(null);
+  const first = shopName.split(" ")[0];
+  const amount = Number(digits);
+
+  function open() {
+    setError(null);
+    ref.current?.showModal();
+  }
+
+  // Once answered, the page refreshes under the dialog (still "pending" for a
+  // moment); closing must work then too.
+  function close() {
+    if (!pending || answer) ref.current?.close();
+  }
+
+  function send(e: React.FormEvent) {
+    e.preventDefault();
+    setError(null);
+    if (!amount) return setError("Enter the price you'd like to pay.");
+    if (amount * 100 >= totalKobo) return setError(`Enter less than ${naira(totalKobo)}, or accept the offer as it is.`);
+    start(async () => {
+      const r = await counterOffer(requestId, bidId, amount);
+      if (!r.ok) setError(r.error);
+      else setAnswer({ reply: r.reply, totalKobo: r.totalKobo, outcome: r.outcome });
+    });
+  }
+
+  if (countered && !answer) return null;
+
+  return (
+    <div className={styles.action}>
+      {!countered && (
+        <button className={`${ui.btnGhost} ${ui.btnLarge}`} onClick={open} aria-haspopup="dialog">
+          Counter
+        </button>
+      )}
+
+      <dialog
+        ref={ref}
+        className={styles.confirm}
+        aria-labelledby={`counter-${bidId}`}
+        onCancel={(e) => pending && !answer && e.preventDefault()}
+        onClick={(e) => {
+          e.stopPropagation();
+          if (e.target === e.currentTarget) close();
+        }}
+      >
+        {answer ? (
+          <div className={styles.confirmInner} aria-live="polite">
+            <h2 id={`counter-${bidId}`} className={styles.confirmTitle}>
+              {answer.outcome === "agreed" ? `${first} agreed` : answer.outcome === "best" ? `${first} came down` : `${first} said no`}
+            </h2>
+            <div className={styles.counterThread}>
+              <p className={styles.counterMine}>
+                <span className={styles.agentLabel}>You offered</span>
+                <strong className={ui.money}>{naira(amount * 100)}</strong>
+              </p>
+              <div className={styles.agent}>
+                <span className={styles.agentAvatar} aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M12 2l2.2 6.3L20.5 10.5l-6.3 2.2L12 19l-2.2-6.3L3.5 10.5l6.3-2.2L12 2z" fill="currentColor" />
+                  </svg>
+                </span>
+                <div className={styles.bubble}>
+                  <span className={styles.agentLabel}>{first}&apos;s sales agent</span>
+                  <p>{answer.reply}</p>
+                </div>
+              </div>
+            </div>
+            <p className={ui.muted}>
+              The offer {answer.outcome === "declined" ? "stays" : "is now"} at{" "}
+              <strong className={ui.money}>{naira(answer.totalKobo)}</strong>. Accept it from the
+              offer when you&apos;re ready.
+            </p>
+            <div className={styles.confirmActions}>
+              <button type="button" className={`${ui.btnPrimary} ${ui.btnLarge}`} onClick={close}>
+                Back to offers
+              </button>
+            </div>
+          </div>
+        ) : (
+          <form className={styles.confirmInner} onSubmit={send}>
+            <h2 id={`counter-${bidId}`} className={styles.confirmTitle}>
+              Counter {possessive(shopName)} offer
+            </h2>
+            <p className={ui.muted}>
+              {first} offered <strong className={ui.money}>{naira(totalKobo)}</strong>. Say what you&apos;d pay and{" "}
+              {possessive(first)} sales agent answers right away, within the shop&apos;s own prices.
+            </p>
+            <label className={ui.field}>
+              Your price
+              <span className={styles.counterInput}>
+                <span aria-hidden="true">₦</span>
+                <input
+                  className={ui.input}
+                  inputMode="numeric"
+                  autoComplete="off"
+                  placeholder={Math.round((totalKobo * 0.95) / 100).toLocaleString("en-NG")}
+                  value={digits ? amount.toLocaleString("en-NG") : ""}
+                  onChange={(e) => setDigits(e.target.value.replace(/\D/g, "").slice(0, 10))}
+                  disabled={pending}
+                />
+              </span>
+            </label>
+            <p className={styles.counterNote}>You can counter each offer once, so make it your real price.</p>
+            {error && (
+              <p className={ui.errorText} role="alert">
+                {error}
+              </p>
+            )}
+            <div className={styles.confirmActions}>
+              <button type="button" className={ui.btnGhost} onClick={close} disabled={pending}>
+                Cancel
+              </button>
+              <button type="submit" className={`${ui.btnPrimary} ${ui.btnLarge}`} disabled={pending}>
+                {pending ? `${first} is thinking…` : "Send counter"}
+              </button>
+            </div>
+          </form>
+        )}
       </dialog>
     </div>
   );

@@ -57,13 +57,18 @@ const FAQS: { topic: Topic; q: string; a: string }[] = [
   },
   {
     topic: "shops",
+    q: "Does the agent work on WhatsApp or Telegram?",
+    a: "Not yet. Today your Sales Agent works on Bidazk: it answers buyers' requests with offers, and when a buyer counters, it answers inside your floor. Next, the same agent will answer your own WhatsApp and Telegram customers from your stock and close the sale with an escrow payment link.",
+  },
+  {
+    topic: "shops",
     q: "What stops a buyer lying that it never arrived?",
     a: "Once you mark the item delivered, the buyer's refund path closes. They can only dispute, inside a time limit, and a referee decides. Courier proof of delivery and a handover PIN come next.",
   },
   {
     topic: "shops",
     q: "What is coming next for shops?",
-    a: "Escrow payment links for sales you agree in WhatsApp or Instagram chats, ordering on WhatsApp from your store link, a QR code for your counter, the Bidazk app with alerts, an order board and customer list, bulk upload, coupons and influencer links, and verified shops with reviews. None of it is live yet; the full list is on the For shops page.",
+    a: "Your Sales Agent in WhatsApp and Telegram chats, escrow payment links for sales you agree in WhatsApp or Instagram chats, ordering on WhatsApp from your store link, a QR code for your counter, the Bidazk app with alerts, an order board and customer list, bulk upload, coupons and influencer links, and verified shops with reviews. None of it is live yet; the full list is on the For shops page.",
   },
   {
     topic: "brands",

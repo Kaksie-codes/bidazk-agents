@@ -16,6 +16,8 @@ export type ShopBid = {
     steps: { rule: string; detail: string }[];
     /** "store" when a customer ordered from the store link; absent for the agent's own offers. */
     source?: "store";
+    /** Set once the buyer countered; total_kobo above is then the price after it. */
+    counter?: { asked_kobo: number; before_kobo: number; outcome: "agreed" | "best" | "declined"; total_kobo: number; reply: string };
   };
   products: { id: string; name: string; images: string[] };
   requests: { item: string; details: string | null; budget_kobo: number | null; area: string | null };

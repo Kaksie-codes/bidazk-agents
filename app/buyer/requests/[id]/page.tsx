@@ -7,7 +7,7 @@ import { naira } from "@/lib/bidding/price";
 import { AccountBar } from "../../../account-bar";
 import SectionLabel from "../../../section-label";
 import SiteFooter from "../../../site-footer";
-import { AcceptButton, AskAgainButton, RaiseBudgetButton, type AcceptOffer } from "./offer-actions";
+import { AcceptButton, AskAgainButton, CounterButton, RaiseBudgetButton, type AcceptOffer } from "./offer-actions";
 import { RequestTicket } from "./request-ticket";
 import { LiveOffers, UnlessStale, WhileAsking } from "./live-offers";
 import { OfferPreview } from "./offer-preview";
@@ -43,7 +43,14 @@ type BidRow = {
   match_reason: string;
   status: "offered" | "accepted" | "declined";
   created_at: string;
-  reasoning: { list_price_kobo: number; total_kobo: number; quantity: number; within_budget: boolean | null };
+  reasoning: {
+    list_price_kobo: number;
+    total_kobo: number;
+    quantity: number;
+    within_budget: boolean | null;
+    /** Set once the buyer countered: what they asked and how the agent answered. */
+    counter?: { asked_kobo: number; before_kobo: number; outcome: "agreed" | "best" | "declined"; total_kobo: number; reply: string };
+  };
   shops: { name: string; slug: string; market: string; area: string };
   products: { name: string; condition: "new" | "fairly_used"; images: string[]; specs: Spec[] };
 };
@@ -306,6 +313,7 @@ function OfferCard({
   stage: Stage | null;
 }) {
   const r = bid.reasoning;
+  const c = r.counter;
   const listTotal = r.list_price_kobo * r.quantity;
   const saved = listTotal - r.total_kobo;
   const answeredIn = Math.max(1, Math.round((new Date(bid.created_at).getTime() - askedAt) / 1000));
@@ -321,6 +329,11 @@ function OfferCard({
       {r.within_budget === true && <span className={`${ui.chip} ${ui.chipGreen}`}>Fits your budget</span>}
       {r.within_budget === false && <span className={`${ui.chip} ${ui.chipDanger}`}>Above your budget</span>}
       {saved > 0 && <span className={`${ui.chip} ${ui.chipAgent}`}>Agent took {naira(saved)} off</span>}
+      {c && (
+        <span className={`${ui.chip} ${c.outcome === "declined" ? "" : ui.chipGreen}`}>
+          {c.outcome === "agreed" ? "Counter accepted" : c.outcome === "best" ? "Came down on your counter" : "Counter declined"}
+        </span>
+      )}
     </div>
   );
   const price = (
@@ -381,7 +394,7 @@ function OfferCard({
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d={SPARKLE} fill="currentColor" />
               </svg>
-              <span>{bid.message}</span>
+              <span>{c ? c.reply : bid.message}</span>
             </p>
           </div>
         </div>
@@ -432,6 +445,26 @@ function OfferCard({
                   </div>
                 </div>
 
+                {c && (
+                  <div className={styles.counterThread}>
+                    <p className={styles.counterMine}>
+                      <span className={styles.agentLabel}>You countered</span>
+                      <strong className={ui.money}>{naira(c.asked_kobo)}</strong>
+                    </p>
+                    <div className={styles.agent}>
+                      <span className={styles.agentAvatar} aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                          <path d={SPARKLE} fill="currentColor" />
+                        </svg>
+                      </span>
+                      <div className={styles.bubble}>
+                        <span className={styles.agentLabel}>{bid.shops.name.split(" ")[0]}&apos;s sales agent</span>
+                        <p>{c.reply}</p>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
                 <p className={styles.reason}>
                   <strong>Why it matches:</strong> {bid.match_reason}
                 </p>
@@ -444,7 +477,16 @@ function OfferCard({
                     <span className={ui.muted}>You pay</span>
                     <strong className={ui.money}>{naira(r.total_kobo)}</strong>
                   </span>
-                  <AcceptButton offer={offer} />
+                  <div className={styles.footActions}>
+                    <CounterButton
+                      requestId={requestId}
+                      bidId={bid.id}
+                      shopName={bid.shops.name}
+                      totalKobo={r.total_kobo}
+                      countered={!!c}
+                    />
+                    <AcceptButton offer={offer} />
+                  </div>
                 </div>
               ) : stage ? (
                 <div className={styles.panelAccept}>
@@ -466,7 +508,18 @@ function OfferCard({
               )
             }
           />
-          {canAccept && <AcceptButton offer={offer} />}
+          {canAccept && (
+            <div className={styles.footActions}>
+              <CounterButton
+                requestId={requestId}
+                bidId={bid.id}
+                shopName={bid.shops.name}
+                totalKobo={r.total_kobo}
+                countered={!!c}
+              />
+              <AcceptButton offer={offer} />
+            </div>
+          )}
           {stage && (
             <div className={styles.chosenRow}>
               <span className={styles.chosen}>
