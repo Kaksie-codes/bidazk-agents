@@ -5,6 +5,7 @@ import { getShop } from "./data";
 import Logo from "../logo";
 import { ProfileMenu } from "./profile-menu";
 import { SellerNav } from "./seller-nav";
+import { SellerLive } from "./live-updates";
 import styles from "./dashboard.module.css";
 
 /* The shop dashboard: a quiet header (logo and the profile menu) and a
@@ -45,7 +46,9 @@ export default async function SellerLayout({ children }: { children: ReactNode }
             </small>
           </Link>
         </aside>
-        <main className={styles.main}>{children}</main>
+        <main className={styles.main}>
+          <SellerLive>{children}</SellerLive>
+        </main>
       </div>
     </div>
   );

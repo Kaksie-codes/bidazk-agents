@@ -137,7 +137,7 @@ export default async function SellerOverview() {
       </section>
 
       <div className={styles.split}>
-        <section className={styles.panel}>
+        <section className={styles.offerSection}>
           <div className={styles.panelHead}>
             <h2 className={styles.panelTitle}>Latest offers</h2>
             {agentBids.length > 0 && (

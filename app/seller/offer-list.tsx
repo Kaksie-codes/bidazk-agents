@@ -2,6 +2,7 @@ import Link from "next/link";
 import { naira } from "@/lib/bidding/price";
 import type { ShopBid } from "./data";
 import { Icon } from "./icons";
+import { FreshBadge } from "./live-updates";
 import styles from "./seller.module.css";
 
 const STATUS = {
@@ -35,7 +36,10 @@ export function OfferList({ bids }: { bids: ShopBid[] }) {
                 <span className={styles.offerDot} aria-hidden="true" />
                 {status.label}
               </span>
-              <span className={styles.offerWhen}>{ago(b.created_at)}</span>
+              <span className={styles.offerWhen}>
+                <FreshBadge id={b.id} />
+                {ago(b.created_at)}
+              </span>
             </div>
 
             {/* The buyer's side. */}

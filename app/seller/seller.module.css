@@ -404,6 +404,9 @@
 }
 
 .offerWhen {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-size: 0.8rem;
   color: var(--text-tertiary);
 }
@@ -1692,4 +1695,96 @@ a.pageLink:hover {
 .storeLink {
   display: grid;
   gap: 0.85rem;
+}
+
+/* ---- live updates: "Just now" on a changed offer, and toasts */
+
+.freshBadge {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--agent-fill);
+  color: var(--agent-text);
+  font-size: 0.74rem;
+  font-weight: 700;
+  animation: fresh-in 0.4s ease;
+}
+
+.offer:has(.freshBadge) {
+  border-color: var(--agent-border);
+  box-shadow: 0 0 0 3px var(--agent-fill);
+  transition: box-shadow 0.4s ease, border-color 0.4s ease;
+}
+
+.toasts {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 50;
+  display: grid;
+  gap: 10px;
+  width: min(380px, calc(100vw - 40px));
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 13px 16px;
+  border-radius: 14px;
+  background: var(--bg-inverse);
+  color: var(--text-on-inverse);
+  font-size: 0.9rem;
+  line-height: 1.45;
+  text-decoration: none;
+  box-shadow: 0 12px 32px rgba(20, 20, 20, 0.22);
+  pointer-events: auto;
+  animation: toast-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.toastDot {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin-top: 6px;
+  border-radius: 50%;
+  background: var(--agent-icon);
+}
+
+.toastGood .toastDot {
+  background: var(--green-500);
+}
+
+.toastWarn .toastDot {
+  background: var(--danger-500);
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes fresh-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast,
+  .freshBadge {
+    animation: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .toasts {
+    right: 12px;
+    left: 12px;
+    bottom: 12px;
+    width: auto;
+  }
 }
