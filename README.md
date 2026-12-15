@@ -4,7 +4,7 @@
 
 Built for the **Calabar Build Hackathon 2026** (theme: *Solve local problems with AI*).
 
-**Live demo: [bidazk-agents.vercel.app](https://bidazk-agents.vercel.app)** · [Try the demo flow](#try-the-demo-flow)
+**Live demo: [bidazk.com](https://bidazk.com)** · [Try the demo flow](#try-the-demo-flow)
 
 > 🚧 **Work in progress.** The sprint runs 14–18 December 2026. This README is updated as features land. Anything unfinished or mocked is labelled as such.
 
@@ -57,7 +57,7 @@ The password for every account is `demo1234` (the login cards fill it in).
 
 The whole deal, from asking to getting paid, takes about five minutes. Use two browser windows, because one window holds one login: a normal window for the buyer and a private window for the shop.
 
-**1. Ask (buyer).** Open [Find a product](https://bidazk-agents.vercel.app/buyer) and type, say or snap what you want, for example *"Tokunbo iPhone 12 128GB, my budget is 450k"*. You land on your request page.
+**1. Ask (buyer).** Open [Find a product](https://bidazk.com/buyer) and type, say or snap what you want, for example *"Tokunbo iPhone 12 128GB, my budget is 450k"*. You land on your request page.
 
 **2. Watch the offers come in.** Within about 30 seconds, each shop that stocks a match answers through its sales agent: a price, a photo and a short message. Offers are ranked by budget fit, then price. Tap one to see its photos, details and why it matches. If nothing fits your budget, the page says so and offers to raise it to the closest price.
 
@@ -66,7 +66,7 @@ The whole deal, from asking to getting paid, takes about five minutes. Use two b
 - a little under it, it offers its lowest price;
 - far under it, it declines and the original offer stands.
 
-**4. Watch it from the shop's side.** In the private window, open [Log in to your shop](https://bidazk-agents.vercel.app/login) and pick the shop whose offer you countered. Its dashboard shows the request, its agent's offer with the pricing steps behind it, and your counter with the agent's reply. Keep this window open: it updates by itself within a few seconds as the buyer acts, with a short notice for each new event.
+**4. Watch it from the shop's side.** In the private window, open [Log in to your shop](https://bidazk.com/login) and pick the shop whose offer you countered. Its dashboard shows the request, its agent's offer with the pricing steps behind it, and your counter with the agent's reply. Keep this window open: it updates by itself within a few seconds as the buyer acts, with a short notice for each new event.
 
 **5. Accept (buyer).** Tap **Accept offer**, then **Accept and continue**. The other offers are declined and you land on the order page.
 
@@ -83,7 +83,7 @@ If the buyer does nothing for 3 minutes (the demo's inspection window), the shop
 **9. Settle a dispute (referee).** If you reported a problem, log in as the referee and use **Settle dispute** to split the money between buyer and shop. The contract only lets it go to that order's buyer and shop.
 
 **Also try:**
-- **Store links.** Every shop has a public storefront, for example [/store/ita-tokunbo](https://bidazk-agents.vercel.app/store/ita-tokunbo). Buyers order at list price straight into escrow. Shops share the link from their dashboard.
+- **Store links.** Every shop has a public storefront, for example [/store/ita-tokunbo](https://bidazk.com/store/ita-tokunbo). Buyers order at list price straight into escrow. Shops share the link from their dashboard.
 - **Shop settings.** Switch the agent off and on, change its maximum discount, and edit prices, floors and stock.
 
 **Reset demo** (in the page header, or the shop's profile menu) puts all 12 shops back to their products only, with no requests, offers or orders.
