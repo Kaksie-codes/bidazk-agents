@@ -38,7 +38,7 @@ export default function FaqPage() {
         >
           <Faq initialTopic="all" readTopicFromUrl />
           <p style={{ marginTop: "2.5rem", textAlign: "center" }}>
-            <Link href="/" style={{ fontWeight: 600, color: "var(--green-700)" }}>
+            <Link href="/" style={{ fontWeight: 600, color: "var(--brand)" }}>
               ← Back to the home page
             </Link>
           </p>

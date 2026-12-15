@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Archivo } from "next/font/google";
 import { MotionProvider } from "./motion";
+import { BrandLab, BRAND_LAB_BOOT } from "./brand-lab";
 import "./globals.css";
 
 /* Two fonts, one job each.
@@ -19,11 +20,22 @@ export const metadata: Metadata = {
     "Buyers say what they want. Shops bid to supply it. Free tools for merchants, escrow for everyone.",
 };
 
+// The palette and logo switcher: development only.
+const LAB = process.env.NODE_ENV !== "production";
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={archivo.variable}>
+    // suppressHydrationWarning: in development the Brand lab sets
+    // data-palette / data-logo on <html> before React hydrates.
+    <html lang="en" className={archivo.variable} suppressHydrationWarning={LAB}>
+      {LAB && (
+        <head>
+          <script dangerouslySetInnerHTML={{ __html: BRAND_LAB_BOOT }} />
+        </head>
+      )}
       <body>
         <MotionProvider>{children}</MotionProvider>
+        {LAB && <BrandLab />}
       </body>
     </html>
   );

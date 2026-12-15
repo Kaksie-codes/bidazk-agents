@@ -97,7 +97,7 @@
   height: 1em;
   margin-left: 1px;
   vertical-align: -0.15em;
-  background: var(--green-700);
+  background: var(--brand);
   animation: blink 1s steps(1) infinite;
 }
 
@@ -132,9 +132,9 @@
 }
 
 .radius .radiusOn {
-  border-color: var(--green-700);
-  background: var(--green-50);
-  color: var(--green-800);
+  border-color: var(--brand);
+  background: var(--brand-tint);
+  color: var(--brand-strong);
 }
 
 .primary {
@@ -151,7 +151,7 @@
 }
 
 .primaryOff {
-  background: var(--sage-200);
+  background: var(--bg-muted);
   color: var(--text-placeholder);
 }
 
@@ -206,14 +206,14 @@
   height: 4px;
   margin: 0.7rem 1.5rem 0.5rem;
   border-radius: 2px;
-  background: var(--sage-200);
+  background: var(--bg-muted);
   overflow: hidden;
 }
 
 .findingTrack span {
   display: block;
   height: 100%;
-  background: var(--green-700);
+  background: var(--brand);
   transform-origin: left center;
 }
 
@@ -270,7 +270,7 @@
 }
 
 .offerBest {
-  border-color: var(--green-300);
+  border-color: var(--brand-glow);
 }
 
 .mono {
@@ -313,7 +313,7 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--green-700);
+  background: var(--brand);
 }
 
 .offerMeta {
@@ -327,7 +327,7 @@
 }
 
 .star {
-  color: var(--warning-600);
+  color: var(--warning-text);
   font-weight: 600;
 }
 
@@ -433,8 +433,8 @@
   height: 44px;
   margin: 0 auto 0.6rem;
   border-radius: 50%;
-  background: var(--green-50);
-  color: var(--green-800);
+  background: var(--brand-tint);
+  color: var(--brand-strong);
 }
 
 .heldIcon svg {
@@ -458,12 +458,12 @@
 
 .heldSteps span {
   padding-top: 0.4rem;
-  border-top: 3px solid var(--sage-200);
+  border-top: 3px solid var(--border-default);
 }
 
 .heldSteps .heldDone {
-  border-top-color: var(--green-700);
-  color: var(--green-800);
+  border-top-color: var(--brand);
+  color: var(--brand-strong);
 }
 
 @media (prefers-reduced-motion: reduce) {

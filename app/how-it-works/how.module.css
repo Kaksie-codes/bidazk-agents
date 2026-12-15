@@ -23,7 +23,7 @@
   font-size: 0.95rem;
   font-weight: 600;
   letter-spacing: -0.005em;
-  color: var(--green-800);
+  color: var(--brand-strong);
   margin-bottom: 0.8rem;
 }
 
@@ -31,7 +31,7 @@
   font-family: var(--font-display), Georgia, serif;
   font-size: clamp(2.2rem, 5.6vw, 4rem);
   font-weight: 600;
-  font-variation-settings: "SOFT" 20, "WONK" 1, "opsz" 100;
+  font-variation-settings: "opsz" 100;
   line-height: 1.02;
   letter-spacing: -0.035em;
   text-wrap: balance;
@@ -39,16 +39,11 @@
   margin-bottom: 1.2rem;
 }
 
-.h1 em {
-  font-style: normal;
-  color: var(--brand-strong);
-}
-
 .h2 {
   font-family: var(--font-display), Georgia, serif;
   font-size: clamp(1.75rem, 3.6vw, 2.6rem);
   font-weight: 600;
-  font-variation-settings: "SOFT" 20, "WONK" 1, "opsz" 60;
+  font-variation-settings: "opsz" 60;
   line-height: 1.08;
   letter-spacing: -0.025em;
   text-wrap: balance;
@@ -181,7 +176,7 @@
     left: 40px;
     right: -1.5rem;
     height: 2px;
-    background: var(--green-300);
+    background: var(--brand-glow);
   }
 }
 
@@ -219,13 +214,13 @@
 
 /* Disputed is the exception path; Settled is final. */
 .sDisputed {
-  background: var(--warning-50);
-  box-shadow: inset 0 0 0 1px var(--warning-100);
+  background: var(--warning-fill);
+  box-shadow: inset 0 0 0 1px var(--warning-line);
 }
 
 .sSettled {
-  background: var(--green-50);
-  box-shadow: inset 0 0 0 1px var(--green-200);
+  background: var(--brand-tint);
+  box-shadow: inset 0 0 0 1px var(--brand-line);
 }
 
 .edge {
@@ -238,14 +233,14 @@
   font-size: 0.76rem;
   font-weight: 600;
   text-align: center;
-  color: var(--green-800);
+  color: var(--brand-strong);
 }
 
 .arrowRight,
 .arrowDown {
   position: relative;
   display: block;
-  background: var(--green-700);
+  background: var(--brand);
 }
 
 /* Phones: every arrow points down, in reading order. */
@@ -260,7 +255,7 @@
   position: absolute;
   left: -4px;
   bottom: -2px;
-  border-top: 8px solid var(--green-700);
+  border-top: 8px solid var(--brand);
   border-left: 5px solid transparent;
   border-right: 5px solid transparent;
 }
@@ -321,7 +316,7 @@
     bottom: -4px;
     border-top: 5px solid transparent;
     border-bottom: 5px solid transparent;
-    border-left: 8px solid var(--green-700);
+    border-left: 8px solid var(--brand);
     border-right: 0;
   }
 

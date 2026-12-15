@@ -1,0 +1,122 @@
+/* ============================================================================
+   Palette archive and experiments
+   ----------------------------------------------------------------------------
+   tokens.css holds the live palette (v6, "amber only"). Every palette we have
+   tried or are trying lives here as an override, so nothing is thrown away
+   and any of them can be switched on in the browser:
+
+     (no attribute)                  v6 "amber only": the live palette (tokens.css)
+     <html data-palette="green">     v4, the original green brand
+     <html data-palette="amber">     v5, amber identity with green buttons
+     <html data-palette="marigold">  experiment: marigold with ink buttons
+
+   In development the Brand lab panel (brand-lab.tsx) sets the attribute.
+   To ship a palette: copy its values into tokens.css and delete the rest.
+
+   Bug fixes from 2026-12-15 apply to every palette and are NOT undone here:
+   success is petrol, placeholder text is #737373, green text on mint uses
+   the deep green. Only brand choices differ between palettes.
+   ========================================================================== */
+
+/* ── v4 "green" (archived) ─────────────────────────────────────────────
+   Bidazk Green everywhere: logo, accent words, testimonials band, footer.
+   Retired because #00844A sits 6 degrees of hue from Bumpa's #009444. */
+:root[data-palette="green"] {
+  --action-primary: var(--green-700);
+  --action-primary-hover: var(--green-800);
+  --action-primary-text: #ffffff;
+  --action-subtle: var(--green-50);
+  --action-subtle-text: var(--green-800);
+  --focus-ring: var(--green-800);
+  --brand: var(--green-700);
+  --brand-strong: var(--green-800);
+  --brand-tint: var(--green-50);
+  --brand-wash: var(--green-100);
+  --brand-line: var(--green-200);
+  --brand-glow: var(--green-300);
+  --brand-bright: var(--green-400);
+  --info-fill: var(--green-50);
+  --info-text: var(--green-800);
+  --bid-new-fill: var(--green-50);
+  --bid-new-text: var(--green-800);
+  --action-on-inverse: var(--green-400);
+  --accent-word: var(--green-800);
+  --highlight: transparent;
+  --wash-lead: var(--tint-green);
+  --bg-brand-block: var(--green-700);
+  --bg-footer: var(--green-950);
+  --accent-on-inverse: var(--green-300);
+  --inverse-glow: var(--green-700);
+}
+
+/* ── v5 "amber" (archived): amber identity, green buttons ──────────────
+   Amber logo, highlights and dark sections, with Bidazk Green kept for
+   everything you press. Retired: two strong colours competed for the
+   brand, where every reference brand uses one. */
+:root[data-palette="amber"] {
+  --action-primary: var(--green-700);
+  --action-primary-hover: var(--green-800);
+  --action-primary-text: #ffffff;
+  --action-subtle: var(--green-50);
+  --action-subtle-text: var(--green-800);
+  --focus-ring: var(--green-800);
+  --brand: var(--green-700);
+  --brand-strong: var(--green-800);
+  --brand-tint: var(--green-50);
+  --brand-wash: var(--green-100);
+  --brand-line: var(--green-200);
+  --brand-glow: var(--green-300);
+  --brand-bright: var(--green-400);
+  --info-fill: var(--green-50);
+  --info-text: var(--green-800);
+  --bid-new-fill: var(--green-50);
+  --bid-new-text: var(--green-800);
+  --wash-lead: var(--amber-200);
+  --action-on-inverse: var(--green-400);
+}
+
+/* ── experiment "marigold": yellow and black ───────────────────────────
+   The signature moves from amber (hue 42) to a deeper marigold (hue 38),
+   further from MTN's lemon yellow (hue 48). Buttons and every former green
+   brand role become ink, so the whole site reads as two colours. Green is
+   gone from the brand; petrol still marks success.
+   Ink on marigold-500: 7.69:1. White on ink buttons: 16.3:1. */
+:root[data-palette="marigold"] {
+  --amber-50: #fff6e5;
+  --amber-100: #fee9c0;
+  --amber-200: #fcd78a;
+  --amber-300: #f9bf4f;
+  --amber-400: #f7ae2a;
+  --amber-500: #f5a00a;
+  --amber-600: #d98600;
+  --amber-700: #a86300;
+  --amber-800: #7a4700;
+  --amber-900: #573300;
+  --amber-950: #2e1b00;
+
+  --action-primary: #202021;
+  --action-primary-hover: #000000;
+  --action-primary-text: #ffffff;
+  --action-subtle: var(--amber-50);
+  --action-subtle-text: #202021;
+  --focus-ring: #202021;
+
+  --brand: #202021;
+  --brand-strong: #000000;
+  --brand-tint: var(--amber-50);
+  --brand-wash: var(--amber-100);
+  --brand-line: var(--amber-200);
+  --brand-glow: var(--amber-300);
+  --brand-bright: var(--amber-400);
+
+  --info-fill: var(--amber-50);
+  --info-text: #202021;
+  --bid-new-fill: var(--amber-50);
+  --bid-new-text: #202021;
+
+  --wash-lead: var(--amber-200);
+
+  /* On ink the action turns marigold with an ink label. */
+  --action-on-inverse: var(--amber-500);
+  --action-on-inverse-text: #202021;
+}

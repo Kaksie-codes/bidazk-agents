@@ -35,12 +35,12 @@
 }
 
 .chip:focus-visible {
-  outline: 2px solid var(--green-700);
+  outline: 2px solid var(--brand);
   outline-offset: 2px;
 }
 
 .chipOn {
-  border-color: var(--green-700);
+  border-color: var(--brand);
   color: #ffffff;
 }
 
@@ -53,7 +53,7 @@
   position: absolute;
   inset: -1px;
   border-radius: 999px;
-  background: var(--green-700);
+  background: var(--brand);
 }
 
 .chipLabel {
@@ -108,7 +108,7 @@
   top: 0;
   bottom: 0;
   width: 3px;
-  background: var(--green-700);
+  background: var(--brand);
   transform: scaleY(0);
   transform-origin: top;
   transition: transform 0.28s ease;
@@ -119,8 +119,8 @@
 }
 
 .itemOpen {
-  border-color: var(--green-200);
-  box-shadow: 0 14px 32px -22px rgba(0, 132, 74, 0.45);
+  border-color: var(--brand-line);
+  box-shadow: 0 14px 32px -22px color-mix(in srgb, var(--action-primary) 45%, transparent);
 }
 
 .itemOpen::before {
@@ -142,7 +142,7 @@
 }
 
 .q:focus-visible {
-  outline: 2px solid var(--green-700);
+  outline: 2px solid var(--brand);
   outline-offset: -2px;
   border-radius: 14px;
 }
@@ -163,7 +163,7 @@
   font-size: 0.74rem;
   font-weight: 600;
   letter-spacing: 0;
-  color: var(--green-700);
+  color: var(--brand);
 }
 
 /* Plus that turns into a cross. */
@@ -194,7 +194,7 @@
 }
 
 .itemOpen .icon {
-  background: var(--green-700);
+  background: var(--brand);
   transform: rotate(45deg);
 }
 
@@ -234,8 +234,8 @@
 }
 
 .allLink a:hover {
-  border-color: var(--green-700);
-  color: var(--green-700);
+  border-color: var(--brand);
+  color: var(--brand);
 }
 
 .more {
@@ -246,7 +246,7 @@
 }
 
 .more a {
-  color: var(--green-700);
+  color: var(--brand);
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 3px;

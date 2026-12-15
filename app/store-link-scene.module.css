@@ -27,7 +27,7 @@
 .back {
   font-size: 1.25rem;
   line-height: 1;
-  color: var(--green-700);
+  color: var(--brand);
 }
 
 .avatar,
@@ -59,7 +59,7 @@
 
 .who small {
   font-size: 0.64rem;
-  color: var(--green-700);
+  color: var(--brand);
 }
 
 .thread {
@@ -129,7 +129,7 @@
 }
 
 .ticksRead path {
-  stroke: var(--green-700);
+  stroke: var(--brand);
 }
 
 .dots {
@@ -175,7 +175,7 @@
   padding: 0.35rem;
   border-radius: 8px;
   background: #f4f4f4;
-  border-left: 3px solid var(--green-700);
+  border-left: 3px solid var(--brand);
   overflow: hidden;
   transition: background 0.15s ease;
 }
@@ -216,7 +216,7 @@
 }
 
 .url {
-  color: var(--green-700) !important;
+  color: var(--brand) !important;
 }
 
 /* Message box and keyboard */
@@ -244,7 +244,7 @@
 }
 
 .inputFocus {
-  box-shadow: 0 0 0 1.5px var(--green-200);
+  box-shadow: 0 0 0 1.5px var(--brand-line);
 }
 
 .inputText {
@@ -265,7 +265,7 @@
   width: 1.5px;
   height: 0.95rem;
   margin-left: 1px;
-  background: var(--green-700);
+  background: var(--brand);
   animation: caret 1s steps(1) infinite;
 }
 
@@ -289,7 +289,7 @@
 }
 
 .sendReady {
-  background: var(--green-700);
+  background: var(--brand);
 }
 
 .send svg {
@@ -380,7 +380,7 @@
   right: 0;
   bottom: 0;
   height: 2px;
-  background: var(--green-700);
+  background: var(--brand);
   transform-origin: left center;
   transition: opacity 0.3s ease;
 }
@@ -479,7 +479,7 @@
 }
 
 .orderDown {
-  background: var(--green-700);
+  background: var(--brand);
 }
 
 .shimmer {
@@ -566,7 +566,7 @@
   display: block;
   padding: 0.6rem;
   border-radius: 10px;
-  background: var(--green-700);
+  background: var(--brand);
   color: #ffffff;
   text-align: center;
   font-size: 0.76rem;
@@ -585,7 +585,7 @@
   flex: none;
   width: 12px;
   height: 12px;
-  color: var(--green-700);
+  color: var(--brand);
 }
 
 .homeBar {

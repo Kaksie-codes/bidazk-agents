@@ -26,7 +26,7 @@
 .back {
   font-size: 1.2rem;
   line-height: 1;
-  color: var(--green-700);
+  color: var(--brand);
 }
 
 .item {
@@ -79,8 +79,8 @@
 }
 
 .bannerDone {
-  background: var(--green-50);
-  border-color: var(--green-200);
+  background: var(--brand-tint);
+  border-color: var(--brand-line);
 }
 
 .bannerIcon {
@@ -95,7 +95,7 @@
 }
 
 .bannerDone .bannerIcon {
-  background: var(--green-700);
+  background: var(--brand);
 }
 
 .bannerIcon svg {
@@ -156,13 +156,13 @@
 }
 
 .stepDone .dot {
-  border-color: var(--green-700);
-  background: var(--green-700);
+  border-color: var(--brand);
+  background: var(--brand);
 }
 
 .stepNext .dot {
-  border-color: var(--green-700);
-  box-shadow: 0 0 0 4px var(--green-100);
+  border-color: var(--brand);
+  box-shadow: 0 0 0 4px var(--brand-wash);
 }
 
 .line {
@@ -177,7 +177,7 @@
 .lineFill {
   position: absolute;
   inset: 0;
-  background: var(--green-700);
+  background: var(--brand);
   transform-origin: top center;
 }
 
@@ -230,13 +230,13 @@
 }
 
 .confirmReady {
-  background: var(--green-700);
+  background: var(--brand);
   color: #ffffff;
 }
 
 .confirmDone {
-  background: var(--green-50);
-  color: var(--green-800);
+  background: var(--brand-tint);
+  color: var(--brand-strong);
 }
 
 .dispute {

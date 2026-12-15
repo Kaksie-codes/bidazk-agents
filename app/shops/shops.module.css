@@ -20,8 +20,8 @@
 }
 
 .nav a:hover {
-  border-color: var(--green-700);
-  color: var(--green-700);
+  border-color: var(--brand);
+  color: var(--brand);
 }
 
 /* Anchored sections clear the sticky header. */
@@ -98,16 +98,16 @@
 }
 
 .statusLive {
-  border-color: var(--green-200);
-  background: var(--green-50);
-  color: var(--green-700);
+  border-color: var(--brand-line);
+  background: var(--brand-tint);
+  color: var(--brand);
 }
 
 .dot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--green-600);
+  background: var(--brand);
 }
 
 .steps {
@@ -138,8 +138,8 @@
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  background: var(--green-50);
-  color: var(--green-700);
+  background: var(--brand-tint);
+  color: var(--brand);
   font-size: 0.78rem;
   font-weight: 700;
 }
@@ -157,7 +157,7 @@
 }
 
 .note a {
-  color: var(--green-700);
+  color: var(--brand);
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -272,7 +272,7 @@
   gap: 0.15rem;
   padding-bottom: 1rem;
   margin-bottom: 0.9rem;
-  border-bottom: 1.5px dashed var(--sage-300);
+  border-bottom: 1.5px dashed var(--border-strong);
   text-align: center;
 }
 
@@ -310,7 +310,7 @@
   order: 1;
   flex: 1;
   min-width: 1rem;
-  border-bottom: 1.5px dotted var(--sage-400);
+  border-bottom: 1.5px dotted var(--border-heavy);
   translate: 0 -0.25em;
 }
 
@@ -325,7 +325,7 @@
   align-items: baseline;
   margin-top: 1rem;
   padding-top: 0.9rem;
-  border-top: 1.5px dashed var(--sage-300);
+  border-top: 1.5px dashed var(--border-strong);
   font-weight: 650;
 }
 
@@ -334,7 +334,7 @@
   font-size: 2rem;
   font-weight: 700;
   letter-spacing: -0.03em;
-  color: var(--green-700);
+  color: var(--brand);
 }
 
 .receiptFoot {

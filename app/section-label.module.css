@@ -49,14 +49,14 @@
 /* Live status: a green dot with a soft ring, the one place colour means
    "this is running now". */
 .live {
-  color: var(--green-700);
+  color: var(--brand);
 }
 
 .live svg {
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  box-shadow: 0 0 0 3px var(--green-200);
+  box-shadow: 0 0 0 3px var(--brand-line);
 }
 
 .onDark {

@@ -55,8 +55,8 @@
 
 .net_online,
 .net_synced {
-  background: var(--green-50);
-  color: var(--green-700);
+  background: var(--brand-tint);
+  color: var(--brand);
 }
 
 .net_offline {
@@ -95,8 +95,8 @@
 }
 
 .posTilePressed {
-  border-color: var(--green-700);
-  box-shadow: 0 0 0 2px var(--green-100);
+  border-color: var(--brand);
+  box-shadow: 0 0 0 2px var(--brand-wash);
 }
 
 .posImg {
@@ -180,7 +180,7 @@
 }
 
 .posChargeDone {
-  background: var(--green-700);
+  background: var(--brand);
 }
 
 .posQueue {
@@ -230,7 +230,7 @@
 
 .chatHead small {
   font-size: 0.64rem;
-  color: var(--green-700);
+  color: var(--brand);
 }
 
 .chatBack {
@@ -344,7 +344,7 @@
   padding: 0.4rem;
   border-radius: 8px;
   background: #f6f7f6;
-  border-left: 3px solid var(--green-700);
+  border-left: 3px solid var(--brand);
   overflow: hidden;
 }
 
@@ -364,7 +364,7 @@
 }
 
 .linkCard small:first-of-type {
-  color: var(--green-700);
+  color: var(--brand);
 }
 
 .linkThumb {
@@ -561,7 +561,7 @@
   width: 30px;
   height: 30px;
   border-radius: 8px;
-  background: var(--green-700);
+  background: var(--brand);
   color: #ffffff;
 }
 
@@ -691,7 +691,7 @@
 .restockBar {
   height: 7px;
   border-radius: 7px;
-  background: var(--green-100);
+  background: var(--brand-wash);
   overflow: hidden;
 }
 
@@ -739,7 +739,7 @@
 }
 
 .ctaDone {
-  background: var(--green-700);
+  background: var(--brand);
 }
 
 .toast {

@@ -1,21 +1,30 @@
 /* ============================================================================
-   Bidazk Color System v4
+   Bidazk Color System v6
    ----------------------------------------------------------------------------
-   Revised 2026-08-13. Rationale: docs/color-system.md
+   Revised 2026-12-15.
 
-   Anchored on values extracted from Upwork's live site, chosen because Upwork
-   is the closest structural analogue to Bidazk: a reverse marketplace where
-   demand is posted and supply bids for it.
+   ONE BRAND COLOUR: Market Amber #FFB60A, on white, with ink and greys.
+   60-30-10: white ground, ink and greys for text and dark sections, amber
+   for the brand 10%: buttons (ink labels), the logo awning, headline
+   highlights, pale amber fills. Green is not a brand colour: Jiji
+   (#00831E), Bumpa (#009444) and Chowdeck already own green in Nigerian
+   commerce. Petrol marks success; coral marks danger.
+   Earlier palettes (green v4, amber + green buttons v5) are kept in
+   palettes.css.
 
-   What that buys us:
-     - #14A800 is a yellow-leaning green (hue ~113). Bumpa's #009444 is
-       blue-leaning (hue ~148). 35 degrees apart, so we read as green without
-       reading as Bumpa.
-     - #001E00 is a green-black rather than a neutral black. It is what makes
-       the dark sections feel considered instead of default.
-     - #F7FAF7 is an off-white with a green cast. Softer on the eye than pure
-       white on a bright screen, and it makes white cards actually read as
-       raised rather than blending into the page.
+   Why green was dropped. v4 said its green sat 35 degrees of hue away from
+   Bumpa's #009444, anchored on Upwork's #14A800. The values later moved to
+   #00844A, which is hue 154 against Bumpa's 148: six degrees, the same
+   green to the eye. The neutrals (#202021, #454545, #F8F8F8, #F2F2F2) and
+   the cream tint #FFF8E7 are Bumpa's exact values too; neutrals and panel
+   tints don't identify a brand, so they stay.
+
+   Contrast (WCAG 2, checked 2026-12-15):
+     ink on --action-primary #FFB60A .......... 9.26:1
+     ink on --action-primary-hover #E59A00 .... 6.94:1
+     --signature-text #7A4D00 on white ........ 7.27:1  (on amber-50: 6.86)
+     --text-placeholder #737373 on white ...... 4.74:1
+     NEVER put white text on amber (1.76:1) or amber text on white (1.76:1).
 
    Structure:
      1. Raw scales:      never used directly in components
@@ -24,7 +33,8 @@
 
    Rules:
      - Components reference semantic tokens only, never raw scale values.
-     - Green is action. Petrol is success. Never swap them.
+     - Amber is the brand and the action. Petrol is success. Never swap them.
+     - Amber never carries text on white; amber fills carry ink text.
      - Agent Violet is reserved for autonomous agent activity.
      - Bid states always pair color with an icon and a text label.
    ========================================================================== */
@@ -32,22 +42,35 @@
 :root {
   /* ── 1. Raw scales ─────────────────────────────────────────────────── */
 
-  /* Green: primary brand and every action.
-     500, 600 and 950 are Upwork's own values. */
+  /* Green: actions. 700 is Bidazk Green, 800 the text-safe hover. */
   --green-50: #eaf6ef;
   --green-100: #d5f5de;
   --green-200: #afe9c2;
   --green-300: #7ad59c;
   --green-400: #32b36e;
-  --green-500: #00844a;
-  --green-600: #00844a;
-  --green-700: #00844a; /* Bidazk Green (system green-500): buttons, brand blocks, logo */
-  --green-800: #046f3e; /* Deep Green (system green-600): hover, text-safe green */
+  --green-500: #0f9c5b;
+  --green-600: #078f52;
+  --green-700: #00844a; /* Bidazk Green: buttons, links, the live dot */
+  --green-800: #046f3e; /* Deep Green: hover, green text on tints */
   --green-900: #005830;
   --green-950: #012e17;
 
+  /* Amber: the signature. 500 is Market Amber. 800 is the first step that
+     is safe for text on white. */
+  --amber-50: #fff8e6;
+  --amber-100: #ffedc2;
+  --amber-200: #ffdc85;
+  --amber-300: #ffca47;
+  --amber-400: #ffbf24;
+  --amber-500: #ffb60a; /* Market Amber */
+  --amber-600: #e59a00;
+  --amber-700: #a86a00;
+  --amber-800: #7a4d00;
+  --amber-900: #573700;
+  --amber-950: #2e1d00;
+
   /* Petrol: SUCCESS and positive completed states, never the primary.
-     74 degrees of hue from the brand green, so the two can never be
+     74 degrees of hue from the action green, so the two can never be
      confused at chip size on a poor screen. */
   --petrol-50:  #ecfafb;
   --petrol-100: #cff2f4;
@@ -61,7 +84,7 @@
   --petrol-900: #11454d;
   --petrol-950: #06272c;
 
-  /* Sage: green-tinted neutrals. 50 through 500 are Upwork's own values. */
+  /* Sage: green-tinted neutrals, used only by the dark POS theme below. */
   --sage-0:   #ffffff;
   --sage-50:  #f7faf7;
   --sage-100: #f2f7f2;
@@ -88,8 +111,7 @@
   --violet-900: #2f1a64;
   --violet-950: #1c0f3e;
 
-  /* Danger. Warmed slightly toward Upwork's coral so it sits with the
-     yellow-green brand rather than fighting it. */
+  /* Danger, warmed slightly toward coral so it sits with the palette. */
   --danger-50:  #fef4f2;
   --danger-100: #fee2dd;
   --danger-300: #fca79b;
@@ -98,7 +120,8 @@
   --danger-700: #a82616;
   --danger-900: #6b170e;
 
-  /* Warning */
+  /* Warning: a deeper orange-brown than the amber signature, so a warning
+     never reads as "brand". */
   --warning-50:  #fffbeb;
   --warning-100: #fef3c7;
   --warning-300: #fcd34d;
@@ -109,76 +132,96 @@
 
   /* ── 2. Semantic tokens ────────────────────────────────────────────── */
 
-  /* Bidazk design system v1 (docs/brand/design-system). The old setting
-     names are kept so pages need no edits: --green-700 is now Bidazk Green
-     #00844A (the system's green-500) and --green-800 is Deep Green #046F3E
-     (green-600, the text-safe green). */
-
-  /* Surfaces. White page, like most Nigerian commerce and fintech sites, so
-     the green accents stay crisp. Neutral greys (barely any green) mark
+  /* Surfaces. White page so accents stay crisp. Neutral greys mark
      alternating section bands and sunken fills; cards on a band are white. */
   --bg-canvas:  #ffffff;
   --bg-surface: #ffffff;
   --bg-band: #f8f8f8;
-  --bg-accent-band: #ffb60a; /* Market Amber: one band per page, ink text only */
+  --bg-accent-band: var(--amber-500); /* the signature band: ink text only */
   --bg-raised: #f8f8f8;
   --bg-sunken: #f2f2f2;
+  --bg-muted: #e4e4e4; /* chips and tracks that must show on a sunken fill */
 
   /* Borders */
   --border-subtle: #f2f2f2;
   --border-default: #e4e4e4;
   --border-strong: #cfcfcf;
+  --border-heavy: #bdbdbd; /* dividers that must survive a dim screen */
 
-  /* Text. Primary is the green-black, not a neutral black. */
+  /* Text */
   --text-primary: #202021;
   --text-secondary: #454545;
   --text-tertiary: #5c5c5c;
-  --text-placeholder: #8a8a8a;
+  --text-placeholder: #737373; /* 4.74:1; it carries real example text */
   --text-inverse:     var(--sage-50);
+  --icon-muted: #9a9a9a; /* decorative glyphs only, never text */
 
-  /* Money: highest contrast in the system. 16.8:1 on the canvas. */
+  /* Money: highest contrast in the system. */
   --text-money: #202021;
 
-  /* Primary action.
-     CONTRAST BUDGET, checked against white labels:
-       green-500 #14A800 = 3.2:1  decorative and large display text only
-       green-600 #0F8A00 = 4.5:1  borderline, avoid for body-size labels
-       green-700 #0C7A00 = 5.5:1  buttons live here
-       green-800 #0A6000 = 7.4:1  hover
-     Never move a button above 700 without re-checking. */
-  --action-primary:       var(--green-700);
-  --action-primary-hover: var(--green-800);
-  --action-primary-text:  var(--sage-0);
-  --action-subtle:        var(--green-50);
-  --action-subtle-text:   var(--green-700);
+  /* Primary action: amber with an INK label. White on amber is 1.76:1 and
+     unreadable; ink on amber-500 is 9.26:1, on the hover amber-600 6.94:1. */
+  --action-primary:       var(--amber-500);
+  --action-primary-hover: var(--amber-600);
+  --action-primary-text:  #202021;
+  --action-subtle:        var(--amber-50);
+  --action-subtle-text:   #202021;
 
-  /* Brand marks. 500 is the vivid Upwork green, reserved for decorative
-     marks and display-size text where 3:1 is sufficient. 600 is the
-     text-safe version for anything smaller. */
-  --brand: var(--green-700);
-  --brand-strong: var(--green-800);
-  --focus-ring: var(--green-800);
+  /* Brand roles. Amber is too light for text (1.76:1 on white), so the
+     text-like roles (links, selected tabs, icons) are ink and the fill
+     roles are amber. */
+  --brand: #202021;
+  --brand-strong: #000000;
+  --brand-tint: var(--amber-50);
+  --brand-wash: var(--amber-100);
+  --brand-line: var(--amber-200);
+  --brand-glow: var(--amber-300);
+  --brand-bright: var(--amber-400);
+  --focus-ring: #202021;
 
-  /* Full-bleed brand block. 5.3:1 with white text. */
-  --bg-brand-block: var(--green-700);
+  /* Signature roles: amber and ink. */
+  --signature: var(--amber-500);
+  --signature-bright: var(--amber-400); /* on ink */
+  --signature-soft: var(--amber-200);
+  --signature-line: var(--amber-200);
+  --signature-tint: var(--amber-50);
+  --signature-text: var(--amber-800); /* amber-family text on white or tint */
+  --signature-ink: #202021; /* text on amber */
+  /* Headline accent words: ink, on a highlighter stroke. */
+  --accent-word: var(--text-primary);
+  --highlight: var(--amber-300);
+  /* The lead colour of soft background washes (the ask box). */
+  --wash-lead: var(--amber-200);
 
-  /* Info reuses the brand green. Deliberately no separate info blue. */
-  --info-fill: var(--green-50);
-  --info-text: var(--green-700);
+  /* Full-bleed signature block: ink, with amber accents. */
+  --bg-brand-block: var(--bg-inverse);
+  --bg-footer: var(--bg-inverse);
+  /* Glow on dark cards (the app card). */
+  --inverse-glow: var(--amber-500);
+
+  /* Info: a pale amber note with ink text. No separate info blue. */
+  --info-fill: var(--amber-50);
+  --info-text: #202021;
 
   /* Autonomous agent */
   --agent-fill:   var(--violet-50);
   --agent-border: var(--violet-200);
   --agent-text:   var(--violet-600);
   --agent-icon:   var(--violet-500);
+  --agent-glow:   var(--violet-400);
 
   /* States. Success is Petrol, NOT green, so a completed state can never
      be confused with a button. Always paired with an icon and a label. */
-  --success-fill: var(--green-50);
-  --success-text: var(--green-800);
+  --success-fill: var(--petrol-50);
+  --success-text: var(--petrol-700); /* 5.72:1 on its fill */
+  --success-line: var(--petrol-100);
   --danger-fill:  var(--danger-50);
+  --danger-line:  var(--danger-100);
+  --danger-soft:  var(--danger-300);
   --danger-text:  var(--danger-600);
+  --danger-deep:  var(--danger-900);
   --warning-fill: var(--warning-50);
+  --warning-line: var(--warning-100);
   --warning-text: var(--warning-600);
 
   /* Offline POS outbox: always rendered with a queue-depth numeral,
@@ -189,8 +232,8 @@
   --outbox-count-text: var(--sage-0);
 
   /* Bid states */
-  --bid-new-fill:      var(--green-50);
-  --bid-new-text:      var(--green-700);
+  --bid-new-fill:      var(--amber-50);
+  --bid-new-text:      #202021;
   --bid-agent-fill:    var(--violet-50);
   --bid-agent-text:    var(--violet-600);
   --bid-counter-fill:  var(--warning-50);
@@ -208,44 +251,44 @@
   --buffer-approach: var(--warning-500);
   --buffer-clearing: var(--petrol-500);
 
+  /* Illustrated map (market-scene) */
+  --map-water: var(--petrol-100);
+  --map-pin: var(--petrol-700);
+  --map-road: var(--amber-300);
+  --map-road-edge: var(--amber-100);
+
   /* Mode chrome: modes are distinguished by surface treatment, not hue */
   --chrome-buyer-bg:    var(--sage-0);
   --chrome-buyer-text: #202021;
   --chrome-seller-bg:   var(--bg-inverse);
   --chrome-seller-text: var(--sage-50);
 
-  /* Decorative surface tints, for section rhythm only.
-     Blush and sand are Upwork's own panel washes. These sit far lighter
-     than any semantic fill and never carry semantic text colors, so a
-     tinted panel can never be misread as a state. */
+  /* Decorative panel tints, for section rhythm only. FIXED VALUES, chosen
+     by hand: they do not follow the brand colour and must not be changed
+     by a palette. Lighter than any semantic fill and never carrying
+     semantic text colours, so a tinted panel can never be misread as a
+     state. */
   --tint-green: #eaf6ef; /* mint */
   --tint-sky: #f0f7ff; /* sky */
   --tint-blush: #fbeaee; /* rose: store link and social */
   --tint-sand: #fff8e7; /* cream: restock and alerts */
 
-  /* Inverse ground. Upwork's green-black, which is what keeps the dark
-     sections from reading as a default near-black.
-
-     Raised surfaces and borders are DESATURATED, not saturated green. A
-     green card on a green ground reads as one flat mass and leaves the
-     CTA nothing to pop against. Bumpa gets this right: near-black ground,
-     neutral card, vivid green button. */
+  /* Inverse ground: ink. Raised surfaces and borders are neutral, so the
+     amber and the green button both have something to pop against. */
   --bg-inverse: #202021; /* ink */
   --bg-inverse-raised: #292929;
   --text-on-inverse: #ffffff;
   --text-on-inverse-soft: #cfcfcf;
-  --accent-on-inverse:     var(--green-300);
+  --accent-on-inverse: var(--amber-400); /* 9.87:1 on ink */
   --border-on-inverse: #3a3a3a;
 
-  /* Actions on a dark ground. The button gets BRIGHTER, not darker, and
-     carries the green-black as its label. 5.6:1, so it passes where a
-     white label on the same green would fail at 3.2:1. */
-  --action-on-inverse: var(--green-400); /* 6.05:1 with ink text */
+  /* Actions on a dark ground: amber with an ink label. */
+  --action-on-inverse: var(--amber-500);
   --action-on-inverse-text: #202021;
 
-  /* Elevation, tinted green so shadows sit with the neutral ramp. */
-  --shadow-sm: 0 1px 2px rgba(0, 30, 0, 0.07);
-  --shadow-md: 0 1px 2px rgba(0, 30, 0, 0.06), 0 10px 26px -14px rgba(0, 30, 0, 0.24);
+  /* Elevation, neutral-warm. */
+  --shadow-sm: 0 1px 2px rgba(32, 32, 33, 0.07);
+  --shadow-md: 0 1px 2px rgba(32, 32, 33, 0.06), 0 10px 26px -14px rgba(32, 32, 33, 0.24);
 }
 
 /* ── 3. Opt-in dark surfaces (POS only) ──────────────────────────────── */
@@ -269,13 +312,15 @@
   --border-subtle:  var(--sage-800);
   --border-default: var(--sage-700);
   --border-strong:  var(--sage-600);
+  --border-heavy:   var(--sage-500);
 
   --text-primary:     var(--sage-50);
   --text-secondary:   var(--sage-400);
   --text-tertiary:    var(--sage-300);
-  --text-placeholder: var(--sage-600);
+  --text-placeholder: var(--sage-500);
   --text-inverse:     var(--green-950);
   --text-money:       var(--sage-0);
+  --icon-muted:       var(--sage-500);
 
   --action-primary:       var(--green-400);
   --action-primary-hover: var(--green-300);
@@ -287,7 +332,8 @@
   --brand-strong: var(--green-300);
   --focus-ring:   var(--green-300);
 
-  --bg-brand-block: var(--green-800);
+  --signature-text: var(--amber-300);
+  --signature-tint: var(--amber-950);
 
   --action-on-inverse:      var(--green-400);
   --action-on-inverse-text: var(--green-950);

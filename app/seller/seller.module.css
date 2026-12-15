@@ -32,11 +32,6 @@
   text-wrap: balance;
 }
 
-.title em {
-  font-style: normal;
-  color: var(--green-700);
-}
-
 .lede {
   font-size: 1rem;
   line-height: 1.55;
@@ -55,7 +50,7 @@
 }
 
 .back:hover {
-  color: var(--green-800);
+  color: var(--brand-strong);
 }
 
 /* ---------------------------------------------------------------- status pill */
@@ -68,7 +63,7 @@
   font-size: 0.85rem;
   font-weight: 650;
   background: var(--tint-green);
-  color: var(--green-800);
+  color: var(--brand-strong);
 }
 
 .statusOff {
@@ -141,7 +136,7 @@
   margin-bottom: 14px;
   border-radius: 11px;
   background: var(--bg-surface);
-  color: var(--green-800);
+  color: var(--brand-strong);
   box-shadow: var(--shadow-sm);
 }
 
@@ -210,7 +205,7 @@
 .link {
   font-size: 0.9rem;
   font-weight: 650;
-  color: var(--green-800);
+  color: var(--brand-strong);
   text-decoration: none;
   white-space: nowrap;
 }
@@ -257,7 +252,7 @@
   margin-bottom: 4px;
   border-radius: 13px;
   background: var(--tint-green);
-  color: var(--green-800);
+  color: var(--brand-strong);
 }
 
 .emptyIcon svg {
@@ -403,7 +398,7 @@
 }
 
 a.feedProduct:hover {
-  color: var(--green-800);
+  color: var(--brand-strong);
 }
 
 .feedPrice {
@@ -518,7 +513,7 @@ a.feedProduct:hover {
 }
 
 .miniItem:hover .miniName {
-  color: var(--green-800);
+  color: var(--brand-strong);
 }
 
 /* ---------------------------------------------------------------- stock grid */
@@ -554,8 +549,8 @@ a.feedProduct:hover {
 
 .filterOn,
 .filterOn:hover {
-  border-color: var(--green-700);
-  background: var(--green-700);
+  border-color: var(--brand);
+  background: var(--brand);
   color: #ffffff;
 }
 
@@ -580,7 +575,7 @@ a.feedProduct:hover {
 }
 
 .card:hover {
-  border-color: var(--green-400);
+  border-color: var(--brand-bright);
   box-shadow: 0 18px 40px -22px rgba(0, 30, 0, 0.35);
 }
 
@@ -593,7 +588,7 @@ a.feedProduct:hover {
 }
 
 .cardLink:focus-visible {
-  outline: 2px solid var(--green-700);
+  outline: 2px solid var(--brand);
   outline-offset: -2px;
   border-radius: 18px;
 }
@@ -626,7 +621,7 @@ a.feedProduct:hover {
   font-weight: 650;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--green-950);
+  color: var(--text-primary);
   background: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
@@ -718,7 +713,7 @@ a.feedProduct:hover {
   font-size: 0.75rem;
   font-weight: 650;
   background: var(--tint-green);
-  color: var(--green-800);
+  color: var(--brand-strong);
   white-space: nowrap;
 }
 
@@ -763,7 +758,7 @@ a.feedProduct:hover {
 
 .chipGreen {
   background: var(--tint-green);
-  color: var(--green-800);
+  color: var(--brand-strong);
 }
 
 .specs {
@@ -841,7 +836,7 @@ a.feedProduct:hover {
   font-size: 0.64rem;
   font-weight: 700;
   color: #ffffff;
-  background: var(--green-700);
+  background: var(--brand);
 }
 
 .photoActions {
@@ -908,8 +903,8 @@ a.feedProduct:hover {
 }
 
 .addTile:hover {
-  border-color: var(--green-700);
-  color: var(--green-800);
+  border-color: var(--brand);
+  color: var(--brand-strong);
 }
 
 .addTile svg {
@@ -1032,7 +1027,7 @@ a.feedProduct:hover {
 }
 
 .switch:checked {
-  background: var(--green-700);
+  background: var(--brand);
 }
 
 .switch:checked::after {
@@ -1040,7 +1035,7 @@ a.feedProduct:hover {
 }
 
 .switch:focus-visible {
-  outline: 2px solid var(--green-700);
+  outline: 2px solid var(--brand);
   outline-offset: 3px;
 }
 
@@ -1049,7 +1044,7 @@ a.feedProduct:hover {
 
 .range {
   width: 100%;
-  accent-color: var(--green-700);
+  accent-color: var(--brand);
 }
 
 .example {
@@ -1110,7 +1105,7 @@ a.feedProduct:hover {
   font-weight: 600;
   line-height: 1;
   letter-spacing: -0.02em;
-  color: var(--green-800);
+  color: var(--brand-strong);
   font-variant-numeric: tabular-nums;
 }
 
@@ -1140,9 +1135,9 @@ a.feedProduct:hover {
 
 .barBtnOn,
 .barBtnOn:hover {
-  border-color: var(--green-700);
+  border-color: var(--brand);
   background: var(--tint-green);
-  color: var(--green-800);
+  color: var(--brand-strong);
 }
 
 .barPanel {
@@ -1219,6 +1214,101 @@ a.feedProduct:hover {
   font-size: 0.86rem;
 }
 
+/* ---------------------------------------------------------------- orders */
+.orderStats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.orderStat {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding: 18px 20px;
+  border-radius: 20px;
+  background: var(--tint-green);
+}
+
+.orderStat:nth-child(2) {
+  background: var(--tint-sand);
+}
+
+.orderStat:nth-child(3) {
+  background: var(--tint-sky);
+}
+
+.orderStat span {
+  font-size: 0.8rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+.orderStat strong {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.8rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.orderStat small,
+.orderStat a {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.orderStat a {
+  font-weight: 600;
+  color: var(--brand-strong);
+  text-decoration: none;
+}
+
+.orders {
+  display: grid;
+  gap: 18px;
+  list-style: none;
+}
+
+.orderHead {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.orderThumb {
+  flex: none;
+  width: 60px;
+  height: 60px;
+  border-radius: 14px;
+  object-fit: cover;
+  background: var(--bg-sunken);
+}
+
+.orderText {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+}
+
+.orderText strong {
+  font-size: 1rem;
+}
+
+.orderText span {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.orderAmount {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.3rem;
+  font-variant-numeric: tabular-nums;
+}
+
 /* ---------------------------------------------------------------- small screens */
 @media (max-width: 1100px) {
   .barRow {
@@ -1253,6 +1343,12 @@ a.feedProduct:hover {
 }
 
 @media (max-width: 640px) {
+  .orderStats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .orderHead {
+    flex-wrap: wrap;
+  }
   .barCell {
     width: 100%;
     padding: 16px 18px;

@@ -39,7 +39,7 @@
   font-size: 0.72rem;
   font-weight: 650;
   font-variant-numeric: tabular-nums;
-  color: var(--green-950);
+  color: var(--text-primary);
   background: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
@@ -78,7 +78,7 @@
 
 .thumb[aria-pressed="true"] {
   opacity: 1;
-  border-color: var(--green-700);
+  border-color: var(--brand);
 }
 
 .thumb img {

@@ -15,7 +15,7 @@
   margin-bottom: 1rem;
   font-size: 0.98rem;
   font-weight: 600;
-  color: var(--green-800);
+  color: var(--brand-strong);
 }
 
 .h1 {
@@ -74,7 +74,7 @@
 
 .note a,
 .links a {
-  color: var(--green-800);
+  color: var(--brand-strong);
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -146,7 +146,7 @@
 
 .chapters a[aria-current] {
   background: var(--tint-green);
-  color: var(--green-800);
+  color: var(--brand-strong);
 }
 
 @media (min-width: 960px) {
@@ -178,7 +178,7 @@
 
   .chapters a[aria-current] {
     background: none;
-    border-left-color: var(--green-700);
+    border-left-color: var(--brand);
     color: var(--text-primary);
   }
 }
@@ -274,7 +274,7 @@
   height: 1.75rem;
   border-radius: 50%;
   background: var(--tint-green);
-  color: var(--green-800);
+  color: var(--brand-strong);
   font-size: 0.82rem;
   font-weight: 700;
 }
@@ -390,7 +390,7 @@
 }
 
 .rowUs td:first-child strong {
-  color: var(--green-800);
+  color: var(--brand-strong);
 }
 
 .good {
@@ -431,7 +431,7 @@
 
 .stateLive {
   background: var(--tint-green);
-  color: var(--green-800);
+  color: var(--brand-strong);
 }
 
 /* ── Questions ─────────────────────────────────────────────────────── */

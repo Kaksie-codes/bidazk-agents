@@ -7,6 +7,7 @@ import SectionLabel from "../section-label";
 import SiteFooter from "../site-footer";
 import { logout } from "../login/actions";
 import { AskPanel } from "./ask-panel";
+import { Intro } from "../motion";
 import ui from "../app-ui.module.css";
 import styles from "./buyer.module.css";
 
@@ -41,17 +42,23 @@ export default async function BuyerPage() {
       />
       <main className={ui.main}>
         <div className={`${ui.inner} ${ui.head} ${ui.headCenter}`}>
-          <SectionLabel icon="live">Live demo</SectionLabel>
-          <h1 className={ui.h1}>
-            What do you <em>want to buy?</em>
-          </h1>
-          <p className={ui.lede}>
-            Ask once, your own way. Shops near you that stock it answer with offers in seconds, and your money waits in
-            escrow until the item arrives.
-          </p>
+          <Intro>
+            <SectionLabel icon="live">Live demo</SectionLabel>
+          </Intro>
+          <Intro delay={0.06}>
+            <h1 className={ui.h1}>
+              What do you <em>want to buy?</em>
+            </h1>
+          </Intro>
+          <Intro delay={0.12}>
+            <p className={ui.lede}>
+              Type it, say it, or snap it. Shops near you that stock it answer with offers in seconds, and your money
+              waits in escrow until the item arrives.
+            </p>
+          </Intro>
         </div>
 
-        <div className={`${ui.inner} ${ui.section}`}>
+        <div className={`${ui.inner} ${ui.section} ${styles.askSection}`}>
           {account?.role === "seller" ? (
             <div className={`${ui.card} ${styles.notice}`}>
               <p>

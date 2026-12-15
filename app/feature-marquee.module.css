@@ -78,8 +78,8 @@
 }
 
 .green {
-  background: var(--green-50);
-  color: var(--green-700);
+  background: var(--brand-tint);
+  color: var(--brand);
 }
 
 .amber {
@@ -93,8 +93,8 @@
 }
 
 .violet {
-  background: var(--violet-50);
-  color: var(--violet-600);
+  background: var(--agent-fill);
+  color: var(--agent-text);
 }
 
 .rose {
@@ -109,8 +109,8 @@
   margin-left: 0.15rem;
   padding: 0.1rem 0.4rem;
   border-radius: 999px;
-  background: var(--green-50);
-  color: var(--green-700);
+  background: var(--brand-tint);
+  color: var(--brand);
   font-size: 0.74rem;
   font-weight: 700;
   letter-spacing: 0;
@@ -121,7 +121,7 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--green-600);
+  background: var(--brand);
 }
 
 .legend {

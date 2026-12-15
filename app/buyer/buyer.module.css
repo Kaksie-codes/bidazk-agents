@@ -44,3 +44,9 @@
   font-weight: 650;
   color: var(--text-primary);
 }
+
+/* The ask box's colour wash spills past the column; never into a sideways scroll. */
+.askSection {
+  overflow-x: clip;
+  padding-top: 0.5rem;
+}

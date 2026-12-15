@@ -37,23 +37,19 @@
   font-family: var(--font-display), Georgia, serif;
   font-size: clamp(2.3rem, 5.4vw, 3.9rem);
   font-weight: 600;
-  font-variation-settings: "SOFT" 20, "WONK" 1, "opsz" 100;
+  font-variation-settings: "opsz" 100;
   line-height: 1;
-  letter-spacing: -0.035em;
+  /* Bricolage is already tight at display size; more than this cramps it. */
+  letter-spacing: -0.02em;
   text-wrap: balance;
   margin-top: 1rem;
-}
-
-.h1 em {
-  font-style: normal;
-  color: var(--brand-strong);
 }
 
 .h2 {
   font-family: var(--font-display), Georgia, serif;
   font-size: clamp(1.4rem, 2.4vw, 1.8rem);
   font-weight: 600;
-  font-variation-settings: "SOFT" 20, "opsz" 40;
+  font-variation-settings: "opsz" 40;
   line-height: 1.15;
   letter-spacing: -0.02em;
 }
@@ -188,8 +184,8 @@
 .tabOn,
 .tabOn:hover {
   color: #ffffff;
-  background: var(--green-700);
-  box-shadow: 0 6px 16px -6px rgba(0, 132, 74, 0.55);
+  background: var(--brand);
+  box-shadow: 0 6px 16px -6px color-mix(in srgb, var(--action-primary) 55%, transparent);
 }
 
 .tabOn svg {

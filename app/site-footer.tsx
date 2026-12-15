@@ -2,7 +2,7 @@ import Link from "next/link";
 import Logo from "./logo";
 import s from "./site-footer.module.css";
 
-/* The one footer, on every page: deep brand green, reference links only.
+/* The one footer, on every page: ink with amber accents, reference links only.
    Links into the home page use "/#…" so they work from inner pages too. */
 export default function SiteFooter() {
   return (

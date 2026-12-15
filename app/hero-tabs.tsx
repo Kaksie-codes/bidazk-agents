@@ -1,7 +1,8 @@
 "use client";
 
-/* The hero's three audiences under one fixed headline. The tabs rotate every
-   few seconds, a lighter sweep across the green pill showing the timer. They
+/* The hero's two audiences, buyers and shops, under one fixed headline.
+   Brands are an add-on, reached from the nav, not a hero audience. The tabs
+   rotate every few seconds, a lighter sweep across the pill showing the timer. They
    pause while the visitor hovers or focuses them, so nobody loses a line
    mid-sentence, and stop for good once a tab is clicked.
    Buyers come first: that is where the live escrow is. Every button goes
@@ -18,7 +19,6 @@ const ROTATE_MS = 6500;
 const ICONS = {
   buyers: "M7 8V7a5 5 0 0 1 10 0v1h2.2l-1 13H5.8l-1-13H7zm2 0h6V7a3 3 0 0 0-6 0v1z",
   shops: "M4 4h16l1.5 5a3 3 0 0 1-5.5 1.7A3 3 0 0 1 12 12a3 3 0 0 1-4-1.3A3 3 0 0 1 2.5 9L4 4zm1 9.5V20h5v-4h4v4h5v-6.5a5 5 0 0 1-3-.6 5 5 0 0 1-4 .9 5 5 0 0 1-4-.9 5 5 0 0 1-3 .6z",
-  brands: "M4 20V10h3.5v10H4zm6.25 0V4h3.5v16h-3.5zM16.5 20v-7H20v7h-3.5z",
 } as const;
 
 const TABS = [
@@ -37,14 +37,6 @@ const TABS = [
     primary: { label: "Log in to your shop", href: "/login" },
     secondary: { label: "See the free tools", href: "/shops" },
     note: "Free for good. No monthly fee, no card.",
-  },
-  {
-    id: "brands",
-    label: "For brands",
-    line: "See what buyers in every market ask for and cannot find, by area and by price. Real demand from real requests, not surveys.",
-    primary: { label: "See the demand data", href: "/brands" },
-    secondary: { label: "Why Bidazk", href: "/why-bidazk" },
-    note: "Only ever aggregated and anonymised.",
   },
 ] as const;
 

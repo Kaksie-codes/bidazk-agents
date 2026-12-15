@@ -33,7 +33,7 @@
   place-items: center;
   border-radius: 999px;
   border: 0;
-  background: var(--green-700);
+  background: var(--brand);
   color: #ffffff;
   font-family: inherit;
   font-size: 1rem;
@@ -44,7 +44,7 @@
 
 .avatar:hover,
 .avatar[aria-expanded="true"] {
-  box-shadow: 0 0 0 3px var(--bg-surface), 0 0 0 4px var(--green-700);
+  box-shadow: 0 0 0 3px var(--bg-surface), 0 0 0 4px var(--brand);
 }
 
 .menu {
@@ -204,7 +204,7 @@
   width: 8px;
   height: 8px;
   border-radius: 999px;
-  background: var(--green-400);
+  background: var(--brand-bright);
   box-shadow: 0 0 0 3px rgba(50, 179, 110, 0.25);
 }
 

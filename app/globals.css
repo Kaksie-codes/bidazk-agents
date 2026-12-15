@@ -1,4 +1,5 @@
 @import "./tokens.css";
+@import "./palettes.css";
 
 /* Headline face: Bricolage Grotesque (OFL, app/fonts). Bundled rather than
    fetched from Google so builds never depend on the network. latin-ext
@@ -31,6 +32,33 @@ h1 em,
 h2 em,
 h3 em {
   font-style: normal;
+}
+
+/* The signature accent: headline words stay ink and get an amber
+   highlighter stroke laid behind them, like a price marked up on a stall
+   board. It draws in once on load (instant under reduced motion). */
+h1 em {
+  color: var(--accent-word);
+  background-image: linear-gradient(
+    100deg,
+    transparent 0.12em,
+    var(--highlight) 0.12em,
+    var(--highlight) calc(100% - 0.08em),
+    transparent calc(100% - 0.08em)
+  );
+  background-repeat: no-repeat;
+  background-size: 100% 0.36em;
+  background-position: 0 86%;
+  padding-inline: 0.04em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  animation: highlight-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.5s both;
+}
+
+@keyframes highlight-in {
+  from {
+    background-size: 0% 0.36em;
+  }
 }
 
 *,
@@ -79,7 +107,8 @@ a {
 /* Money figures line up in columns and never shift width as digits change. */
 .money {
   font-family: var(--font-sans), system-ui, sans-serif;
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: tabular-nums;
+
   letter-spacing: -0.02em;
   color: var(--text-money);
 }
@@ -106,4 +135,19 @@ a {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Brand lab (development only): every logo option is rendered, and
+   html[data-logo] picks which one shows. No attribute = the default. */
+[data-logo-variant] {
+  display: none;
+}
+
+:root:not([data-logo]) [data-logo-variant="amber"],
+:root[data-logo="green"] [data-logo-variant="green"],
+:root[data-logo="amber"] [data-logo-variant="amber"],
+:root[data-logo="tag"] [data-logo-variant="tag"],
+:root[data-logo="canopy"] [data-logo-variant="canopy"],
+:root[data-logo="pin"] [data-logo-variant="pin"] {
+  display: inline-flex;
 }
