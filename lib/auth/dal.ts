@@ -51,7 +51,8 @@ export function homeFor(role: Account["role"]): string {
 
 export async function requireBuyer() {
   const account = await getCurrentAccount();
-  if (!account) redirect("/login");
+  // Buyers don't need a login page: /buyer creates a guest when they ask.
+  if (!account) redirect("/buyer");
   if (account.role !== "buyer") redirect(homeFor(account.role));
   return account;
 }

@@ -1,156 +1,177 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { requireSeller } from "@/lib/auth/dal";
-import { createAdminClient } from "@/lib/supabase/admin";
 import { naira } from "@/lib/bidding/price";
-import { CATEGORIES } from "@/lib/demo/seed-data";
-import { AccountBar } from "../account-bar";
-import { AddProductForm, AgentSettingsForm, ProductRow } from "./seller-forms";
+import SectionLabel from "../section-label";
+import { getShop, getShopBids, getShopProducts } from "./data";
+import { Icon } from "./icons";
+import { OfferList } from "./offer-list";
 import styles from "./seller.module.css";
 
-export const metadata: Metadata = { title: "Shop · Bidazk Agents" };
+export const metadata: Metadata = { title: "Overview · Your shop · Bidazk" };
 
-type Bid = {
-  id: string;
-  price_kobo: number;
-  status: "offered" | "accepted" | "declined";
-  message: string;
-  match_reason: string;
-  created_at: string;
-  reasoning: { total_kobo: number; quantity: number; within_budget: boolean | null; steps: { rule: string; detail: string }[] };
-  products: { name: string };
-  requests: { item: string; details: string | null; budget_kobo: number | null; area: string | null };
-};
+const LOW_STOCK = 2;
 
-export default async function SellerPage() {
+/** Morning / afternoon / evening in Calabar, whatever timezone the server runs in. */
+function greeting() {
+  const hour = Number(new Intl.DateTimeFormat("en-GB", { hour: "numeric", hour12: false, timeZone: "Africa/Lagos" }).format(new Date()));
+  return hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
+}
+
+export default async function SellerOverview() {
   const seller = await requireSeller();
-  const db = createAdminClient();
-
-  const [{ data: shop }, { data: products }, { data: bids }] = await Promise.all([
-    db.from("shops").select("agent_enabled, max_discount_pct").eq("id", seller.shop.id).single(),
-    db
-      .from("products")
-      .select("id, name, category, condition, price_kobo, floor_price_kobo, stock_qty")
-      .eq("shop_id", seller.shop.id)
-      .order("category")
-      .order("name"),
-    db
-      .from("bids")
-      .select("id, price_kobo, status, message, match_reason, created_at, reasoning, products(name), requests(item, details, budget_kobo, area)")
-      .eq("shop_id", seller.shop.id)
-      .order("created_at", { ascending: false })
-      .limit(20)
-      .returns<Bid[]>(),
+  const [bids, products, shop] = await Promise.all([
+    getShopBids(seller.shop.id),
+    getShopProducts(seller.shop.id),
+    getShop(seller.shop.id),
   ]);
 
-  const won = (bids ?? []).filter((b) => b.status === "accepted");
+  const won = bids.filter((b) => b.status === "accepted");
+  const waiting = bids.filter((b) => b.status === "offered").length;
+  const sales = won.reduce((sum, b) => sum + b.reasoning.total_kobo, 0);
+  const inStock = products.filter((p) => p.stock_qty > 0);
+  const units = inStock.reduce((sum, p) => sum + p.stock_qty, 0);
+  const low = products.filter((p) => p.stock_qty <= LOW_STOCK).sort((a, b) => a.stock_qty - b.stock_qty);
 
   return (
-    <>
-      <AccountBar name={seller.shop.name} detail={`${seller.displayName} · ${seller.shop.market}`} />
-      <main className={styles.page}>
-        <h1>{seller.shop.name}</h1>
+    <div className={styles.page}>
+      <div className={styles.head}>
+        <div className={styles.headText}>
+          <SectionLabel icon="shops">{seller.shop.market}</SectionLabel>
+          <h1 className={styles.title}>
+            {greeting()}, <em>{seller.displayName.split(" ")[0]}</em>
+          </h1>
+          <p className={styles.lede}>Here is what your sales agent has been doing while you serve customers.</p>
+        </div>
+        <span className={`${styles.status} ${shop.agentEnabled ? "" : styles.statusOff}`}>
+          <span className={styles.dot} />
+          {shop.agentEnabled ? "Agent answering buyers" : "Agent paused"}
+        </span>
+      </div>
 
-        <section className={styles.stats}>
-          <div>
-            <strong>{bids?.length ?? 0}</strong>
-            <span>offers made by your agent</span>
+      <section className={styles.stats} aria-label="Your numbers">
+        <div className={styles.stat}>
+          <span className={styles.statIcon}>
+            <Icon name="offers" />
+          </span>
+          <strong className={styles.statValue}>{bids.length}</strong>
+          <span className={styles.statLabel}>Offers made</span>
+          <span className={styles.statNote}>{waiting} waiting for the buyer</span>
+        </div>
+        <div className={styles.stat}>
+          <span className={styles.statIcon}>
+            <Icon name="check" />
+          </span>
+          <strong className={styles.statValue}>{won.length}</strong>
+          <span className={styles.statLabel}>Accepted</span>
+          <span className={styles.statNote}>
+            {bids.length ? `${Math.round((won.length / bids.length) * 100)}% of offers` : "No offers yet"}
+          </span>
+        </div>
+        <div className={styles.stat}>
+          <span className={styles.statIcon}>
+            <Icon name="cash" />
+          </span>
+          <strong className={styles.statValue}>{naira(sales)}</strong>
+          <span className={styles.statLabel}>In accepted sales</span>
+          <span className={styles.statNote}>Paid into escrow on delivery</span>
+        </div>
+        <div className={styles.stat}>
+          <span className={styles.statIcon}>
+            <Icon name="box" />
+          </span>
+          <strong className={styles.statValue}>{inStock.length}</strong>
+          <span className={styles.statLabel}>Items in stock</span>
+          <span className={styles.statNote}>{units} units on the shelf</span>
+        </div>
+      </section>
+
+      <section className={styles.panel}>
+        <div className={styles.panelHead}>
+          <h2 className={styles.panelTitle}>How your agent sells</h2>
+          <Link className={styles.link} href="/seller/agent">
+            Settings →
+          </Link>
+        </div>
+        <div className={`${styles.rules} ${styles.rulesWide}`}>
+          <div className={styles.rule}>
+            <strong>Never below your floor</strong>
+            <span>It can&apos;t bid under the lowest price you set for an item.</span>
           </div>
-          <div>
-            <strong>{won.length}</strong>
-            <span>accepted by buyers</span>
+          <div className={styles.rule}>
+            <strong>
+              At most <b>{shop.maxDiscountPct}%</b> off
+            </strong>
+            <span>Your max discount from the list price.</span>
           </div>
-          <div>
-            <strong>{naira(won.reduce((sum, b) => sum + b.reasoning.total_kobo, 0))}</strong>
-            <span>in accepted sales</span>
+          <div className={styles.rule}>
+            <strong>Only what you have</strong>
+            <span>It offers items in stock, in the size or model asked for.</span>
           </div>
-        </section>
+          <div className={styles.rule}>
+            <strong>Always explained</strong>
+            <span>Every offer shows how its price was set.</span>
+          </div>
+        </div>
+      </section>
 
-        <section className={styles.card}>
-          <h2>Your sales agent</h2>
-          <p className={styles.muted}>
-            It answers buyers whose request matches your stock, with a price between your list price and your floor. It
-            never goes below your floor.
-          </p>
-          <AgentSettingsForm agentEnabled={shop?.agent_enabled ?? false} maxDiscountPct={Number(shop?.max_discount_pct ?? 0)} />
-        </section>
-
-        <section className={styles.card}>
-          <h2>Offers your agent made</h2>
-          {!bids?.length && <p className={styles.muted}>None yet. When a buyer asks for something you stock, it shows here.</p>}
-          <ul className={styles.bids}>
-            {bids?.map((b) => (
-              <li key={b.id} className={styles.bid}>
-                <div className={styles.bidHead}>
-                  <div>
-                    <strong>
-                      {b.reasoning.quantity > 1 ? `${b.reasoning.quantity} × ` : ""}
-                      {b.requests.item}
-                    </strong>
-                    <p className={styles.muted}>
-                      {[
-                        b.requests.details,
-                        b.requests.budget_kobo ? `budget ${naira(b.requests.budget_kobo)}` : "no budget",
-                        b.requests.area,
-                      ]
-                        .filter(Boolean)
-                        .join(" · ")}
-                    </p>
-                  </div>
-                  <div className={styles.bidPrice}>
-                    <strong>{naira(b.reasoning.total_kobo)}</strong>
-                    <span className={`${styles.status} ${styles[b.status]}`}>
-                      {b.status === "offered" ? "Waiting" : b.status === "accepted" ? "Accepted" : "Not chosen"}
-                    </span>
-                  </div>
-                </div>
-                <p className={styles.muted}>Offered: {b.products.name}</p>
-                <details className={styles.why}>
-                  <summary>How your agent priced it</summary>
-                  <ol>
-                    {b.reasoning.steps.map((s, i) => (
-                      <li key={i}>
-                        <strong>{s.rule}:</strong> {s.detail}
-                      </li>
-                    ))}
-                  </ol>
-                  <p className={styles.muted}>Message sent: “{b.message}”</p>
-                </details>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section className={styles.card}>
-          <h2>Your stock</h2>
-          <p className={styles.muted}>
-            The floor is the lowest price you accept. Buyers never see it. Items with 0 in stock are not offered.
-          </p>
-          <div className={styles.table}>
-            <div className={`${styles.row} ${styles.headRow}`}>
-              <span>Item</span>
-              <span>Price (₦)</span>
-              <span>Floor (₦)</span>
-              <span>Stock</span>
-              <span />
+      <div className={styles.split}>
+        <section className={styles.panel}>
+          <div className={styles.panelHead}>
+            <h2 className={styles.panelTitle}>Latest offers</h2>
+            {bids.length > 0 && (
+              <Link className={styles.link} href="/seller/agent">
+                See all {bids.length} →
+              </Link>
+            )}
+          </div>
+          {bids.length ? (
+            <OfferList bids={bids.slice(0, 3)} />
+          ) : (
+            <div className={styles.empty}>
+              <span className={styles.emptyIcon}>
+                <Icon name="offers" />
+              </span>
+              <strong>No offers yet.</strong>
+              When a buyer nearby asks for something you stock, your agent answers with an offer and it shows here.
             </div>
-            {products?.map((p) => (
-              <ProductRow
-                key={p.id}
-                product={{
-                  id: p.id,
-                  name: p.name,
-                  label: `${p.category} · ${p.condition === "new" ? "New" : "Fairly used"}`,
-                  price: p.price_kobo / 100,
-                  floor: p.floor_price_kobo / 100,
-                  stock: p.stock_qty,
-                }}
-              />
-            ))}
-          </div>
-          <h3 className={styles.addTitle}>Add an item</h3>
-          <AddProductForm categories={[...CATEGORIES]} />
+          )}
         </section>
-      </main>
-    </>
+
+        <section className={styles.panel}>
+          <div className={styles.panelHead}>
+            <h2 className={styles.panelTitle}>Running low</h2>
+            <Link className={styles.link} href="/seller/stock">
+              All stock →
+            </Link>
+          </div>
+          {low.length ? (
+            <ul className={styles.mini}>
+              {low.slice(0, 5).map((p) => (
+                <li key={p.id}>
+                  <Link className={styles.miniItem} href={`/seller/stock/${p.id}`}>
+                    <span className={styles.miniThumb}>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={p.images[0]} alt="" loading="lazy" />
+                    </span>
+                    <span className={styles.miniText}>
+                      <span className={styles.miniName}>{p.name}</span>
+                      <span className={styles.miniMeta}>
+                        {naira(p.price_kobo)} · {p.category}
+                      </span>
+                    </span>
+                    <span className={`${styles.stockBadge} ${p.stock_qty === 0 ? styles.stockNone : styles.stockLow}`}>
+                      {p.stock_qty === 0 ? "Sold out" : `${p.stock_qty} left`}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className={styles.panelNote}>Everything has more than {LOW_STOCK} in stock.</p>
+          )}
+        </section>
+      </div>
+    </div>
   );
 }

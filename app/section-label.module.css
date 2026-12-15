@@ -1,0 +1,74 @@
+/* Shared label (section-label.tsx): icon on a tinted tile, words in
+   sentence case. Matches the home page's audience labels. */
+
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 0.98rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  line-height: 1.2;
+  text-transform: none;
+  color: var(--text-primary);
+}
+
+.icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  color: var(--text-primary);
+  box-shadow: inset 0 0 0 1px rgba(0, 30, 0, 0.06);
+}
+
+.icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.green {
+  background: var(--tint-green);
+}
+
+.sky {
+  background: var(--tint-sky);
+}
+
+.sand {
+  background: var(--tint-sand);
+}
+
+.blush {
+  background: var(--tint-blush);
+}
+
+/* Live status: a green dot with a soft ring, the one place colour means
+   "this is running now". */
+.live {
+  color: var(--green-700);
+}
+
+.live svg {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px var(--green-200);
+}
+
+.onDark {
+  color: var(--text-on-inverse);
+}
+
+.onDark .icon {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-on-inverse);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+.block {
+  margin-bottom: 0.9rem;
+}

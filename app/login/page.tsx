@@ -3,23 +3,32 @@ import { redirect } from "next/navigation";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getCurrentAccount, homeFor } from "@/lib/auth/dal";
 import { DEMO_PASSWORD } from "@/lib/demo/seed-data";
+import SiteHeader from "../site-header";
+import SiteFooter from "../site-footer";
+import SectionLabel from "../section-label";
 import { LoginPanel, type DemoAccount } from "./login-panel";
-import styles from "./login.module.css";
+import ui from "../app-ui.module.css";
 
-export const metadata: Metadata = { title: "Log in · Bidazk Agents" };
+export const metadata: Metadata = { title: "Log in to your shop · Bidazk" };
 
+// Shop login. Buyers don't need it ("Find a product" makes a guest), but the
+// two fixed demo buyers are listed too, for recording a walkthrough.
 export default async function LoginPage() {
-  // Already logged in? Go straight to your area.
   const current = await getCurrentAccount();
   if (current) redirect(homeFor(current.role));
 
   const { data, error } = await createAdminClient()
     .from("accounts")
-    .select("username, role, display_name, shops(name, market)")
-    .order("role")
+    .select("username, role, display_name, shops(name, market, area)")
+    .not("username", "like", "guest-%")
     .order("username")
     .returns<
-      { username: string; role: "buyer" | "seller"; display_name: string; shops: { name: string; market: string } | null }[]
+      {
+        username: string;
+        role: "buyer" | "seller";
+        display_name: string;
+        shops: { name: string; market: string; area: string } | null;
+      }[]
     >();
   if (error) throw new Error(`Could not load demo accounts: ${error.message}`);
 
@@ -27,19 +36,29 @@ export default async function LoginPage() {
     username: a.username,
     role: a.role,
     title: a.shops?.name ?? a.display_name,
-    subtitle: a.shops ? `${a.display_name} · ${a.shops.market}` : "Buyer",
+    owner: a.shops ? a.display_name : "Demo buyer",
+    place: a.shops ? `${a.shops.market} · ${a.shops.area}` : null,
   }));
 
   return (
-    <main className={styles.page}>
-      <header className={styles.header}>
-        <h1>Bidazk Agents</h1>
-        <p>Pick a demo account. No sign-up needed.</p>
-        <p className={styles.password}>
-          Password for every account: <code>{DEMO_PASSWORD}</code>
-        </p>
-      </header>
-      <LoginPanel accounts={accounts} password={DEMO_PASSWORD} />
-    </main>
+    <>
+      <SiteHeader />
+      <main className={ui.main}>
+        <div className={`${ui.inner} ${ui.head} ${ui.headCenter}`}>
+          <SectionLabel icon="shops">For shops</SectionLabel>
+          <h1 className={ui.h1}>
+            Log in to <em>your shop</em>
+          </h1>
+          <p className={ui.lede}>
+            Pick one of the 12 sample shops in Watt and Marian markets. See the offers its sales agent made, change your
+            prices and floor, and switch the agent on or off.
+          </p>
+        </div>
+        <div className={`${ui.inner} ${ui.section}`}>
+          <LoginPanel accounts={accounts} password={DEMO_PASSWORD} />
+        </div>
+      </main>
+      <SiteFooter />
+    </>
   );
 }

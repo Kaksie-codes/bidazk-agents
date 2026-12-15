@@ -20,3 +20,7 @@ Thumbs.db
 next-env.d.ts
 *.tsbuildinfo
 *.pem
+
+# Raw product photos dropped in for `pnpm photos` (outputs go to public/demo/items)
+/photos-inbox/*
+!/photos-inbox/README.md

@@ -1,26 +1,30 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Archivo } from "next/font/google";
+import { MotionProvider } from "./motion";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+/* Two fonts, one job each.
+   Bricolage Grotesque carries the headlines: punchy, a little hand-cut, like
+   a painted shop sign. It is bundled in app/fonts and declared in
+   globals.css as --font-display.
+   Archivo runs everything else, prices included, with tabular figures. */
+const archivo = Archivo({
+  variable: "--font-sans",
+  subsets: ["latin", "latin-ext"],
 });
 
 export const metadata: Metadata = {
-  title: "Bidazk Agents",
-  description: "Ask in your own words. Nearby shops answer with prices in seconds. Your money waits in escrow until delivery.",
+  title: "Bidazk",
+  description:
+    "Buyers say what they want. Shops bid to supply it. Free tools for merchants, escrow for everyone.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
-      <body>{children}</body>
+    <html lang="en" className={archivo.variable}>
+      <body>
+        <MotionProvider>{children}</MotionProvider>
+      </body>
     </html>
   );
 }

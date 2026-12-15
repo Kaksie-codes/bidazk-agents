@@ -25,6 +25,11 @@ const ROUND_TO_KOBO = 500 * 100; // prices end in a round ₦500
 
 export const naira = (kobo: number) => `₦${Math.round(kobo / 100).toLocaleString("en-NG")}`;
 
+/** The lowest an agent may go: the floor, or the max-discount cap, whichever is higher. */
+export function lowestAllowedKobo(listKobo: number, floorKobo: number, maxDiscountPct: number): number {
+  return Math.max(floorKobo, Math.ceil(listKobo * (1 - clampPct(maxDiscountPct) / 100)));
+}
+
 export function priceBid(input: PriceInput): PriceResult {
   const { listPriceKobo: list, floorPriceKobo: floor, maxDiscountPct, budgetKobo, quantity } = input;
   if (!(quantity >= 1) || !(floor > 0) || floor > list) throw new Error("invalid price input");
@@ -32,8 +37,7 @@ export function priceBid(input: PriceInput): PriceResult {
   const steps: PriceStep[] = [];
 
   // 1. The lowest the agent may go: the floor, or the discount cap, whichever is higher.
-  const capKobo = Math.ceil(list * (1 - clampPct(maxDiscountPct) / 100));
-  const lowest = Math.max(floor, capKobo);
+  const lowest = lowestAllowedKobo(list, floor, maxDiscountPct);
   steps.push({
     rule: "Lowest allowed",
     detail:

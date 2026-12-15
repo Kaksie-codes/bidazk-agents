@@ -1,48 +1,102 @@
 import type { Metadata } from "next";
-import { requireBuyer } from "@/lib/auth/dal";
-import { AccountBar } from "../account-bar";
 import Link from "next/link";
-import { AskPanel } from "./ask-panel";
+import { getCurrentAccount } from "@/lib/auth/dal";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { AccountBar } from "../account-bar";
+import SectionLabel from "../section-label";
+import SiteFooter from "../site-footer";
+import { logout } from "../login/actions";
+import { AskPanel } from "./ask-panel";
+import ui from "../app-ui.module.css";
+import styles from "./buyer.module.css";
 
-export const metadata: Metadata = { title: "Buy · Bidazk Agents" };
+// AI calls (Gemini) can take 10-20 s when busy; allow up to 60 s on Vercel.
+export const maxDuration = 60;
 
+export const metadata: Metadata = { title: "Find a product · Bidazk" };
+
+type Recent = { id: string; item: string; status: string; created_at: string; bids: { count: number }[] };
+
+// Open to everyone: visitors become a guest buyer the moment they ask.
 export default async function BuyerPage() {
-  const buyer = await requireBuyer();
-  const { data: recent } = await createAdminClient()
-    .from("requests")
-    .select("id, item, status, created_at, bids(count)")
-    .eq("buyer_id", buyer.id)
-    .order("created_at", { ascending: false })
-    .limit(5)
-    .returns<{ id: string; item: string; status: string; bids: { count: number }[] }[]>();
+  const account = await getCurrentAccount();
+
+  let recent: Recent[] = [];
+  if (account?.role === "buyer") {
+    const { data } = await createAdminClient()
+      .from("requests")
+      .select("id, item, status, created_at, bids(count)")
+      .eq("buyer_id", account.id)
+      .order("created_at", { ascending: false })
+      .limit(6)
+      .returns<Recent[]>();
+    recent = data ?? [];
+  }
+
   return (
     <>
-      <AccountBar name={buyer.displayName} detail="Buyer" />
-      <main style={{ maxWidth: 960, margin: "0 auto", padding: "32px 20px" }}>
-        <h1>What do you want to buy?</h1>
-        <p style={{ color: "var(--text-secondary)", marginTop: 8 }}>
-          Send a voice note, a photo or a message. Nearby shops will answer with offers.
-        </p>
-        <AskPanel />
-        {recent && recent.length > 0 && (
-          <section style={{ marginTop: 32 }}>
-            <h2 style={{ fontSize: "1rem" }}>Your recent requests</h2>
-            <ul style={{ listStyle: "none", marginTop: 8, display: "grid", gap: 6 }}>
-              {recent.map((r) => (
-                <li key={r.id}>
-                  <Link href={`/buyer/requests/${r.id}`} style={{ color: "var(--action-subtle-text)" }}>
-                    {r.item}
-                  </Link>{" "}
-                  <span style={{ color: "var(--text-tertiary)", fontSize: "0.875rem" }}>
-                    · {r.bids[0]?.count ?? 0} offers{r.status === "accepted" ? " · accepted" : ""}
-                  </span>
-                </li>
-              ))}
-            </ul>
+      <AccountBar
+        name={account?.role === "buyer" ? account.displayName : account?.role === "seller" ? account.shop.name : undefined}
+        detail={account?.role === "buyer" ? "Buyer" : account?.role === "seller" ? "Shop" : undefined}
+      />
+      <main className={ui.main}>
+        <div className={`${ui.inner} ${ui.head} ${ui.headCenter}`}>
+          <SectionLabel icon="live">Live demo</SectionLabel>
+          <h1 className={ui.h1}>
+            What do you <em>want to buy?</em>
+          </h1>
+          <p className={ui.lede}>
+            Ask once, your own way. Shops near you that stock it answer with offers in seconds, and your money waits in
+            escrow until the item arrives.
+          </p>
+        </div>
+
+        <div className={`${ui.inner} ${ui.section}`}>
+          {account?.role === "seller" ? (
+            <div className={`${ui.card} ${styles.notice}`}>
+              <p>
+                You&apos;re logged in as <strong>{account.shop.name}</strong>. Log out to shop as a buyer.
+              </p>
+              <div className={styles.noticeActions}>
+                <Link className={ui.btnGhost} href="/seller">
+                  Back to your shop
+                </Link>
+                <form action={logout}>
+                  <button className={ui.btnPrimary}>Log out</button>
+                </form>
+              </div>
+            </div>
+          ) : (
+            <AskPanel />
+          )}
+        </div>
+
+        {recent.length > 0 && (
+          <section className={`${ui.inner} ${ui.section}`}>
+            <div className={styles.recent}>
+              <SectionLabel icon="list" tone="sky" block>
+                Your requests
+              </SectionLabel>
+              <ul className={styles.recentList}>
+                {recent.map((r) => {
+                  const offers = r.bids[0]?.count ?? 0;
+                  return (
+                    <li key={r.id}>
+                      <Link href={`/buyer/requests/${r.id}`} className={`${ui.card} ${styles.recentItem}`}>
+                        <span className={styles.recentName}>{r.item}</span>
+                        <span className={`${ui.chip} ${r.status === "accepted" ? ui.chipGreen : ""}`}>
+                          {r.status === "accepted" ? "Offer accepted" : `${offers} ${offers === 1 ? "offer" : "offers"}`}
+                        </span>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
           </section>
         )}
       </main>
+      <SiteFooter />
     </>
   );
 }

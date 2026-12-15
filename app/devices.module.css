@@ -1,0 +1,150 @@
+/* Device frames shared by the product-screen scenes. Frames are cropped by
+   the card's bottom edge on purpose, like a real product shot. */
+
+.phone {
+  width: 268px;
+  padding: 9px 9px 0;
+  border-radius: 38px 38px 0 0;
+  background: #202021;
+  box-shadow:
+    inset 0 0 0 1.5px #2f3430,
+    0 30px 60px -28px rgba(20, 23, 20, 0.55);
+}
+
+.phoneScreen {
+  position: relative;
+  height: 400px;
+  border-radius: 30px 30px 0 0;
+  background: #ffffff;
+  overflow: hidden;
+  font-size: 0.82rem;
+  color: #141714;
+}
+
+/* A complete phone (not cropped by the card), for scenes that use the
+   bottom of the screen: keyboards, sheets. */
+.phoneFull {
+  padding: 9px;
+  border-radius: 38px;
+}
+
+.phoneFull .phoneScreen {
+  border-radius: 30px;
+}
+
+.tablet {
+  width: min(88%, 540px);
+  padding: 12px 12px 0;
+  border-radius: 26px 26px 0 0;
+  background: #202021;
+  box-shadow:
+    inset 0 0 0 1.5px #2f3430,
+    0 30px 60px -28px rgba(20, 23, 20, 0.55);
+}
+
+.tabletScreen {
+  position: relative;
+  height: 330px;
+  border-radius: 16px 16px 0 0;
+  background: #ffffff;
+  overflow: hidden;
+  font-size: 0.8rem;
+  color: #141714;
+}
+
+.statusBar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 30px;
+  padding: 0 1.2rem;
+  font-size: 0.7rem;
+  font-weight: 650;
+}
+
+.notch {
+  position: absolute;
+  left: 50%;
+  top: 6px;
+  width: 74px;
+  height: 19px;
+  border-radius: 12px;
+  background: #202021;
+  transform: translateX(-50%);
+}
+
+.bars {
+  display: flex;
+  gap: 2px;
+  align-items: flex-end;
+}
+
+.bars i {
+  display: block;
+  width: 3px;
+  border-radius: 1px;
+  background: #141714;
+}
+
+.bars i:nth-child(1) {
+  height: 4px;
+}
+.bars i:nth-child(2) {
+  height: 6px;
+}
+.bars i:nth-child(3) {
+  height: 8px;
+}
+
+/* A finger tap: a ring that expands and fades. */
+.tap {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border-radius: 50%;
+  background: rgba(20, 23, 20, 0.18);
+  border: 2px solid rgba(20, 23, 20, 0.35);
+  pointer-events: none;
+  animation: tap 0.5s ease-out forwards;
+  z-index: 5;
+}
+
+@keyframes tap {
+  from {
+    transform: scale(0.5);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+.mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+}
+
+.mark svg {
+  width: 58%;
+  height: 58%;
+}
+
+/* Small screens: keep the tablet's real layout and shrink it whole, like a
+   screenshot, instead of squeezing the columns. */
+@media (max-width: 600px) {
+  .tablet {
+    width: 520px;
+    zoom: 0.6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tap {
+    display: none;
+  }
+}

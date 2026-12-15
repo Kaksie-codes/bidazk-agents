@@ -1,5 +1,9 @@
-import { getCurrentAccount } from "@/lib/auth/dal";
+import { getOrCreateBuyer } from "@/lib/auth/guest";
 import { buildRequestCard, type CardInput } from "@/lib/ai/request-card";
+
+// AI calls (Gemini) can take 10-20 s when busy; allow up to 60 s on Vercel.
+export const maxDuration = 60;
+
 
 // POST multipart form: kind = text | voice | photo, plus `text` or `file`
 // (and an optional `caption` for photos). Returns the AI request card as JSON.
@@ -27,9 +31,10 @@ function rateLimited(key: string): boolean {
 const fail = (status: number, error: string) => Response.json({ error }, { status });
 
 export async function POST(request: Request) {
-  const account = await getCurrentAccount();
-  if (!account) return fail(401, "Please log in again.");
-  if (account.role !== "buyer") return fail(403, "Only buyers can make requests.");
+  // Visitors become guest buyers on their first request; shops are refused.
+  const who = await getOrCreateBuyer();
+  if (!who.ok) return fail(403, who.error);
+  const account = who.buyer;
   if (rateLimited(account.username)) return fail(429, "Too many requests. Wait a minute and try again.");
 
   let form: FormData;

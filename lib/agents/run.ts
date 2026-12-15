@@ -2,6 +2,8 @@ import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { reviewCandidates } from "@/lib/ai/match-review";
 import { priceBid, type PriceResult } from "@/lib/bidding/price";
+import type { Spec } from "@/lib/catalog";
+
 
 // Runs every matching shop's agent for one request:
 //   1. vector search for products close in meaning (pgvector)
@@ -28,6 +30,7 @@ type ProductRow = {
   name: string;
   description: string;
   condition: "new" | "fairly_used";
+  specs: Spec[];
   price_kobo: number;
   floor_price_kobo: number;
   stock_qty: number;
@@ -59,7 +62,7 @@ export async function runAgents(db: SupabaseClient, requestId: string): Promise<
 
   const { data: products, error: prodErr } = await db
     .from("products")
-    .select("id, name, description, condition, price_kobo, floor_price_kobo, stock_qty, shop_id, shops(name, market, max_discount_pct, agent_enabled)")
+    .select("id, name, description, condition, specs, price_kobo, floor_price_kobo, stock_qty, shop_id, shops(name, market, max_discount_pct, agent_enabled)")
     .in("id", [...similarity.keys()])
     .returns<ProductRow[]>();
   if (prodErr) throw new Error(`load products failed: ${prodErr.message}`);
@@ -82,6 +85,7 @@ export async function runAgents(db: SupabaseClient, requestId: string): Promise<
       name: p.name,
       description: p.description,
       condition: p.condition,
+      specs: p.specs,
     })),
   );
   const relevant = candidates.filter((p) => reviews.get(p.id)?.relevant);

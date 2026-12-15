@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { acceptBid, askShopsAgain } from "../../actions";
+import ui from "../../../app-ui.module.css";
 import styles from "./offers.module.css";
 
 export function AcceptButton({ requestId, bidId }: { requestId: string; bidId: string }) {
@@ -10,7 +11,7 @@ export function AcceptButton({ requestId, bidId }: { requestId: string; bidId: s
   return (
     <div className={styles.action}>
       <button
-        className={styles.primary}
+        className={`${ui.btnPrimary} ${ui.btnLarge}`}
         disabled={pending}
         onClick={() =>
           start(async () => {
@@ -21,7 +22,7 @@ export function AcceptButton({ requestId, bidId }: { requestId: string; bidId: s
       >
         {pending ? "Accepting…" : "Accept offer"}
       </button>
-      {error && <span className={styles.error}>{error}</span>}
+      {error && <span className={ui.errorText}>{error}</span>}
     </div>
   );
 }
@@ -32,7 +33,7 @@ export function AskAgainButton({ requestId }: { requestId: string }) {
   return (
     <div className={styles.action}>
       <button
-        className={styles.secondary}
+        className={ui.btnGhost}
         disabled={pending}
         onClick={() =>
           start(async () => {
@@ -43,7 +44,7 @@ export function AskAgainButton({ requestId }: { requestId: string }) {
       >
         {pending ? "Asking shops…" : "Ask shops again"}
       </button>
-      {error && <span className={styles.error}>{error}</span>}
+      {error && <span className={ui.errorText}>{error}</span>}
     </div>
   );
 }

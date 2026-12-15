@@ -1,0 +1,75 @@
+/* The site footer (site-footer.tsx), shared by every page. Deep brand
+   green, the darkest green in the palette. */
+
+.footer {
+  background: var(--green-950);
+  color: var(--text-on-inverse-soft);
+  padding-block: 3.5rem 2rem;
+}
+
+.inner {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-inline: clamp(1rem, 4vw, 3rem);
+}
+
+.grid {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 720px) {
+  .grid {
+    grid-template-columns: 1.6fr repeat(3, 1fr);
+  }
+}
+
+.col h4 {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  margin-bottom: 0.85rem;
+  color: var(--text-on-inverse);
+}
+
+.col ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.col a {
+  font-size: 0.86rem;
+  color: var(--text-on-inverse-soft);
+}
+
+.col a:hover {
+  color: var(--accent-on-inverse);
+}
+
+.blurb {
+  font-size: 0.86rem;
+  line-height: 1.6;
+  max-width: 32ch;
+  margin-top: 0.75rem;
+  color: var(--text-on-inverse-soft);
+}
+
+.base {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  align-items: center;
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.8rem;
+  color: var(--text-on-inverse-soft);
+}
+
+.spacer {
+  flex: 1;
+}

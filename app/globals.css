@@ -1,30 +1,109 @@
 @import "./tokens.css";
 
-* {
+/* Headline face: Bricolage Grotesque (OFL, app/fonts). Bundled rather than
+   fetched from Google so builds never depend on the network. latin-ext
+   carries the naira sign. */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url("./fonts/bricolage-grotesque-latin-opsz-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url("./fonts/bricolage-grotesque-latin-ext-opsz-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  --font-display: "Bricolage Grotesque";
+}
+
+/* Headlines are upright. The display face has no italic, and a single
+   slanted phrase was a stock accent anyway. */
+h1 em,
+h2 em,
+h3 em {
+  font-style: normal;
+}
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
+}
+
+* {
   padding: 0;
   margin: 0;
+}
+
+html {
+  height: 100%;
+  /* Light-only site. Form controls and scrollbars follow. */
+  color-scheme: light;
+  /* Keeps in-page anchor targets clear of the fixed header */
+  scroll-padding-top: 118px;
 }
 
 html,
 body {
   max-width: 100vw;
-  overflow-x: hidden;
+  /* clip, not hidden: hidden creates a scroll container and breaks
+     position: sticky for every descendant. */
+  overflow-x: clip;
 }
 
 body {
-  min-height: 100vh;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-canvas);
   color: var(--text-primary);
-  background: var(--bg-raised);
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  font-family: var(--font-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 a {
   color: inherit;
+  text-decoration: none;
 }
 
-button {
-  font: inherit;
-  cursor: pointer;
+/* Money figures line up in columns and never shift width as digits change. */
+.money {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  color: var(--text-money);
+}
+
+/* Figures that sit on a dark ground keep the tabular treatment but inherit
+   their color from the section rather than forcing --text-money. */
+.figure {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

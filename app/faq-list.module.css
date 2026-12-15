@@ -1,0 +1,260 @@
+/* FAQ (faq.tsx): filter chips, one open answer, brand-green accent. */
+
+.faq {
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+/* ---------------------------------------------------------------- chips */
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-bottom: 1.75rem;
+}
+
+.chip {
+  position: relative;
+  padding: 0.5rem 0.95rem;
+  border: 1px solid var(--border-default);
+  border-radius: 999px;
+  background: var(--bg-surface);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.chip:hover {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.chip:focus-visible {
+  outline: 2px solid var(--green-700);
+  outline-offset: 2px;
+}
+
+.chipOn {
+  border-color: var(--green-700);
+  color: #ffffff;
+}
+
+.chipOn:hover {
+  color: #ffffff;
+}
+
+/* The green pill slides between chips. */
+.chipFill {
+  position: absolute;
+  inset: -1px;
+  border-radius: 999px;
+  background: var(--green-700);
+}
+
+.chipLabel {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.chipCount {
+  display: grid;
+  place-items: center;
+  min-width: 1.3rem;
+  height: 1.3rem;
+  padding: 0 0.3rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  background: var(--bg-sunken);
+  color: var(--text-secondary);
+}
+
+.chipOn .chipCount {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+/* ---------------------------------------------------------------- list */
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.item {
+  position: relative;
+  border: 1px solid var(--border-default);
+  border-radius: 14px;
+  background: var(--bg-surface);
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.25s ease;
+}
+
+.item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--green-700);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.28s ease;
+}
+
+.item:hover {
+  border-color: var(--border-strong);
+}
+
+.itemOpen {
+  border-color: var(--green-200);
+  box-shadow: 0 14px 32px -22px rgba(0, 132, 74, 0.45);
+}
+
+.itemOpen::before {
+  transform: scaleY(1);
+}
+
+.q {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  padding: 1.05rem 1.2rem 1.05rem 1.35rem;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.q:focus-visible {
+  outline: 2px solid var(--green-700);
+  outline-offset: -2px;
+  border-radius: 14px;
+}
+
+.qText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.35;
+  color: var(--text-primary);
+}
+
+.qTopic {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--green-700);
+}
+
+/* Plus that turns into a cross. */
+.icon {
+  position: relative;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--bg-raised);
+  transition: background 0.2s ease, transform 0.3s ease;
+}
+
+.icon span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 12px;
+  height: 2px;
+  margin: -1px 0 0 -6px;
+  border-radius: 2px;
+  background: var(--text-primary);
+  transition: background 0.2s ease;
+}
+
+.icon span:last-child {
+  transform: rotate(90deg);
+}
+
+.itemOpen .icon {
+  background: var(--green-700);
+  transform: rotate(45deg);
+}
+
+.itemOpen .icon span {
+  background: #ffffff;
+}
+
+.aWrap {
+  overflow: hidden;
+}
+
+.a {
+  margin: 0;
+  padding: 0 1.35rem 1.2rem;
+  max-width: 64ch;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.allLink {
+  margin-top: 1.25rem;
+  text-align: center;
+}
+
+.allLink a {
+  display: inline-flex;
+  padding: 0.6rem 1.1rem;
+  border: 1px solid var(--border-default);
+  border-radius: 999px;
+  background: var(--bg-surface);
+  font-size: 0.9rem;
+  font-weight: 650;
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.allLink a:hover {
+  border-color: var(--green-700);
+  color: var(--green-700);
+}
+
+.more {
+  margin-top: 1.5rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.more a {
+  color: var(--green-700);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item::before,
+  .icon {
+    transition: none;
+  }
+}

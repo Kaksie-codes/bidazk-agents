@@ -1,0 +1,156 @@
+/* Feature marquee (feature-marquee.tsx). */
+
+.wrap {
+  padding-block: clamp(1.25rem, 3vw, 2rem);
+}
+
+/* Screen readers get a plain list; the moving copy is hidden from them. */
+.srList {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.viewport {
+  overflow: hidden;
+  /* Faded edges, like Bumpa's. */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: marquee 60s linear infinite;
+}
+
+.viewport:hover .track {
+  animation-play-state: paused;
+}
+
+/* Spacing is padding on each set, not gap on the track, so both halves are
+   identical and the -50% loop never jumps. */
+.set {
+  display: flex;
+  gap: 0.75rem;
+  padding-right: 0.75rem;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.chip {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.55rem 0.9rem 0.55rem 0.55rem;
+  border: 1px solid var(--border-default);
+  border-radius: 10px;
+  background: var(--bg-surface);
+  font-size: 0.86rem;
+  font-weight: 650;
+  color: var(--text-primary);
+  white-space: nowrap;
+  box-shadow: 0 2px 6px -4px rgba(20, 23, 20, 0.2);
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+}
+
+.icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.green {
+  background: var(--green-50);
+  color: var(--green-700);
+}
+
+.amber {
+  background: #fff4dc;
+  color: #b7791f;
+}
+
+.blue {
+  background: #e8f0fe;
+  color: #1d4ed8;
+}
+
+.violet {
+  background: var(--violet-50);
+  color: var(--violet-600);
+}
+
+.rose {
+  background: #fde8ec;
+  color: #be123c;
+}
+
+.live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-left: 0.15rem;
+  padding: 0.1rem 0.4rem;
+  border-radius: 999px;
+  background: var(--green-50);
+  color: var(--green-700);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.liveDot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--green-600);
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-top: 0.85rem;
+  font-size: 0.75rem;
+  color: var(--text-tertiary);
+}
+
+/* Reduced motion: a still, wrapped row of one copy. */
+@media (prefers-reduced-motion: reduce) {
+  .viewport {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .track {
+    animation: none;
+    width: auto;
+    justify-content: center;
+  }
+  .set {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-right: 0;
+  }
+  .set + .set {
+    display: none;
+  }
+}

@@ -2,71 +2,83 @@
 
 import { useActionState } from "react";
 import { login, type LoginState } from "./actions";
+import ui from "../app-ui.module.css";
 import styles from "./login.module.css";
 
 export type DemoAccount = {
   username: string;
   role: "buyer" | "seller";
   title: string;
-  subtitle: string;
+  owner: string;
+  place: string | null;
 };
 
 export function LoginPanel({ accounts, password }: { accounts: DemoAccount[]; password: string }) {
   const [state, formAction, pending] = useActionState<LoginState, FormData>(login, null);
-
+  const shops = accounts.filter((a) => a.role === "seller");
   const buyers = accounts.filter((a) => a.role === "buyer");
-  const sellers = accounts.filter((a) => a.role === "seller");
 
   // Each card is its own small form posting the shown credentials, so logging
   // in goes through exactly the same password check as typing them would.
-  const card = (a: DemoAccount) => (
-    <form key={a.username} action={formAction}>
-      <input type="hidden" name="username" value={a.username} />
-      <input type="hidden" name="password" value={password} />
-      <button type="submit" className={styles.card} disabled={pending}>
-        <span className={styles.cardTitle}>{a.title}</span>
-        <span className={styles.cardSub}>{a.subtitle}</span>
-        <span className={styles.cardUser}>
-          username: <code>{a.username}</code>
-        </span>
-      </button>
-    </form>
-  );
-
   return (
     <div className={styles.panel}>
       {state?.error && (
-        <p className={styles.error} role="alert">
+        <p className={ui.error} role="alert">
           {state.error}
         </p>
       )}
 
-      <section>
-        <h2>Buy something</h2>
-        <div className={styles.grid}>{buyers.map(card)}</div>
-      </section>
+      <div className={styles.grid}>
+        {shops.map((a) => (
+          <form key={a.username} action={formAction}>
+            <input type="hidden" name="username" value={a.username} />
+            <input type="hidden" name="password" value={password} />
+            <button type="submit" className={`${ui.card} ${styles.shop}`} disabled={pending}>
+              <span className={styles.avatar} aria-hidden="true">
+                {a.title.charAt(0)}
+              </span>
+              <span className={styles.shopName}>{a.title}</span>
+              <span className={styles.meta}>{a.owner}</span>
+              {a.place && <span className={styles.meta}>{a.place}</span>}
+              <span className={styles.enter}>Open shop →</span>
+            </button>
+          </form>
+        ))}
+      </div>
 
-      <section>
-        <h2>Run a shop</h2>
-        <div className={styles.grid}>{sellers.map(card)}</div>
-      </section>
-
-      <section>
-        <h2>Or type the details</h2>
+      <div className={`${ui.card} ${styles.more}`}>
+        <div>
+          <h2 className={styles.moreTitle}>Recording a walkthrough?</h2>
+          <p className={ui.muted}>
+            Log in as a fixed demo buyer instead of a fresh guest. Password for every account:{" "}
+            <code className={styles.code}>{password}</code>
+          </p>
+          <div className={styles.buyers}>
+            {buyers.map((a) => (
+              <form key={a.username} action={formAction}>
+                <input type="hidden" name="username" value={a.username} />
+                <input type="hidden" name="password" value={password} />
+                <button type="submit" className={ui.btnGhost} disabled={pending}>
+                  {a.title} <span className={styles.meta}>({a.username})</span>
+                </button>
+              </form>
+            ))}
+          </div>
+        </div>
         <form action={formAction} className={styles.manual}>
-          <label>
+          <label className={ui.field}>
             Username
-            <input name="username" autoComplete="username" required />
+            <input className={ui.input} name="username" autoComplete="username" required />
           </label>
-          <label>
+          <label className={ui.field}>
             Password
-            <input name="password" type="password" autoComplete="current-password" required />
+            <input className={ui.input} name="password" type="password" autoComplete="current-password" required />
           </label>
-          <button type="submit" className={styles.primary} disabled={pending}>
+          <button type="submit" className={ui.btnPrimary} disabled={pending}>
             {pending ? "Logging in…" : "Log in"}
           </button>
         </form>
-      </section>
+      </div>
     </div>
   );
 }

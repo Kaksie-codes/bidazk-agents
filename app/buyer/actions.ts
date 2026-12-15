@@ -2,6 +2,7 @@
 
 import { z } from "zod";
 import { requireBuyer } from "@/lib/auth/dal";
+import { getOrCreateBuyer } from "@/lib/auth/guest";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { embedTexts, toPgVector } from "@/lib/ai/embed";
 import { runAgents } from "@/lib/agents/run";
@@ -23,7 +24,9 @@ export type SendInput = z.infer<typeof SendSchema>;
 export type SendResult = { ok: true; requestId: string } | { ok: false; error: string };
 
 export async function sendRequest(input: SendInput): Promise<SendResult> {
-  const buyer = await requireBuyer();
+  const who = await getOrCreateBuyer();
+  if (!who.ok) return { ok: false, error: who.error };
+  const buyer = who.buyer;
 
   const parsed = SendSchema.safeParse(input);
   if (!parsed.success) return { ok: false, error: parsed.error.issues[0]?.message ?? "Check the details." };

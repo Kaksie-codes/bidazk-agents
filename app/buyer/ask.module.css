@@ -1,156 +1,204 @@
+/* The ask card on /buyer. Shared look lives in ../app-ui.module.css. */
+
 .panel {
   display: grid;
-  gap: 16px;
-  margin-top: 24px;
-  padding: 20px;
-  max-width: 640px;
-  background: var(--bg-surface);
-  border: 1px solid var(--border-default);
-  border-radius: 12px;
-  box-shadow: var(--shadow-sm);
-}
-
-.tabs {
-  display: flex;
-  gap: 8px;
-}
-
-.tab,
-.tabActive {
-  padding: 8px 14px;
-  border-radius: 999px;
-  border: 1px solid var(--border-default);
-  background: var(--bg-surface);
-  color: var(--text-secondary);
-}
-
-.tabActive {
-  background: var(--action-subtle);
-  color: var(--action-subtle-text);
-  border-color: var(--action-primary);
-  font-weight: 600;
-}
-
-.textarea,
-.caption,
-.fields input {
+  gap: 1.25rem;
   width: 100%;
-  font: inherit;
-  padding: 10px 12px;
-  border: 1px solid var(--border-default);
-  border-radius: 8px;
-  background: var(--bg-surface);
-  color: var(--text-primary);
-  resize: vertical;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  text-align: left;
 }
 
-.recorder,
-.photo {
+.tabsRow {
+  display: flex;
+  justify-content: center;
+}
+
+.textMode {
   display: grid;
-  gap: 12px;
-  justify-items: start;
+  gap: 0.85rem;
 }
 
-.record,
-.recordStop {
-  padding: 12px 18px;
+.textarea {
+  font-size: 1.1rem;
+  line-height: 1.5;
+  resize: vertical;
+  min-height: 6.5rem;
+}
+
+.examples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.example {
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 0.4rem 0.8rem;
   border-radius: 999px;
   border: 1px solid var(--border-default);
-  background: var(--bg-surface);
-  color: var(--text-primary);
-  font-weight: 600;
+  background: var(--bg-raised);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
 }
 
-.recordStop {
-  background: var(--danger-fill);
-  color: var(--danger-text);
-  border-color: var(--danger-text);
+.example:hover {
+  border-color: var(--action-primary);
+  color: var(--text-primary);
+}
+
+/* Voice */
+.voice {
+  display: grid;
+  justify-items: center;
+  gap: 0.9rem;
+  padding-block: 0.75rem;
+  text-align: center;
+}
+
+.mic {
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--action-primary);
+  color: var(--action-primary-text);
+  cursor: pointer;
+  box-shadow: 0 12px 28px -10px rgba(0, 132, 74, 0.6);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.mic:hover {
+  background: var(--action-primary-hover);
+  transform: scale(1.04);
+}
+
+.mic svg {
+  width: 34px;
+  height: 34px;
+}
+
+.micOn {
+  background: var(--danger-text);
+  box-shadow: 0 0 0 10px var(--danger-fill);
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+.micOn:hover {
+  background: var(--danger-text);
+}
+
+@keyframes pulse {
+  50% {
+    box-shadow: 0 0 0 16px var(--danger-fill);
+  }
+}
+
+.voiceLabel {
+  max-width: 40ch;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
 }
 
 .audio {
   width: 100%;
+  max-width: 420px;
+}
+
+/* Photo */
+.photo {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.drop {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 180px;
+  border: 1.5px dashed var(--border-strong);
+  border-radius: 14px;
+  background: var(--bg-raised);
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color 0.15s ease;
+}
+
+.drop:hover {
+  border-color: var(--action-primary);
+}
+
+.drop input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.dropText {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.dropText svg {
+  width: 30px;
+  height: 30px;
+  color: var(--action-primary);
 }
 
 .preview {
   max-width: 100%;
-  max-height: 260px;
-  border-radius: 8px;
-  border: 1px solid var(--border-default);
+  max-height: 280px;
+  display: block;
 }
 
-.muted {
-  color: var(--text-tertiary);
-  font-size: 0.875rem;
-}
-
+/* Card review */
 .heard {
-  font-style: italic;
-  color: var(--text-secondary);
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  background: var(--tint-green);
+  color: var(--text-primary);
+  font-size: 1rem;
+  line-height: 1.5;
 }
 
-.cardTitle {
-  font-size: 1.125rem;
+.heardLabel {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--action-subtle-text);
+  margin-bottom: 0.2rem;
 }
 
 .fields {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
 }
 
-.fields label {
-  display: grid;
-  gap: 4px;
-  font-size: 0.875rem;
-  color: var(--text-secondary);
+.wide {
+  grid-column: 1 / -1;
 }
 
 .actions {
   display: flex;
-  gap: 12px;
   flex-wrap: wrap;
+  gap: 0.75rem;
 }
 
-.primary,
-.secondary {
-  padding: 10px 20px;
-  border-radius: 8px;
-  font-weight: 600;
-  justify-self: start;
-}
-
-.primary {
-  border: 0;
-  background: var(--action-primary);
-  color: var(--action-primary-text);
-}
-
-.primary:hover:not(:disabled) {
-  background: var(--action-primary-hover);
-}
-
-.secondary {
-  border: 1px solid var(--border-default);
-  background: var(--bg-surface);
-  color: var(--text-primary);
-}
-
-.primary:disabled,
-.secondary:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-.error {
-  padding: 10px 14px;
-  border-radius: 8px;
-  background: var(--danger-fill);
-  color: var(--danger-text);
-}
-
-.sent {
-  padding: 12px 14px;
-  border-radius: 8px;
-  background: var(--action-subtle);
-  color: var(--action-subtle-text);
+@media (max-width: 520px) {
+  .fields {
+    grid-template-columns: 1fr;
+  }
 }

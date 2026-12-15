@@ -43,11 +43,26 @@ Start with one market (Watt Market), sign shops up in person, and make the sales
 
 ## Demo accounts
 
-Fixed demo logins (no sign-up) for buyers and for 10 sample Calabar shops. *Coming during the sprint.*
+No sign-up. The landing page has two ways in:
+
+- **Find a product:** type, speak or snap what you want and you are a buyer straight away. Each visitor gets their own guest buyer, so you only see your own requests.
+- **Log in to your shop:** pick one of the 12 shops (phones, laptops, appliances, generators, clothes and shoes; e.g. `etim-phones`, `nkoyo-fashion`, `eno-shoes`) and see its agent's offers, settings and stock.
+
+For a walkthrough, the fixed buyers `ada` and `ime` are on the shop login page too. The password for every account is `demo1234`.
+
+The shops, owners and prices are made up for the demo. Product photos are openly licensed (Wikimedia Commons and Flickr) and credited in [public/demo/items/CREDITS.md](public/demo/items/CREDITS.md). To swap them, drop files into `photos-inbox/<key>/` and run `pnpm photos` (see [photos-inbox/README.md](photos-inbox/README.md)). **Reset demo** (account menu) clears all requests and offers and restores the 12 shops (guest buyers are cleared too).
 
 ## Built during the sprint (14–18 Dec 2026)
 
-All code in this repo is written during the sprint. *This list is updated as features land.*
+The demo app is written during the sprint; the commit history shows when each part landed. The marketing pages (landing, For buyers, For shops, For brands, Why Bidazk, FAQ) reuse the Bidazk website design built before the sprint.
+
+- **Ask your own way:** voice note (English or Pidgin), photo, or text becomes a structured request card (Gemini). The buyer checks and edits it before sending.
+- **Matching by meaning:** requests are matched to stock with Gemini embeddings and pgvector, then one AI check drops wrong items (a fan is not a generator, size 46 is not in a 40–45 range) and writes the reason. Every item carries its details (sizes, colours, storage, capacity…), which feed both steps.
+- **Shop agents bid:** plain, tested price rules set every offer between list price and the merchant's floor. The AI writes the message but never the price; the database rejects any bid below the floor.
+- **Offers for the buyer:** ranked by budget fit and price; accepting one is atomic, so two clicks can't accept two offers.
+- **Seller dashboard:** sidebar tabs for an overview, agent on/off and max discount, every offer the agent made with its pricing steps, stock editing (price, floor, quantity), a photo gallery per item (up to 6 photos in Supabase Storage; add, remove, pick the cover), and adding items with photos and category-specific details.
+- **Demo logins and reset:** guest buyers created on first use, shop logins with hashed passwords and a signed session cookie; one-click reset.
+- **Not built yet:** paying into escrow on Stellar (in progress). Until then, accepting an offer stops at "Paying into escrow comes next".
 
 ## What's next (not in this sprint)
 
@@ -70,4 +85,24 @@ Next.js · Supabase (Postgres + pgvector) · Gemini API · Stellar (Soroban) tes
 
 ## How to run
 
-*Coming during the sprint.*
+Needs Node.js 22+, pnpm, a free [Supabase](https://supabase.com) project and a free [Gemini API key](https://aistudio.google.com).
+
+1. **Database.** In the Supabase SQL Editor, run the files in `supabase/migrations/` in order (`0001` → `0005`).
+2. **Environment.** Copy `.env.example` to `.env.local` and fill in:
+
+   | Variable | Where it comes from |
+   |---|---|
+   | `SUPABASE_URL` | Supabase → Project Settings → Data API |
+   | `SUPABASE_SERVICE_ROLE_KEY` | Supabase → Project Settings → API Keys → secret key (`sb_secret_…`) |
+   | `GEMINI_API_KEY` | Google AI Studio |
+   | `SESSION_SECRET` | Any random 32+ character string (command in `.env.example`) |
+
+3. **Install, seed, run.**
+
+   ```bash
+   pnpm install
+   pnpm seed   # loads the 12 shops, 62 products and demo accounts
+   pnpm dev    # http://localhost:3000
+   ```
+
+Other commands: `pnpm test` (price rule tests), `pnpm lint`, `pnpm typecheck`, `pnpm build`.

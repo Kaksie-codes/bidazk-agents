@@ -1,18 +1,24 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { embedTexts, toPgVector } from "@/lib/ai/embed";
 import { hashPassword } from "@/lib/auth/password";
-import { DEMO_BUYERS, DEMO_PASSWORD, SEED_SHOPS, type SeedProduct } from "./seed-data";
+import { DEMO_BUYERS, DEMO_PASSWORD, SEED_SHOPS, seedImages, type SeedProduct } from "./seed-data";
+
+export const PRODUCT_IMAGE_BUCKET = "product-images";
 
 const toKobo = (naira: number) => naira * 100;
 
-/** The text a product is embedded from: what a buyer might say about it. */
-export function productEmbeddingText(p: Pick<SeedProduct, "name" | "description" | "category" | "condition">): string {
-  const condition = p.condition === "fairly_used" ? "fairly used (tokunbo)" : "brand new";
-  return `${p.name}. ${condition}. ${p.category}. ${p.description}`;
+/** The text a product is embedded from: what a buyer might say about it.
+ *  Details are included so "size 43" or "256GB" pulls the right items closer. */
+export function productEmbeddingText(
+  p: Pick<SeedProduct, "name" | "description" | "category" | "condition" | "specs">,
+): string {
+  const condition = p.condition === "fairly_used" ? "fairly used (tokunbo, okrika)" : "brand new";
+  const specs = p.specs.map((s) => `${s.label}: ${s.value}`).join(". ");
+  return `${p.name}. ${condition}. ${p.category}. ${p.description}${specs ? ` ${specs}.` : ""}`;
 }
 
 /**
- * Wipes all demo data and restores the 10 seed shops, their products and the
+ * Wipes all demo data and restores the 12 seed shops, their products and the
  * demo accounts. Used by `pnpm seed` and, later, the "Reset demo" button.
  *
  * Embeddings are computed BEFORE anything is deleted, so if Gemini fails the
@@ -25,6 +31,7 @@ export async function resetDemo(db: SupabaseClient) {
   // Deleting shops cascades to their products, seller accounts and bids.
   // Deleting accounts cascades to buyers' requests.
   await check(db.from("accounts").delete().not("id", "is", null), "clear accounts");
+  await clearUploadedImages(db);
   await check(db.from("shops").delete().not("id", "is", null), "clear shops");
 
   const shops = await check(
@@ -58,6 +65,8 @@ export async function resetDemo(db: SupabaseClient) {
       price_kobo: toKobo(p.price),
       floor_price_kobo: toKobo(p.floor),
       stock_qty: p.stock,
+      images: seedImages(p.image),
+      specs: p.specs,
       embedding: toPgVector(vectors[i++]),
     })),
   );
@@ -82,6 +91,20 @@ export async function resetDemo(db: SupabaseClient) {
   await check(db.from("accounts").insert(accountRows), "insert accounts");
 
   return { shops: shops.length, products: productRows.length, accounts: accountRows.length };
+}
+
+/** Photos sellers uploaded with "Add an item" go when their products do.
+ *  Best effort: a leftover file costs nothing, a failed reset costs the demo. */
+async function clearUploadedImages(db: SupabaseClient) {
+  // Uploads live at <shop id>/<random>.jpg; listing the root returns only
+  // the shop folders, so look inside each one.
+  const bucket = db.storage.from(PRODUCT_IMAGE_BUCKET);
+  const { data: folders, error } = await bucket.list("", { limit: 1000 });
+  if (error || !folders?.length) return;
+  for (const folder of folders) {
+    const { data: files } = await bucket.list(folder.name, { limit: 1000 });
+    if (files?.length) await bucket.remove(files.map((f) => `${folder.name}/${f.name}`));
+  }
 }
 
 async function check<T>(

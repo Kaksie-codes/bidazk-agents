@@ -1,0 +1,490 @@
+/* How it works. Same rhythm as the landing page: paper → tint → paper →
+   inverse → paper, so the long read never sits on one flat ground. */
+
+.inner {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-inline: clamp(1rem, 4vw, 3rem);
+}
+
+.section {
+  padding-block: clamp(3rem, 7vw, 5rem);
+}
+
+.sectionLede {
+  max-width: 640px;
+  margin-top: 0.75rem;
+}
+
+/* Section label: plain words in deep green, sentence case. */
+.tag {
+  display: inline-block;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  color: var(--green-800);
+  margin-bottom: 0.8rem;
+}
+
+.h1 {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(2.2rem, 5.6vw, 4rem);
+  font-weight: 600;
+  font-variation-settings: "SOFT" 20, "WONK" 1, "opsz" 100;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  max-width: 950px;
+  margin-bottom: 1.2rem;
+}
+
+.h1 em {
+  font-style: normal;
+  color: var(--brand-strong);
+}
+
+.h2 {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(1.75rem, 3.6vw, 2.6rem);
+  font-weight: 600;
+  font-variation-settings: "SOFT" 20, "WONK" 1, "opsz" 60;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.h3 {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin-bottom: 0.45rem;
+}
+
+.lede {
+  font-size: clamp(1rem, 1.45vw, 1.14rem);
+  line-height: 1.65;
+  color: var(--text-secondary);
+  max-width: 700px;
+}
+
+.body {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+/* ── Hero ──────────────────────────────────────────────────────────── */
+
+.hero {
+  padding-block: clamp(3rem, 8vw, 5.5rem) clamp(1rem, 3vw, 2rem);
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.75rem;
+}
+
+.btnPrimary,
+.btnGhost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 650;
+  border-radius: 8px;
+  padding: 0.85rem 1.4rem;
+  white-space: nowrap;
+}
+
+.btnPrimary {
+  background: var(--action-primary);
+  color: var(--action-primary-text);
+}
+
+.btnPrimary:hover {
+  background: var(--action-primary-hover);
+}
+
+.btnGhost {
+  border: 1px solid var(--border-default);
+  background: var(--bg-surface);
+}
+
+.btnGhost:hover {
+  border-color: var(--border-strong);
+}
+
+/* ── Panels ────────────────────────────────────────────────────────── */
+/* Same tinted panels as the landing page: colour, not borders, groups. */
+
+.tintGreen {
+  background: var(--tint-green);
+}
+
+.tintSky {
+  background: var(--tint-sky);
+}
+
+.tintSand {
+  background: var(--tint-sand);
+}
+
+/* ── Flow: four numbered stops on one line ─────────────────────────── */
+
+.flow {
+  list-style: none;
+  display: grid;
+  gap: 1.75rem;
+  margin-top: 2rem;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  border-radius: 18px;
+  background: var(--tint-green);
+}
+
+@media (min-width: 860px) {
+  .flow {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+.flowItem {
+  position: relative;
+}
+
+.flowN {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-bottom: 1rem;
+  border-radius: 50%;
+  background: var(--action-primary);
+  color: var(--action-primary-text);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+/* The line joining each stop to the next. */
+@media (min-width: 860px) {
+  .flowItem:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 15px;
+    left: 40px;
+    right: -1.5rem;
+    height: 2px;
+    background: var(--green-300);
+  }
+}
+
+/* ── States: the payment's state diagram ───────────────────────────── */
+
+.band {
+  background: var(--bg-band);
+}
+
+.machine {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 2rem;
+}
+
+.state {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1.1rem 1.2rem;
+  border-radius: 14px;
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-sm);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.state strong {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* Disputed is the exception path; Settled is final. */
+.sDisputed {
+  background: var(--warning-50);
+  box-shadow: inset 0 0 0 1px var(--warning-100);
+}
+
+.sSettled {
+  background: var(--green-50);
+  box-shadow: inset 0 0 0 1px var(--green-200);
+}
+
+.edge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.5rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  text-align: center;
+  color: var(--green-800);
+}
+
+.arrowRight,
+.arrowDown {
+  position: relative;
+  display: block;
+  background: var(--green-700);
+}
+
+/* Phones: every arrow points down, in reading order. */
+.arrowRight {
+  width: 2px;
+  height: 22px;
+}
+
+.arrowRight::after,
+.arrowDown::after {
+  content: "";
+  position: absolute;
+  left: -4px;
+  bottom: -2px;
+  border-top: 8px solid var(--green-700);
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+}
+
+.arrowDown {
+  width: 2px;
+  height: 22px;
+}
+
+@media (min-width: 900px) {
+  .machine {
+    grid-template-columns: 1fr minmax(8.5rem, auto) 1fr minmax(8.5rem, auto) 1fr;
+    grid-template-rows: auto auto auto;
+    align-items: center;
+    gap: 0.5rem 0;
+  }
+
+  .sHeld {
+    grid-area: 1 / 1;
+  }
+  .eDeliver {
+    grid-area: 1 / 2;
+  }
+  .sInspect {
+    grid-area: 1 / 3;
+  }
+  .eConfirm {
+    grid-area: 1 / 4;
+  }
+  .eDispute {
+    grid-area: 2 / 3;
+  }
+  .sDisputed {
+    grid-area: 3 / 3;
+  }
+  .eSplit {
+    grid-area: 3 / 4;
+  }
+  /* Settled spans all three rows, so both paths arrive at it. */
+  .sSettled {
+    grid-area: 1 / 5 / 4 / 6;
+    align-self: stretch;
+    justify-content: center;
+  }
+
+  .edge:not(.edgeDown) {
+    padding-inline: 0.75rem;
+  }
+
+  .arrowRight {
+    width: 100%;
+    height: 2px;
+  }
+
+  .arrowRight::after {
+    left: auto;
+    right: -2px;
+    bottom: -4px;
+    border-top: 5px solid transparent;
+    border-bottom: 5px solid transparent;
+    border-left: 8px solid var(--green-700);
+    border-right: 0;
+  }
+
+  .edgeDown {
+    flex-direction: row;
+    gap: 0.6rem;
+  }
+}
+
+.machineNote {
+  margin-top: 1.1rem;
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+}
+
+/* ── Cases: two tinted panels, one per side ────────────────────────── */
+
+.sides {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+@media (min-width: 860px) {
+  .sides {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.sidePanel {
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border-radius: 18px;
+}
+
+.caseList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.caseList li {
+  padding-block: 1.1rem;
+}
+
+.caseList li + li {
+  border-top: 1px solid rgba(0, 30, 0, 0.08);
+}
+
+.caseList li:last-child {
+  padding-bottom: 0;
+}
+
+.caseTitle {
+  font-size: 1rem;
+  font-weight: 650;
+  margin-bottom: 0.3rem;
+}
+
+/* ── Inverse ───────────────────────────────────────────────────────── */
+
+.inverse {
+  background: var(--bg-inverse);
+  color: var(--text-on-inverse);
+}
+
+.bodyInverse {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--text-on-inverse-soft);
+}
+
+/* A plain check list, two columns, hairlines between rows. */
+.guarantees {
+  list-style: none;
+  display: grid;
+  gap: 0 2.5rem;
+  margin-top: 2rem;
+}
+
+@media (min-width: 860px) {
+  .guarantees {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.guarantees li {
+  position: relative;
+  padding: 1.1rem 0 1.1rem 2.25rem;
+  border-top: 1px solid var(--border-on-inverse);
+  line-height: 1.55;
+  font-size: 0.94rem;
+  color: var(--text-on-inverse-soft);
+}
+
+.guarantees li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 1.2rem;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--accent-on-inverse)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5 10 17l9-10' fill='none' stroke='%23202021' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / 12px no-repeat;
+}
+
+/* ── Roadmap ───────────────────────────────────────────────────────── */
+
+.roadmap {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+@media (min-width: 760px) {
+  .roadmap {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.road {
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border-radius: 18px;
+}
+
+.road ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.road li {
+  font-size: 0.93rem;
+  line-height: 1.5;
+  padding-left: 1.1rem;
+  position: relative;
+  color: var(--text-secondary);
+}
+
+.road li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--brand);
+}
+
+/* ── Closer ────────────────────────────────────────────────────────── */
+
+.closer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1rem;
+  padding-block: 1rem 5rem;
+}
+
+.closer .body {
+  max-width: 480px;
+}

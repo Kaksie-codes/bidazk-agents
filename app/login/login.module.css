@@ -1,116 +1,126 @@
-.page {
-  max-width: 960px;
-  margin: 0 auto;
-  padding: 48px 20px 64px;
-}
-
-.header h1 {
-  font-size: 2rem;
-  letter-spacing: -0.02em;
-}
-
-.header p {
-  margin-top: 6px;
-  color: var(--text-secondary);
-}
-
-.password code,
-.cardUser code {
-  font-family: var(--font-geist-mono), monospace;
-  color: var(--text-primary);
-}
+/* Shop login. Shared look lives in ../app-ui.module.css. */
 
 .panel {
   display: grid;
-  gap: 32px;
-  margin-top: 32px;
-}
-
-.panel h2 {
-  font-size: 1rem;
-  margin-bottom: 12px;
+  gap: 1.5rem;
+  max-width: 1100px;
+  margin: 0 auto;
 }
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 1rem;
 }
 
-.card {
+.grid form {
+  display: flex;
+}
+
+.shop {
   width: 100%;
-  height: 100%;
-  display: grid;
-  gap: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+  padding: 1.25rem;
   text-align: left;
-  padding: 16px;
-  background: var(--bg-surface);
+  font-family: inherit;
   color: var(--text-primary);
-  border: 1px solid var(--border-default);
-  border-radius: 12px;
-  box-shadow: var(--shadow-sm);
-  transition: border-color 0.15s;
+  cursor: pointer;
+  box-shadow: 0 10px 28px -22px rgba(20, 23, 20, 0.35);
+  transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
 }
 
-.card:hover:not(:disabled) {
+.shop:hover:not(:disabled) {
   border-color: var(--action-primary);
+  transform: translateY(-2px);
+  box-shadow: 0 24px 60px -34px rgba(20, 23, 20, 0.45);
 }
 
-.card:disabled,
-.primary:disabled {
-  opacity: 0.6;
+.shop:disabled {
   cursor: wait;
+  opacity: 0.7;
 }
 
-.cardTitle {
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 0.65rem;
+  border-radius: 11px;
+  background: var(--tint-green);
+  color: var(--brand-strong);
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.shopName {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.12rem;
   font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
 }
 
-.cardSub,
-.cardUser {
-  font-size: 0.875rem;
+.meta {
+  font-size: 0.85rem;
   color: var(--text-tertiary);
+  font-weight: 400;
+}
+
+.enter {
+  margin-top: auto;
+  padding-top: 0.8rem;
+  font-size: 0.88rem;
+  font-weight: 650;
+  color: var(--action-subtle-text);
+}
+
+.more {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 1.5rem;
+  align-items: end;
+  padding: 1.5rem;
+  box-shadow: none;
+  background: var(--bg-raised);
+}
+
+.moreTitle {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.35rem;
+}
+
+.code {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  color: var(--text-primary);
+}
+
+.buyers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.9rem;
 }
 
 .manual {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: end;
-  gap: 12px;
-}
-
-.manual label {
   display: grid;
-  gap: 4px;
-  font-size: 0.875rem;
-  color: var(--text-secondary);
+  grid-template-columns: 1fr 1fr auto;
+  gap: 0.6rem;
+  align-items: end;
 }
 
-.manual input {
-  font: inherit;
-  padding: 10px 12px;
-  border: 1px solid var(--border-default);
-  border-radius: 8px;
-  background: var(--bg-surface);
-  color: var(--text-primary);
-}
-
-.primary {
-  padding: 10px 20px;
-  border: 0;
-  border-radius: 8px;
-  background: var(--action-primary);
-  color: var(--action-primary-text);
-  font-weight: 600;
-}
-
-.primary:hover:not(:disabled) {
-  background: var(--action-primary-hover);
-}
-
-.error {
-  padding: 12px 16px;
-  border-radius: 8px;
-  background: var(--danger-fill);
-  color: var(--danger-text);
+@media (max-width: 820px) {
+  .more {
+    grid-template-columns: 1fr;
+  }
+  .manual {
+    grid-template-columns: 1fr;
+  }
 }

@@ -1,0 +1,178 @@
+/* Hero audience tabs (hero-tabs.tsx). Buttons match the page's btnPrimary,
+   btnGhost and btnLarge. */
+
+.wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.tabs {
+  display: inline-flex;
+  gap: 0.2rem;
+  padding: 0.35rem;
+  border: 1px solid var(--border-default);
+  border-radius: 999px;
+  background: var(--bg-surface);
+  box-shadow: 0 10px 28px -18px rgba(20, 23, 20, 0.35);
+  margin-bottom: 1.6rem;
+}
+
+.tab {
+  position: relative;
+  padding: 0.65rem 1.15rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 650;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.tab:hover {
+  color: var(--text-primary);
+  background: var(--bg-raised);
+}
+
+.tabOn,
+.tabOn:hover {
+  color: #ffffff;
+  background: transparent;
+}
+
+.tab:focus-visible {
+  outline: 2px solid var(--green-700);
+  outline-offset: 2px;
+}
+
+.tabLabel {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.tabIcon {
+  width: 17px;
+  height: 17px;
+  opacity: 0.75;
+}
+
+.tabOn .tabIcon {
+  opacity: 1;
+}
+
+/* The green pill slides between tabs. */
+.pill {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--green-700);
+  box-shadow: 0 6px 16px -6px rgba(0, 132, 74, 0.55);
+  overflow: hidden;
+}
+
+.sweep {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.16);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.sweepRun {
+  animation: sweep linear forwards;
+}
+
+@keyframes sweep {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Fixed height so the page never jumps as the line changes length. */
+.panel {
+  min-height: 12.5rem;
+  max-width: 56ch;
+}
+
+.line {
+  margin: 0 auto 2rem;
+  font-size: clamp(1rem, 1.45vw, 1.14rem);
+  line-height: 1.65;
+  color: var(--text-secondary);
+  text-wrap: balance;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.primary,
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.95rem 1.7rem;
+  border-radius: 8px;
+  font-size: 1.02rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.primary {
+  background: var(--action-primary);
+  color: var(--action-primary-text);
+}
+
+.primary:hover {
+  background: var(--action-primary-hover);
+}
+
+.secondary {
+  border: 1px solid var(--border-default);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+.secondary:hover {
+  border-color: var(--border-strong);
+}
+
+.note {
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  color: var(--text-tertiary);
+}
+
+@media (max-width: 480px) {
+  .tab {
+    padding: 0.55rem 0.7rem;
+    font-size: 0.84rem;
+  }
+  .tabIcon {
+    display: none;
+  }
+  .panel {
+    min-height: 16rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sweepRun {
+    animation: none;
+  }
+}

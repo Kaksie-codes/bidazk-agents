@@ -1,0 +1,473 @@
+/* The buyer app on a phone (request-scene.tsx). Neutral app chrome, the
+   brand green only for actions and the best offer, shop monograms on the
+   page's own panel tints. */
+
+.screen {
+  height: 460px;
+  background: var(--bg-raised);
+}
+
+.page {
+  position: absolute;
+  inset: 30px 0 0;
+  padding: 0 0.85rem;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------------------------------------------------------------- app bar */
+
+.appBar {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  height: 42px;
+  margin: 0 -0.85rem 0.75rem;
+  padding: 0 0.6rem;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.back {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  color: var(--text-primary);
+}
+
+.back svg {
+  width: 18px;
+  height: 18px;
+}
+
+.appTitle {
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+/* ---------------------------------------------------------------- compose */
+
+.fieldLabel {
+  display: block;
+  margin: 0 0 0.3rem 0.1rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 46px;
+  margin-bottom: 0.8rem;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--border-default);
+  border-radius: 10px;
+  background: var(--bg-surface);
+}
+
+.fieldSmall {
+  min-height: 38px;
+}
+
+.fieldThumb {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 7px;
+  object-fit: cover;
+}
+
+.fieldText {
+  font-size: 0.84rem;
+  font-weight: 550;
+  color: var(--text-primary);
+}
+
+.fieldPlaceholder {
+  font-size: 0.84rem;
+  color: var(--text-placeholder);
+}
+
+.caret {
+  display: inline-block;
+  width: 1.5px;
+  height: 1em;
+  margin-left: 1px;
+  vertical-align: -0.15em;
+  background: var(--green-700);
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.formRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.radius {
+  display: flex;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+}
+
+.radius span {
+  flex: 1;
+  padding: 0.42rem 0;
+  border: 1px solid var(--border-default);
+  border-radius: 8px;
+  background: var(--bg-surface);
+  font-size: 0.72rem;
+  font-weight: 550;
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.radius .radiusOn {
+  border-color: var(--green-700);
+  background: var(--green-50);
+  color: var(--green-800);
+}
+
+.primary {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 42px;
+  border-radius: 10px;
+  background: var(--action-primary);
+  color: var(--action-primary-text);
+  font-size: 0.84rem;
+  font-weight: 650;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.primaryOff {
+  background: var(--sage-200);
+  color: var(--text-placeholder);
+}
+
+/* ---------------------------------------------------------------- request */
+
+.request {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.6rem;
+  border-radius: 12px;
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.requestThumb {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 9px;
+  object-fit: cover;
+}
+
+.requestTitle {
+  font-size: 0.86rem;
+  font-weight: 650;
+}
+
+.requestMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.6rem;
+  margin-top: 0.15rem;
+  font-size: 0.68rem;
+  color: var(--text-tertiary);
+}
+
+/* ---------------------------------------------------------------- finding */
+
+.finding {
+  margin-top: 1.4rem;
+  text-align: center;
+}
+
+.findingTitle {
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.findingTrack {
+  display: block;
+  height: 4px;
+  margin: 0.7rem 1.5rem 0.5rem;
+  border-radius: 2px;
+  background: var(--sage-200);
+  overflow: hidden;
+}
+
+.findingTrack span {
+  display: block;
+  height: 100%;
+  background: var(--green-700);
+  transform-origin: left center;
+}
+
+.findingNote {
+  font-size: 0.7rem;
+  color: var(--text-tertiary);
+}
+
+/* ---------------------------------------------------------------- offers */
+
+.listHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 1rem 0.1rem 0.45rem;
+}
+
+.listCount {
+  font-size: 0.78rem;
+  font-weight: 650;
+}
+
+.sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  font-size: 0.7rem;
+  font-weight: 550;
+  color: var(--text-secondary);
+}
+
+.sort svg {
+  width: 14px;
+  height: 14px;
+}
+
+.offers {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.offer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 0.65rem;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.offerBest {
+  border-color: var(--green-300);
+}
+
+.mono {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  box-shadow: inset 0 0 0 1px rgba(0, 30, 0, 0.06);
+}
+
+.offerMain {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Name and price share the top line; rating, distance and stock get the
+   full width beneath, so nothing is squeezed. */
+.offerTop {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.offerShop {
+  font-size: 0.8rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.newDot {
+  display: inline-block;
+  margin-left: 0.35rem;
+  vertical-align: 0.1em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--green-700);
+}
+
+.offerMeta {
+  display: flex;
+  gap: 0.45rem;
+  margin-top: 0.12rem;
+  font-size: 0.66rem;
+  color: var(--text-tertiary);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.star {
+  color: var(--warning-600);
+  font-weight: 600;
+}
+
+
+.offerPrice {
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+
+/* Full width under the best offer, so the shop details keep their room. */
+.accept {
+  position: relative;
+  flex-basis: 100%;
+  border: 0;
+  border-radius: 8px;
+  background: var(--action-primary);
+  color: var(--action-primary-text);
+  font: inherit;
+  font-size: 0.7rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.accept:hover {
+  background: var(--action-primary-hover);
+}
+
+/* ---------------------------------------------------------------- sheet */
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: rgba(32, 32, 33, 0.38);
+}
+
+.sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 4;
+  padding: 0.5rem 1rem 1.6rem;
+  border-radius: 18px 18px 0 0;
+  background: var(--bg-surface);
+  box-shadow: 0 -10px 30px -12px rgba(0, 30, 0, 0.3);
+}
+
+.grabber {
+  display: block;
+  width: 36px;
+  height: 4px;
+  margin: 0 auto 0.85rem;
+  border-radius: 2px;
+  background: var(--border-strong);
+}
+
+.sheetTitle {
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.summary {
+  margin: 0.7rem 0;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.summary div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 0.76rem;
+}
+
+.summary dt {
+  color: var(--text-tertiary);
+}
+
+.summary dd {
+  font-weight: 600;
+}
+
+.sheetNote {
+  margin: 0.2rem 0 0.9rem;
+  font-size: 0.72rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.held {
+  text-align: center;
+  padding-top: 0.3rem;
+}
+
+.heldIcon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 0 auto 0.6rem;
+  border-radius: 50%;
+  background: var(--green-50);
+  color: var(--green-800);
+}
+
+.heldIcon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.held .sheetNote {
+  margin: 0.35rem 0.5rem 0.9rem;
+}
+
+/* Paid, pickup, shop paid: a real sequence, so it reads as a tracker. */
+.heldSteps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.3rem;
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: var(--text-tertiary);
+}
+
+.heldSteps span {
+  padding-top: 0.4rem;
+  border-top: 3px solid var(--sage-200);
+}
+
+.heldSteps .heldDone {
+  border-top-color: var(--green-700);
+  color: var(--green-800);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caret {
+    animation: none;
+  }
+}
