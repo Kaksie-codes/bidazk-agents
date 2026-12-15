@@ -259,6 +259,9 @@
   gap: 20px;
   width: 100%;
   max-width: 1240px;
+  /* Centred in the space beside the sidebar, so wide or zoomed-out screens
+     don't leave all the empty room on the right. */
+  margin-inline: auto;
   padding: 36px 40px 88px;
 }
 

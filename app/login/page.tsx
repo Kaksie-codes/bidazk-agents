@@ -11,15 +11,15 @@ import ui from "../app-ui.module.css";
 
 export const metadata: Metadata = { title: "Log in to your shop · Bidazk" };
 
-// Shop login. Buyers don't need it ("Find a product" makes a guest), but the
-// two fixed demo buyers are listed too, for recording a walkthrough.
+// Shop login, plus one link for the referee who settles disputes. Buyers
+// don't need it: "Find a product" makes them a guest account.
 export default async function LoginPage() {
   const current = await getCurrentAccount();
   if (current) redirect(homeFor(current.role));
 
   const { data, error } = await createAdminClient()
     .from("accounts")
-    .select("username, role, display_name, shops(name, market, area)")
+    .select("username, role, display_name, shops(name, market, area, products(images, category, stock_qty, created_at))")
     .not("username", "like", "guest-%")
     .order("username")
     .returns<
@@ -27,18 +27,35 @@ export default async function LoginPage() {
         username: string;
         role: "buyer" | "seller" | "referee";
         display_name: string;
-        shops: { name: string; market: string; area: string } | null;
+        shops: {
+          name: string;
+          market: string;
+          area: string;
+          products: { images: string[]; category: string; stock_qty: number; created_at: string }[];
+        } | null;
       }[]
     >();
   if (error) throw new Error(`Could not load demo accounts: ${error.message}`);
 
-  const accounts: DemoAccount[] = data.map((a) => ({
-    username: a.username,
-    role: a.role,
-    title: a.shops?.name ?? a.display_name,
-    owner: a.shops ? a.display_name : a.role === "referee" ? "Settles disputes" : "Demo buyer",
-    place: a.shops ? `${a.shops.market} · ${a.shops.area}` : null,
-  }));
+  const accounts: DemoAccount[] = data.map((a) => {
+    // A shop's card shows its own goods: newest in-stock items first.
+    const stock = [...(a.shops?.products ?? [])].sort(
+      (x, y) => Number(y.stock_qty > 0) - Number(x.stock_qty > 0) || y.created_at.localeCompare(x.created_at),
+    );
+    // Its categories, most stocked first.
+    const counts = new Map<string, number>();
+    for (const p of stock) counts.set(p.category, (counts.get(p.category) ?? 0) + 1);
+    return {
+      username: a.username,
+      role: a.role,
+      title: a.shops?.name ?? a.display_name,
+      owner: a.shops ? a.display_name : a.role === "referee" ? "Settles disputes" : "Demo buyer",
+      place: a.shops ? `${a.shops.market} · ${a.shops.area}` : null,
+      photos: stock.flatMap((p) => p.images.slice(0, 1)).slice(0, 3),
+      items: stock.filter((p) => p.stock_qty > 0).length,
+      categories: [...counts.entries()].sort((x, y) => y[1] - x[1]).map(([c]) => c),
+    };
+  });
 
   return (
     <>

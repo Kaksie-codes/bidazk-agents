@@ -5,9 +5,9 @@ import { Icon } from "./icons";
 import styles from "./seller.module.css";
 
 const STATUS = {
-  offered: { label: "Waiting for buyer", cls: styles.chip },
-  accepted: { label: "Accepted", cls: `${styles.chip} ${styles.chipGreen}` },
-  declined: { label: "Not chosen", cls: styles.chip },
+  offered: { label: "Waiting for buyer", cls: styles.offerWaiting },
+  accepted: { label: "Accepted", cls: styles.offerWon },
+  declined: { label: "Not chosen", cls: styles.offerLost },
 } as const;
 
 function ago(iso: string) {
@@ -17,60 +17,79 @@ function ago(iso: string) {
   return hours < 24 ? `${hours} h ago` : `${Math.round(hours / 24)} d ago`;
 }
 
-/** Offers the agent made, styled like the landing page's bid feed: the buyer's
- *  request on top, the agent's offer underneath on the violet agent tint. */
+/** Offers the agent made, each as the short conversation it was: the buyer's
+ *  request in a sky bubble, the agent's reply in a violet one, like the chat
+ *  scenes on the landing page. The status colours the card's edge. */
 export function OfferList({ bids }: { bids: ShopBid[] }) {
   return (
     <ul className={styles.feed}>
       {bids.map((b) => {
         const status = STATUS[b.status];
         const qty = b.reasoning.quantity;
+        const budget = b.requests.budget_kobo;
         return (
-          <li key={b.id} className={styles.feedCard}>
-            <div className={styles.feedHead}>
-              <div>
-                <span className={styles.feedAsk}>A buyer asked for</span>
-                <p className={styles.feedRequest}>
+          <li key={b.id} className={`${styles.offer} ${status.cls}`}>
+            <div className={styles.offerHead}>
+              <span className={styles.offerStatus}>
+                <span className={styles.offerDot} aria-hidden="true" />
+                {status.label}
+              </span>
+              <span className={styles.offerWhen}>{ago(b.created_at)}</span>
+            </div>
+
+            {/* The buyer's side. */}
+            <div className={styles.ask}>
+              <span className={styles.askAvatar} aria-hidden="true">
+                <Icon name="buyer" />
+              </span>
+              <div className={styles.askBubble}>
+                <span className={styles.askLabel}>A buyer nearby asked for</span>
+                <p className={styles.askItem}>
                   {qty > 1 ? `${qty} × ` : ""}
                   {b.requests.item}
+                  {b.requests.details && <span className={styles.askDetails}> · {b.requests.details}</span>}
                 </p>
-                <p className={styles.feedMeta}>
-                  {b.requests.details && <span>{b.requests.details}</span>}
-                  <span>{b.requests.budget_kobo ? `Budget ${naira(b.requests.budget_kobo)}` : "No budget given"}</span>
-                  {b.requests.area && <span>{b.requests.area}</span>}
-                  <span>{ago(b.created_at)}</span>
-                </p>
+                <span className={styles.askChips}>
+                  <span className={styles.askChip}>{budget ? `Budget ${naira(budget)}` : "No budget given"}</span>
+                  {b.requests.area && <span className={styles.askChip}>{b.requests.area}</span>}
+                </span>
               </div>
-              <span className={status.cls}>{status.label}</span>
             </div>
-            <div className={styles.feedBody}>
-              <span className={styles.feedThumb}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                {b.products.images[0] && <img src={b.products.images[0]} alt="" loading="lazy" />}
-              </span>
-              <div className={styles.feedText}>
-                <div className={styles.feedTop}>
-                  <Link className={styles.feedProduct} href={`/seller/stock/${b.products.id}`}>
+
+            {/* The agent's reply. */}
+            <div className={styles.reply}>
+              <div className={styles.replyBubble}>
+                <span className={styles.replyLabel}>
+                  <Icon name="spark" /> Your agent offered
+                </span>
+                <div className={styles.replyProduct}>
+                  <span className={styles.replyThumb}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    {b.products.images[0] && <img src={b.products.images[0]} alt="" loading="lazy" />}
+                  </span>
+                  <Link className={styles.replyName} href={`/seller/stock/${b.products.id}`}>
                     {b.products.name}
                   </Link>
-                  <span className={styles.feedPrice}>{naira(b.reasoning.total_kobo)}</span>
+                  <strong className={styles.replyPrice}>{naira(b.reasoning.total_kobo)}</strong>
                 </div>
-                <span className={styles.feedAgent}>
-                  <Icon name="spark" /> Your agent said
-                </span>
-                <p className={styles.feedMsg}>“{b.message}”</p>
-                <details className={styles.why}>
-                  <summary>How it set the price</summary>
-                  <ol>
-                    {b.reasoning.steps.map((s, i) => (
-                      <li key={i}>
-                        <strong>{s.rule}:</strong> {s.detail}
-                      </li>
-                    ))}
-                  </ol>
-                </details>
+                <p className={styles.replyMsg}>“{b.message}”</p>
               </div>
+              <span className={styles.replyAvatar} aria-hidden="true">
+                <Icon name="spark" />
+              </span>
             </div>
+
+            <details className={styles.why}>
+              <summary>How it set the price</summary>
+              <ol>
+                {b.reasoning.steps.map((s, i) => (
+                  <li key={i}>
+                    <strong>{s.rule}</strong>
+                    <span>{s.detail}</span>
+                  </li>
+                ))}
+              </ol>
+            </details>
           </li>
         );
       })}
