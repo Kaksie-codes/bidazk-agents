@@ -1338,12 +1338,14 @@
 
 .brandBlock {
   background: var(--bg-brand-block);
-  color: var(--action-primary-text);
+  /* The block is ink (or a deep palette colour) in both themes, so its text
+     is always light. --action-primary-text is dark on the amber palette. */
+  color: var(--sage-50);
   padding-block: clamp(3.5rem, 7vw, 5rem);
 }
 
 .brandBlock .h2 {
-  color: var(--action-primary-text);
+  color: var(--sage-50);
 }
 
 /* Testimonials run as an infinite marquee, full-bleed so cards are clipped
