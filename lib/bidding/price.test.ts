@@ -7,19 +7,25 @@ const N = (naira: number) => naira * 100; // naira -> kobo
 // iPhone 12 at Etim Phones: list ₦420,000, floor ₦385,000, max discount 12%.
 const iphone = { listPriceKobo: N(420_000), floorPriceKobo: N(385_000), maxDiscountPct: 12 };
 
-test("no budget: opening offer is halfway between list and lowest, rounded to ₦500", () => {
+test("no budget: offers the list price, no discount given away", () => {
   const r = priceBid({ ...iphone, budgetKobo: null, quantity: 1 });
-  assert.equal(r.unitPriceKobo, N(402_500));
+  assert.equal(r.unitPriceKobo, N(420_000));
   assert.equal(r.withinBudget, null);
 });
 
-test("budget above the opening offer: keeps the opening offer", () => {
+test("budget above the list price: offers the list price", () => {
   const r = priceBid({ ...iphone, budgetKobo: N(450_000), quantity: 1 });
-  assert.equal(r.unitPriceKobo, N(402_500));
+  assert.equal(r.unitPriceKobo, N(420_000));
   assert.equal(r.withinBudget, true);
 });
 
-test("budget between floor and opening offer: meets the budget exactly", () => {
+test("budget exactly the list price: offers the list price", () => {
+  const r = priceBid({ ...iphone, budgetKobo: N(420_000), quantity: 1 });
+  assert.equal(r.unitPriceKobo, N(420_000));
+  assert.equal(r.withinBudget, true);
+});
+
+test("budget between floor and list price: meets the budget exactly", () => {
   const r = priceBid({ ...iphone, budgetKobo: N(400_000), quantity: 1 });
   assert.equal(r.unitPriceKobo, N(400_000));
   assert.equal(r.withinBudget, true);
@@ -38,7 +44,7 @@ test("max discount cap above the floor wins", () => {
 });
 
 test("quantity: budget is shared across units", () => {
-  // Two freezers, list ₦410,000, floor ₦380,000, budget ₦790,000 => ₦395,000 each.
+  // Two freezers, list ₦410,000, floor ₦380,000, budget ₦790,000 (under 2 × list) => ₦395,000 each.
   const r = priceBid({ listPriceKobo: N(410_000), floorPriceKobo: N(380_000), maxDiscountPct: 10, budgetKobo: N(790_000), quantity: 2 });
   assert.equal(r.unitPriceKobo, N(395_000));
   assert.equal(r.totalKobo, N(790_000));

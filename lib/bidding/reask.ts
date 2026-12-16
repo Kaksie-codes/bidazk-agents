@@ -17,8 +17,8 @@ export type Asked = {
  *   further to meet it, so asking again can only help the buyer.
  *
  * A higher budget (or removing it) keeps the offers. An agent's price never
- * goes down when the budget goes up: it is the halfway opening offer, brought
- * down towards the budget but never under the shop's lowest (see priceBid).
+ * goes down when the budget goes up: it is the list price, brought down
+ * towards the budget but never under the shop's lowest (see priceBid).
  * Asking again could only raise prices, so the buyer keeps what they have and
  * only the "fits your budget" flags change.
  */

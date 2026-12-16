@@ -46,18 +46,19 @@ export function priceBid(input: PriceInput): PriceResult {
         : `${maxDiscountPct}% max discount from ${naira(list)} = ${naira(lowest)} (above the floor of ${naira(floor)})`,
   });
 
-  // 2. Opening offer: halfway between list price and the lowest allowed, so the
-  //    buyer gets a real discount and the shop keeps some room.
-  let unit = roundDownWithin((list + lowest) / 2, lowest, list);
-  steps.push({ rule: "Opening offer", detail: `Halfway between list ${naira(list)} and lowest ${naira(lowest)}: ${naira(unit)} each` });
+  // 2. Opening offer: the shop's own list price. The gap between list and
+  //    lowest is the shop's room to bargain; the agent only gives it away when
+  //    the buyer's budget needs it, or when the buyer counters (counter.ts).
+  let unit = list;
+  steps.push({ rule: "Opening offer", detail: `Your list price, ${naira(list)} each` });
 
-  // 3. Meet the buyer's budget if possible, never going under the lowest allowed.
+  // 3. Come down only as far as the buyer's budget needs, never under the lowest allowed.
   let withinBudget: boolean | null = null;
   if (budgetKobo !== null) {
     const budgetPerUnit = Math.floor(budgetKobo / quantity);
     if (unit * quantity <= budgetKobo) {
       withinBudget = true;
-      steps.push({ rule: "Budget", detail: `Opening offer is within the buyer's budget of ${naira(budgetKobo)}` });
+      steps.push({ rule: "Budget", detail: `Your list price fits the buyer's budget of ${naira(budgetKobo)}: no discount needed` });
     } else if (budgetPerUnit >= lowest) {
       unit = roundDownWithin(budgetPerUnit, lowest, list);
       withinBudget = true;

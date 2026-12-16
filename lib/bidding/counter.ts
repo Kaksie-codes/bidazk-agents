@@ -2,9 +2,9 @@
 // rules like priceBid: no AI decides a price, and the database's floor check
 // still applies to whatever comes out.
 //
-// The agent's opening offer keeps some room above the lowest the shop allows
-// (it opens halfway between list and lowest). A counter can claim that room,
-// never more. One counter per offer.
+// The agent opens at the shop's list price (or lower, if the buyer's budget
+// needs it), which keeps room above the lowest the shop allows. A counter can
+// claim that room, never more. One counter per offer.
 
 import { naira } from "./price";
 
